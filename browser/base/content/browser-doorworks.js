@@ -111,6 +111,32 @@ var DoorWorksUI = {
         // prefs to the same values); not worth the extra bookkeeping to
         // dedupe across windows for a first pass.
         Services.prefs.addObserver(this.MasterPref, () => this.apply(this.isEnabled()));
+
+        // Wire the Tools-menu item's click here via addEventListener rather
+        // than an oncommand="" attribute in the XHTML: browser.xhtml sets a
+        // CSP (script-src chrome: moz-src: resource:, no 'unsafe-inline')
+        // that silently blocks inline event-handler attributes entirely -
+        // an oncommand attribute there is a no-op, not an error you'd see
+        // anywhere. This is why the first version of this toggle did
+        // nothing when clicked, separately from the const-vs-var bug fixed
+        // just before this comment was added.
+        //
+        // The menu item may not exist in the DOM yet when this script runs
+        // (global-scripts.js's <script> tags are in browser.xhtml's <head>,
+        // which parses before the menu bar's markup in <body> does), so
+        // this defers attaching the listener until the document has
+        // finished parsing.
+        const wireMenuItem = () => {
+            const menuItem = document.getElementById('doorworks-toggle-ui');
+            if (menuItem) {
+                menuItem.addEventListener('command', () => this.toggle());
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', wireMenuItem, { once: true });
+        } else {
+            wireMenuItem();
+        }
     }
 };
 
