@@ -408,6 +408,15 @@
               <menuitem id="menu_pageInfo"
                         key="key_viewInfo"
                         command="View:PageInfo" data-l10n-id="menu-tools-page-info"/>
+              <menuseparator id="doorworksSeparator"/>
+              <!-- DoorWorks: toggle between the default Waterfox UX and
+                   DoorWorks' revisions (see browser-doorworks.js). Label is
+                   plain-text rather than data-l10n-id - no Fluent string
+                   exists for this yet, and it's a placeholder pending
+                   Kevin's actual UI mock-up for this control. -->
+              <menuitem id="doorworks-toggle-ui"
+                        label="DoorWorks: Toggle Revised UI"
+                        oncommand="DoorWorksUI.toggle();"/>
 #ifndef XP_UNIX
               <menuseparator id="prefSep"/>
               <menuitem id="menu_preferences"
