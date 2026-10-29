@@ -12,6 +12,16 @@
 // navigation, tabs, or bookmarks is left alone pending the DoorWorks mock-ups
 // (see the left-sidebar tabs-to-bookmarks conversion, tracked separately).
 
+// Master toggle for everything below (see browser-doorworks.js, which reads
+// and watches this pref, and the new Tools-menu item that flips it): true
+// means "DoorWorks revisions" (this file's defaults, as-is below), false
+// means "default Waterfox UX" (browser-doorworks.js overrides the prefs
+// below back to their upstream values on the user branch). Kevin asked for
+// a way to switch between the two (2026-10-26 email) - this is that
+// mechanism. Defaults to revisions-on, i.e. unchanged from before this
+// toggle existed.
+pref("browser.doorworks.uiRevisions.enabled", true);
+
 // Feed discovery: the RSS/Atom icon in the address bar and the feed preview
 // page have no purpose in the DoorWorks panels.
 pref("browser.feeds.discovery.enabled", false);
