@@ -22,7 +22,19 @@
 // toggle, etc.) - this just gets a working mechanism in place now, so the
 // prefs plumbing is ready regardless of where the control ends up.
 
-const DoorWorksUI = {
+// var, not const: this file is loaded via Services.scriptloader.loadSubScript
+// (see global-scripts.js), and a top-level const/let in a sub-script is
+// scoped to that loadSubScript call only - it does NOT become a property of
+// the target object (the window's global scope here), so it would be
+// invisible to anything outside this file, including the Tools-menu item's
+// oncommand attribute, which runs in the window's global scope. var
+// declarations do attach to the target object, which is what makes
+// DoorWorksUI reachable from there. (This is why toggling the menu item
+// silently did nothing the first time - DoorWorksUI.toggle() in the
+// oncommand hit a ReferenceError, swallowed with no visible error, while
+// DoorWorksUI.init() a few lines below still worked fine since it runs in
+// this same script's scope.)
+var DoorWorksUI = {
     MasterPref: 'browser.doorworks.uiRevisions.enabled',
 
     // name: the pref 06-doorworks.js sets as a default-branch value.
