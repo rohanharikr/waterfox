@@ -410,13 +410,16 @@
                         command="View:PageInfo" data-l10n-id="menu-tools-page-info"/>
               <menuseparator id="doorworksSeparator"/>
               <!-- DoorWorks: toggle between the default Waterfox UX and
-                   DoorWorks' revisions (see browser-doorworks.js). Label is
-                   plain-text rather than data-l10n-id - no Fluent string
-                   exists for this yet, and it's a placeholder pending
-                   Kevin's actual UI mock-up for this control. -->
+                   DoorWorks' revisions. Label is plain-text rather than
+                   data-l10n-id - no Fluent string exists for this yet, and
+                   it's a placeholder pending Kevin's actual UI mock-up for
+                   this control. No oncommand attribute here on purpose:
+                   browser.xhtml's CSP (script-src with no 'unsafe-inline')
+                   blocks inline event-handler attributes silently - see
+                   browser-doorworks.js's init(), which wires this via
+                   addEventListener instead. -->
               <menuitem id="doorworks-toggle-ui"
-                        label="DoorWorks: Toggle Revised UI"
-                        oncommand="DoorWorksUI.toggle();"/>
+                        label="DoorWorks: Toggle Revised UI"/>
 #ifndef XP_UNIX
               <menuseparator id="prefSep"/>
               <menuitem id="menu_preferences"
