@@ -69,3 +69,7 @@ pref("browser.newtabpage.activity-stream.widgets.system.weather.enabled", false)
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");
+
+// Top bar: "The bookmarks bar will be removed." (spec). Upstream default is
+// "newtab" (only shown on the new-tab page); "never" hides it everywhere.
+pref("browser.toolbars.bookmarks.visibility", "never");

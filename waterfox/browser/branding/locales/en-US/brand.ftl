@@ -16,12 +16,21 @@
 ## For further details, consult:
 ## https://mozilla-l10n.github.io/styleguides/mozilla_general/#brands-copyright-and-trademark
 
--brand-shorter-name = Waterfox
--brand-short-name = Waterfox
--brand-shortcut-name = Waterfox
--brand-full-name = Waterfox
+# DoorWorks rename (2026-10-27 spec, "Rename to DoorWorks" annotation on the
+# left-sidebar mockup): only the in-UI display strings below are changed -
+# window titles, menu text, the About dialog, anything sourced from these
+# Fluent terms. Deliberately NOT touched: MOZ_APP_VENDOR/MOZ_APP_BASENAME
+# (set at the build-config level, not here) - those control the actual
+# profile directory path Firefox uses on disk. Changing them would make
+# this build start using a brand-new, empty profile instead of the one
+# already in use for testing (NSS certs, vault state, prefs, all of it) -
+# a much bigger, riskier change than a name on screen, left alone here.
+-brand-shorter-name = DoorWorks
+-brand-short-name = DoorWorks
+-brand-shortcut-name = DoorWorks
+-brand-full-name = DoorWorks
 # This brand name can be used in messages where the product name needs to
 # remain unchanged across different versions (Nightly, Beta, etc.).
--brand-product-name = Waterfox
+-brand-product-name = DoorWorks
 -vendor-short-name = BrowserWorks
-trademarkInfo = Waterfox and the Waterfox logos are trademarks of BrowserWorks.
+trademarkInfo = DoorWorks is built on Waterfox. Waterfox and the Waterfox logos are trademarks of BrowserWorks.

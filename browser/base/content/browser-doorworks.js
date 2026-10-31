@@ -87,7 +87,10 @@ var DoorWorksUI = {
         // "always-show", which is already Firefox's own upstream default,
         // so there's nothing to revert.
         { name: 'sidebar.revamp', upstream: false },
-        { name: 'sidebar.verticalTabs', upstream: false }
+        { name: 'sidebar.verticalTabs', upstream: false },
+        // Bookmarks toolbar: upstream default is "newtab" (shown only on
+        // the new-tab page), not a bool - apply() handles string prefs too.
+        { name: 'browser.toolbars.bookmarks.visibility', upstream: 'newtab' }
     ],
 
     isEnabled() {
@@ -98,10 +101,16 @@ var DoorWorksUI = {
     // 06-doorworks.js's default-branch value apply).
     // enabled=false -> default Waterfox UX (set each pref to its upstream
     // value on the user branch, overriding the DoorWorks default).
+    //
+    // upstream can be a boolean or a string (e.g.
+    // browser.toolbars.bookmarks.visibility's upstream value is "newtab",
+    // not a bool) - typeof picks the right Services.prefs setter.
     apply(enabled) {
         for (const { name, upstream } of this.Prefs) {
             if (enabled) {
                 Services.prefs.clearUserPref(name);
+            } else if (typeof upstream === 'string') {
+                Services.prefs.setCharPref(name, upstream);
             } else {
                 Services.prefs.setBoolPref(name, upstream);
             }
