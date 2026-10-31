@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-tabbrowser-empty-tab-title = New Tab
-tabbrowser-empty-private-tab-title = New Private Tab
+tabbrowser-empty-tab-title = New Lobby
+tabbrowser-empty-private-tab-title = New Private Lobby
 
 tabbrowser-menuitem-close-tab =
-    .label = Close Tab
+    .label = Close Lobby
 tabbrowser-menuitem-close =
     .label = Close
 
@@ -173,24 +173,24 @@ tabbrowser-customizemode-tab-title = Customize { -brand-short-name }
 ## Context menu buttons, of which only one will be visible at a time
 
 tabbrowser-context-mute-tab =
-    .label = Mute Tab
+    .label = Mute Lobby
     .accesskey = M
 tabbrowser-context-mute-tab2 =
     .label = Mute
     .accesskey = M
 tabbrowser-context-unmute-tab =
-    .label = Unmute Tab
+    .label = Unmute Lobby
     .accesskey = m
 tabbrowser-context-unmute-tab2 =
     .label = Unmute
     .accesskey = m
 # The accesskey should match the accesskey for tabbrowser-context-mute-tab
 tabbrowser-context-mute-selected-tabs =
-    .label = Mute Tabs
+    .label = Mute Lobbies
     .accesskey = M
 # The accesskey should match the accesskey for tabbrowser-context-unmute-tab
 tabbrowser-context-unmute-selected-tabs =
-    .label = Unmute Tabs
+    .label = Unmute Lobbies
     .accesskey = m
 
 # This string is used as an additional tooltip and accessibility description for tabs playing audio
@@ -203,7 +203,7 @@ tabbrowser-tab-audio-playing-description = Playing audio
 tabbrowser-ctrl-tab-list-all-tabs =
     .label =
         { $tabCount ->
-           *[other] List All { $tabCount } Tabs
+           *[other] List All { $tabCount } Lobbies
         }
 
 ## Tab manager menu buttons
@@ -232,7 +232,7 @@ tabbrowser-manager-current-window-tab-group =
 ##                          used when the group's name is empty.
 
 # Title placed over a list of all of the user's tab groups
-tab-groups-list-title = Tab groups
+tab-groups-list-title = Lobby groups
 
 tab-group-name-default = Unnamed Group
 tab-group-editor-title-create = Create tab group
@@ -245,7 +245,7 @@ tab-group-editor-cancel =
   .accesskey = C
 
 tab-group-editor-color-selector =
-  .aria-label = Tab group color
+  .aria-label = Lobby group color
 tab-group-editor-color-selector2-blue = Blue
   .title = Blue
 tab-group-editor-color-selector2-purple = Purple
@@ -277,13 +277,13 @@ tab-group-description = { $tabGroupName } — Tab Group
 tab-group-label-tooltip-collapsed = { $tabGroupName } — Collapsed
 tab-group-label-tooltip-expanded = { $tabGroupName } — Expanded
 tab-group-preview-name =
-  .aria-label = Tabs in a collapsed group
+  .aria-label = Lobbies in a collapsed group
 
 ## When collapsed, the tab group label's aria-description will indicate
 ## whether the hover menu is open or closed.
 
-tab-group-preview-open-description = Tabs list open
-tab-group-preview-closed-description = Tabs list closed
+tab-group-preview-open-description = Lobbies list open
+tab-group-preview-closed-description = Lobbies list closed
 
 ##
 
@@ -498,7 +498,7 @@ tab-context-separate-split-view =
     .accesskey = t
 # Reverse the order of the two tabs in the split view
 tab-context-reverse-split-view =
-    .label = Reverse Tabs
+    .label = Reverse Lobbies
     .accesskey = r
 tab-context-badge-new = New
 
@@ -506,11 +506,11 @@ tab-context-badge-new = New
 
 # "Separate" is a verb, as in "separate the split view tabs and display them normally".
 split-view-menuitem-separate-tabs =
-    .label = Separate Tabs
+    .label = Separate Lobbies
 # "Reverse" is a verb, as in "reverse the order of split view tabs".
 split-view-menuitem-reverse-tabs =
-    .label = Reverse Tabs
+    .label = Reverse Lobbies
 split-view-menuitem-close-both-tabs =
-    .label = Close Both Tabs
+    .label = Close Both Lobbies
 
 ##

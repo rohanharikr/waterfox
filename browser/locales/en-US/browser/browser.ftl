@@ -1304,11 +1304,11 @@ tabs-toolbar =
     .aria-label = Browser tabs
 
 tabs-toolbar-new-tab =
-    .label = New Tab
+    .label = New Lobby
 
 tabs-toolbar-list-all-tabs =
-    .label = List all tabs
-    .tooltiptext = List all tabs
+    .label = List all lobbies
+    .tooltiptext = List all lobbies
 
 ## Drop indicator text for pinned tabs when no tabs are pinned.
 

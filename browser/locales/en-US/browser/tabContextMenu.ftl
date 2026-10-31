@@ -4,37 +4,37 @@
 
 # In left-to-right languages this should use "Right" and in right-to-left languages this should use "Left" to indicate the direction a new tab will open.
 tab-context-new-tab-open =
-    .label = New Tab to Right
+    .label = New Lobby to Right
     .accesskey = w
 tab-context-new-tab-open-vertical =
-    .label = New Tab Below
+    .label = New Lobby Below
     .accesskey = w
 tab-context-new-group =
     .label = New Group
     .accesskey = G
 reload-tab =
-    .label = Reload Tab
+    .label = Reload Lobby
     .accesskey = R
 reload-tab2 =
     .label = Reload
     .accesskey = R
 select-all-tabs =
-    .label = Select All Tabs
+    .label = Select All Lobbies
     .accesskey = S
 tab-context-play-tab =
-    .label = Play Tab
+    .label = Play Lobby
     .accesskey = l
 tab-context-play-tabs =
-    .label = Play Tabs
+    .label = Play Lobbies
     .accesskey = y
 duplicate-tab =
-    .label = Duplicate Tab
+    .label = Duplicate Lobby
     .accesskey = D
 duplicate-tab2 =
     .label = Duplicate
     .accesskey = D
 duplicate-tabs =
-    .label = Duplicate Tabs
+    .label = Duplicate Lobbies
     .accesskey = D
 duplicate-tabs2 =
     .label = Duplicate
@@ -42,21 +42,21 @@ duplicate-tabs2 =
 # The following string is displayed on a menuitem that will close the tabs from the start of the tabstrip to the currently targeted tab (excluding the currently targeted and any other selected tabs).
 # In left-to-right languages this should use "Left" and in right-to-left languages this should use "Right".
 close-tabs-to-the-start =
-    .label = Close Tabs to Left
+    .label = Close Lobbies to Left
     .accesskey = l
 close-tabs-to-the-start-vertical =
-    .label = Close Tabs Above
+    .label = Close Lobbies Above
     .accesskey = l
 # The following string is displayed on a menuitem that will close the tabs from the end of the tabstrip to the currently targeted tab (excluding the currently targeted and any other selected tabs).
 # In left-to-right languages this should use "Right" and in right-to-left languages this should use "Left".
 close-tabs-to-the-end =
-    .label = Close Tabs to Right
+    .label = Close Lobbies to Right
     .accesskey = i
 close-tabs-to-the-end-vertical =
-    .label = Close Tabs Below
+    .label = Close Lobbies Below
     .accesskey = i
 close-other-tabs =
-    .label = Close Other Tabs
+    .label = Close Other Lobbies
     .accesskey = o
 
 ## Variables:
@@ -65,8 +65,8 @@ close-other-tabs =
 tab-context-unload-n-tabs =
     .label =
         { $tabCount ->
-            [1] Unload Tab
-           *[other] Unload { $tabCount } Tabs
+            [1] Unload Lobby
+           *[other] Unload { $tabCount } Lobbies
         }
     .accesskey = U
 
@@ -75,31 +75,31 @@ tab-context-unload-tabs =
     .label = Unload
     .accesskey = U
 reload-tabs =
-    .label = Reload Tabs
+    .label = Reload Lobbies
     .accesskey = R
 pin-tab =
-    .label = Pin Tab
+    .label = Pin Lobby
     .accesskey = P
 tab-context-pin-tab2 =
     .label = Pin
     .accesskey = P
 unpin-tab =
-    .label = Unpin Tab
+    .label = Unpin Lobby
     .accesskey = p
 tab-context-unpin-tab2 =
     .label = Unpin
     .accesskey = p
 pin-selected-tabs =
-    .label = Pin Tabs
+    .label = Pin Lobbies
     .accesskey = P
 unpin-selected-tabs =
-    .label = Unpin Tabs
+    .label = Unpin Lobbies
     .accesskey = p
 bookmark-selected-tabs =
-    .label = Bookmark Tabs…
+    .label = Bookmark Lobbies…
     .accesskey = B
 tab-context-bookmark-tab =
-    .label = Bookmark Tab…
+    .label = Bookmark Lobby…
     .accesskey = B
 tab-context-bookmark-tab2 =
     .label = Bookmark
@@ -124,16 +124,16 @@ move-to-new-window =
 move-to-new-profile =
     .label = Move to { $profileName }
 tab-context-close-multiple-tabs =
-    .label = Close Multiple Tabs
+    .label = Close Multiple Lobbies
     .accesskey = M
 tab-context-close-multiple-tabs2 =
     .label = Close Multiple
     .accesskey = M
 tab-context-close-duplicate-tabs =
-    .label = Close Duplicate Tabs
+    .label = Close Duplicate Lobbies
     .accesskey = x
 tab-context-close-duplicate-tabs2 =
-    .label = Close Duplicates of This Tab
+    .label = Close Duplicates of This Lobby
     .accesskey = x
 tab-context-share-url =
     .label = Share
@@ -145,29 +145,29 @@ tab-context-share-url =
 tab-context-reopen-closed-tabs =
     .label =
         { $tabCount ->
-            [1] Reopen Closed Tab
-           *[other] Reopen Closed Tabs
+            [1] Reopen Closed Lobby
+           *[other] Reopen Closed Lobbies
         }
     .accesskey = o
 tab-context-close-n-tabs =
     .label =
         { $tabCount ->
-            [1] Close Tab
-           *[other] Close { $tabCount } Tabs
+            [1] Close Lobby
+           *[other] Close { $tabCount } Lobbies
         }
     .accesskey = C
 tab-context-close-n-tabs2 =
     .label =
         { $tabCount ->
             [1] Close
-           *[other] Close { $tabCount } Tabs
+           *[other] Close { $tabCount } Lobbies
         }
     .accesskey = C
 tab-context-move-tabs =
     .label =
         { $tabCount ->
-            [1] Move Tab
-           *[other] Move Tabs
+            [1] Move Lobby
+           *[other] Move Lobbies
         }
     .accesskey = v
 
@@ -175,8 +175,8 @@ tab-context-move-tabs =
 tab-context-move-tabs2 =
     .label =
         { $tabCount ->
-            [1] Move Tab to
-           *[other] Move { $tabCount } Tabs to
+            [1] Move Lobby to
+           *[other] Move { $tabCount } Lobbies to
         }
     .accesskey = v
 
