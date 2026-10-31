@@ -76,7 +76,18 @@ var DoorWorksUI = {
         {
             name: 'browser.newtabpage.activity-stream.widgets.system.weather.enabled',
             upstream: true // assumed, see comment above
-        }
+        },
+        // Lobbies (left bar): see 06-doorworks.js's comment on these same
+        // two prefs. Both default false upstream (confirmed in
+        // browser/components/sidebar/browser-sidebar.js's
+        // defineLazyPreferenceGetter calls), so toggling this off actually
+        // turns off Firefox's native vertical-tabs sidebar and reverts to
+        // the ordinary horizontal tab strip. sidebar.visibility is
+        // deliberately NOT in this list - 06-doorworks.js sets it to
+        // "always-show", which is already Firefox's own upstream default,
+        // so there's nothing to revert.
+        { name: 'sidebar.revamp', upstream: false },
+        { name: 'sidebar.verticalTabs', upstream: false }
     ],
 
     isEnabled() {

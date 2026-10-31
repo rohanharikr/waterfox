@@ -40,3 +40,32 @@ pref("browser.newtabpage.activity-stream.showWeather", false);
 pref("browser.newtabpage.activity-stream.widgets.weather.enabled", false);
 pref("browser.newtabpage.activity-stream.system.showWeather", false);
 pref("browser.newtabpage.activity-stream.widgets.system.weather.enabled", false);
+
+// Lobbies (the left bar): per Kevin's v2 spec ("DoorWorks Specification and
+// Markups", 2026-10-27), the left bar shows "similar graphics" to Waterfox's
+// tabs, but used for bookmark-like saved Indoor Space lobbies instead of
+// ordinary browsing tabs - pin/unpin, drag to reorder, X to remove, scroll
+// when the list overflows, a settings icon at the bottom.
+//
+// This turns on Firefox's own modern sidebar + vertical-tabs feature
+// (sidebar.revamp / sidebar.verticalTabs - see browser/components/sidebar/
+// browser-sidebar.js) as the base to build "Lobbies" from, rather than
+// writing a tab strip from scratch: it already puts the tab list in the
+// left bar, already supports pin (top section, separator, then the rest),
+// drag-to-reorder, and scrolling when the list overflows - all of which the
+// spec describes identically. sidebar.visibility=always-show matches the
+// spec's always-visible left bar (not an auto-hiding one).
+//
+// Not done by this alone, and NOT yet built: relabeling "Tabs" to
+// "Lobbies" anywhere Firefox's own UI names it, moving the remove ("X")
+// control to the upper-left corner of each entry (native Firefox puts it
+// on hover, not a fixed corner), and the spec's bookmark-like persistence -
+// "recent lobbies will be saved at the top of the 'other' lobbies after
+// they are closed" is not how native open/vertical tabs behave (a closed
+// tab is just gone); that needs real new storage/UI work, tracked
+// separately. This pref change alone is a visible first slice: the tab
+// list now lives in the left bar with pin/drag/scroll working, nothing
+// more.
+pref("sidebar.revamp", true);
+pref("sidebar.verticalTabs", true);
+pref("sidebar.visibility", "always-show");
