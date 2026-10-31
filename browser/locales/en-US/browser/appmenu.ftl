@@ -20,7 +20,7 @@ appmenuitem-banner-update-restart =
     .label = Update available — restart now
 
 appmenuitem-new-tab =
-    .label = New Tab
+    .label = New Lobby
 appmenuitem-new-window =
     .label = New Window
 appmenuitem-new-private-window =
@@ -55,12 +55,21 @@ appmenuitem-exit2 =
             [linux] Quit
            *[other] Exit
         }
+# DoorWorks: per the v2 spec, this button is meant to become "Dashboard"
+# (replacing the hamburger/app menu with a large Dashboard button opening a
+# panel of Registration Authority/MOA Manager/MailSlot/Password Vault
+# icons). This is the safe, text-only slice of that: renaming the tooltip
+# and accessible label. The actual panel contents (currently the normal
+# Firefox app menu) and making "Dashboard" show as visible on-toolbar text
+# (not just tooltip/a11y label - the button is icon-only by default, a
+# separate CSS-level change) are NOT done here, tracked as a larger,
+# separate follow-up given the risk of editing this core component blind.
 appmenu-menu-button-closed2 =
-    .tooltiptext = Open application menu
-    .label = { -brand-short-name }
+    .tooltiptext = Dashboard
+    .label = Dashboard
 appmenu-menu-button-opened2 =
-    .tooltiptext = Close application menu
-    .label = { -brand-short-name }
+    .tooltiptext = Dashboard
+    .label = Dashboard
 
 # Settings is now used to access the browser settings across all platforms,
 # instead of Options or Preferences.
