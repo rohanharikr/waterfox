@@ -80,8 +80,8 @@ menu-file-open-file =
 menu-file-close-tab =
     .label =
         { $tabCount ->
-            [1] Close Tab
-           *[other] Close { $tabCount } Tabs
+            [1] Close Lobby
+           *[other] Close { $tabCount } Lobbies
         }
     .accesskey = C
 menu-file-close-window =
@@ -149,7 +149,7 @@ menu-view-bookmarks =
 menu-view-history-button =
     .label = History
 menu-view-synced-tabs-sidebar =
-    .label = Synced Tabs
+    .label = Synced Lobbies
 menu-view-full-zoom =
     .label = Zoom
     .accesskey = Z
@@ -205,7 +205,7 @@ menu-view-close-readerview =
 ##
 
 menu-view-show-all-tabs =
-    .label = Show All Tabs
+    .label = Show All Lobbies
     .accesskey = A
 menu-view-bidi-switch-page-direction =
     .label = Switch Page Direction
@@ -221,7 +221,7 @@ menu-history-show-all-history =
 menu-history-clear-recent-history =
     .label = Clear Recent History…
 menu-history-synced-tabs =
-    .label = Synced Tabs
+    .label = Synced Lobbies
 menu-history-restore-last-session =
     .label = Restore Previous Session
 menu-history-hidden-tabs =
@@ -242,14 +242,14 @@ menu-bookmarks-menu =
 menu-bookmarks-manage =
     .label = Manage Bookmarks
 menu-bookmark-tab =
-    .label = Bookmark Current Tab…
+    .label = Bookmark Current Lobby…
 menu-edit-bookmark =
     .label = Edit This Bookmark…
 # "Search" is a verb, as in "Search in bookmarks"
 menu-bookmarks-search =
     .label = Search Bookmarks
 menu-bookmarks-all-tabs =
-    .label = Bookmark All Tabs…
+    .label = Bookmark All Lobbies…
 menu-bookmarks-toolbar =
     .label = Bookmarks Toolbar
 menu-bookmarks-other =
