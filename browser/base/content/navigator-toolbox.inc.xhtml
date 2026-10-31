@@ -199,6 +199,28 @@
                    id="vertical-spacer"
                    removable="false"
                    overflows="false"/>
+      <!-- DoorWorks breadcrumb, placeholder only (2026-10-31): the v2
+           spec wants the address bar and back button replaced entirely
+           with breadcrumbs ("Lobby -> current Indoor Space"). Not done
+           here on purpose: there's no Lobby/Corridor navigation content
+           built yet for a real breadcrumb to reflect, and removing the
+           actual address bar would mean losing working navigation for
+           everything else being tested right now, for a feature that
+           can't show real data yet either way. This is a static,
+           non-interactive label sitting alongside (not replacing) the
+           real address bar below - purely to get the visual concept in
+           place. Real breadcrumb wiring (reading the actual Lobby/Indoor
+           Space hierarchy, replacing rather than sitting beside the
+           urlbar) is a separate, later task once that hierarchy exists. -->
+      <toolbaritem id="doorworks-breadcrumb-container"
+                   class="doorworks-breadcrumb-container"
+                   removable="false"
+                   overflows="false"
+                   style="display: flex; align-items: center; padding-inline: 8px;">
+        <label id="doorworks-breadcrumb-placeholder"
+               class="doorworks-breadcrumb-placeholder"
+               style="opacity: 0.7; font-size: 0.9em; white-space: nowrap;">Lobby</label>
+      </toolbaritem>
       <toolbaritem id="urlbar-container"
                    class="urlbar-container"
                    removable="false"
