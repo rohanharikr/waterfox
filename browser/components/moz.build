@@ -38,6 +38,7 @@ DIRS += [
     "controlcenter",
     "customizableui",
     "customkeys",
+    "doorworks",
     "downloads",
     "enterprisepolicies",
     "extensions",
