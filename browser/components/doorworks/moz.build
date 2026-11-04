@@ -1,0 +1,17 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Registers DoorWorksLobbies.sys.mjs so it gets packaged into the omnijar
+# and is resolvable via moz-src:///browser/components/doorworks/... .
+# Without this, the file sits on disk but moz-src: resolution fails with
+# "Failed to load moz-src:///..." because nothing copied it into the
+# packaged build output - same bug class as the earlier jar.mn omission
+# for browser-doorworks.js, just a different manifest for .sys.mjs files.
+
+MOZ_SRC_FILES += [
+    "DoorWorksLobbies.sys.mjs",
+]
+
+with Files("**"):
+    BUG_COMPONENT = ("Firefox", "General")
