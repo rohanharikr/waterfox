@@ -40,34 +40,14 @@
                      hidden="true"/>
       <toolbarseparator id="appMenu-fxa-separator" class="proton-zap"/>
 
-      <!-- DoorWorks Dashboard, placeholder scaffold (2026-10-31): per the
-           v2 spec, this button is meant to become the large "Dashboard"
-           button replacing the hamburger menu, revealing a panel with four
-           large icons (Registration Authority, MOA Manager, MailSlot,
-           Password Vault Manager) plus quick stats beside each. None of
-           those four panels are built yet, so these are inert
-           (disabled="true") placeholders only - no command, no
-           oncommand/addEventListener wiring, nothing to break. Real icons
-           and the actual sub-panels are a separate, later task once those
-           four features exist to link to. -->
-      <html:h2 class="subview-subheader">Dashboard</html:h2>
-      <toolbarbutton id="appMenu-doorworks-registration-authority"
-                     class="subviewbutton"
-                     label="Registration Authority"
-                     disabled="true"/>
-      <toolbarbutton id="appMenu-doorworks-moa-manager"
-                     class="subviewbutton"
-                     label="MOA Manager"
-                     disabled="true"/>
-      <toolbarbutton id="appMenu-doorworks-mailslot"
-                     class="subviewbutton"
-                     label="MailSlot"
-                     disabled="true"/>
-      <toolbarbutton id="appMenu-doorworks-password-vault"
-                     class="subviewbutton"
-                     label="Password Vault"
-                     disabled="true"/>
-      <toolbarseparator/>
+      <!-- The DoorWorks Dashboard scaffold that used to live here
+           (2026-10-31) moved out to its own standalone toolbar button and
+           panel - see #doorworks-dashboard-button and
+           #doorworks-dashboard-panel in navigator-toolbox.inc.xhtml and
+           main-popupset.inc.xhtml (2026-11-04). Kevin's ask was for the
+           Dashboard to be a genuinely separate button so the two UX modes
+           can just swap which one is visible, rather than the hamburger
+           menu being repurposed to contain it. -->
 
       <toolbarbutton id="appMenu-new-tab-button2"
                      class="subviewbutton"

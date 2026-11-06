@@ -66,6 +66,16 @@ pref("browser.newtabpage.activity-stream.widgets.system.weather.enabled", false)
 // separately. This pref change alone is a visible first slice: the tab
 // list now lives in the left bar with pin/drag/scroll working, nothing
 // more.
+// 2026-11-05: live-toggling these two via browser-doorworks.js's "DoorWorks:
+// Toggle Revised UI" menu item (clearUserPref/setBoolPref while the browser
+// is already running) hits a real crash in Waterfox's own sidebar code -
+// SidebarState.sys.mjs's "set launcherVisible" calls
+// this[#launcherEl].requestUpdate(), which isn't always callable at the
+// moment the pref-change observer in SidebarManager.sys.mjs fires. These two
+// prefs were removed from that toggle's live Prefs list for exactly this
+// reason (see browser-doorworks.js's comment there) - they're set here as
+// default-branch values only, meaning a full restart is needed to change the
+// Lobbies sidebar's vertical-tabs visual, not a live toggle.
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");

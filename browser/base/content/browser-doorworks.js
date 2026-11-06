@@ -77,17 +77,24 @@ var DoorWorksUI = {
             name: 'browser.newtabpage.activity-stream.widgets.system.weather.enabled',
             upstream: true // assumed, see comment above
         },
-        // Lobbies (left bar): see 06-doorworks.js's comment on these same
-        // two prefs. Both default false upstream (confirmed in
-        // browser/components/sidebar/browser-sidebar.js's
-        // defineLazyPreferenceGetter calls), so toggling this off actually
-        // turns off Firefox's native vertical-tabs sidebar and reverts to
-        // the ordinary horizontal tab strip. sidebar.visibility is
-        // deliberately NOT in this list - 06-doorworks.js sets it to
-        // "always-show", which is already Firefox's own upstream default,
-        // so there's nothing to revert.
-        { name: 'sidebar.revamp', upstream: false },
-        { name: 'sidebar.verticalTabs', upstream: false },
+        // sidebar.revamp and sidebar.verticalTabs are deliberately NOT in
+        // this live-toggle list (2026-11-05, moved out after a real
+        // crash): flipping them while the browser is running hits a bug
+        // in Waterfox's own sidebar code - SidebarState.sys.mjs's
+        // "set launcherVisible" calls this[#launcherEl].requestUpdate(),
+        // and that launcher element isn't always in a state where that
+        // method exists when the pref-change observer
+        // (SidebarManager.sys.mjs's handleVerticalTabsPrefChange) fires
+        // from our clearUserPref/setBoolPref calls - TypeError, and
+        // severely enough to crash the whole browser and corrupt session
+        // restore on the next launch. 06-doorworks.js's comment on these
+        // same two prefs already flagged this general area as having
+        // "known limitations" with the native-vertical-tabs approach;
+        // this is that limitation actually materializing. These two
+        // prefs now only take effect via 06-doorworks.js's default-branch
+        // value - toggling DoorWorks UX changes everything else live, but
+        // changing the Lobbies sidebar's vertical-tabs visual specifically
+        // needs a full restart, not a live toggle.
         // Bookmarks toolbar: upstream default is "newtab" (shown only on
         // the new-tab page), not a bool - apply() handles string prefs too.
         { name: 'browser.toolbars.bookmarks.visibility', upstream: 'newtab' }
@@ -114,6 +121,31 @@ var DoorWorksUI = {
             } else {
                 Services.prefs.setBoolPref(name, upstream);
             }
+        }
+        this.applyDashboardButtonVisibility(enabled);
+    },
+
+    // Dashboard and Lobbies buttons (2026-11-04/05): separate toolbar
+    // buttons, not the hamburger menu relabeled - per Kevin's correction,
+    // the two UX modes should just swap which ones are visible.
+    // enabled=true (DoorWorks revisions) shows #doorworks-dashboard-item
+    // and #doorworks-lobbies-item, hides #PanelUI-button; enabled=false
+    // (default Waterfox UX) is the reverse. Elements may not exist yet on
+    // first call (same DOMContentLoaded timing concern as the Tools-menu
+    // item below), so this no-ops safely if they're missing - init()
+    // re-runs apply() after wiring, which re-triggers this too.
+    applyDashboardButtonVisibility(enabled) {
+        const dashboardItem = document.getElementById('doorworks-dashboard-item');
+        const lobbiesItem = document.getElementById('doorworks-lobbies-item');
+        const hamburgerItem = document.getElementById('PanelUI-button');
+        if (dashboardItem) {
+            dashboardItem.hidden = !enabled;
+        }
+        if (lobbiesItem) {
+            lobbiesItem.hidden = !enabled;
+        }
+        if (hamburgerItem) {
+            hamburgerItem.hidden = enabled;
         }
     },
 
@@ -156,6 +188,26 @@ var DoorWorksUI = {
             document.addEventListener('DOMContentLoaded', wireMenuItem, { once: true });
         } else {
             wireMenuItem();
+        }
+
+        // Dashboard button: open its arrow panel on click, and re-apply
+        // visibility now that the toolbar markup actually exists (the first
+        // apply() call above may have no-opped if this ran before
+        // DOMContentLoaded).
+        const wireDashboardButton = () => {
+            this.applyDashboardButtonVisibility(this.isEnabled());
+            const button = document.getElementById('doorworks-dashboard-button');
+            const panel = document.getElementById('doorworks-dashboard-panel');
+            if (button && panel) {
+                button.addEventListener('command', () => {
+                    panel.openPopup(button, 'bottomright topright');
+                });
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', wireDashboardButton, { once: true });
+        } else {
+            wireDashboardButton();
         }
     }
 };
