@@ -20,6 +20,14 @@ const toolsNameMap = {
   viewBookmarksSidebar: "bookmarks",
   viewOpenTabsSidebar: "opentabs",
   viewCPMSidebar: "passwords",
+  // DoorWorks Lobbies (2026-11-06): registered the same way as the other
+  // built-in tools above, so it shows in the native vertical-tabs
+  // launcher bar with matching chrome - see sidebar-lobbies.mjs and the
+  // generateSidebarsMap entry below. Known gap: this is always registered
+  // regardless of the DoorWorks UX toggle state (unlike the Dashboard/
+  // Lobbies toolbar buttons, which hide/show together) - gating this on
+  // the same toggle is follow-up work, not done here.
+  viewLobbiesSidebar: "lobbies",
 };
 const EXPAND_ON_HOVER_DEBOUNCE_TIMEOUT_MS = 1000;
 const LAUNCHER_SPLITTER_WIDTH = 4;
@@ -181,6 +189,17 @@ var SidebarController = {
           gleanEvent: Glean.bookmarks.sidebarToggle,
           gleanClickEvent: Glean.sidebar.bookmarksIconClick,
           recordSidebarVersion: true,
+        }),
+      ],
+      [
+        "viewLobbiesSidebar",
+        this.makeSidebar({
+          name: "lobbies",
+          elementId: "sidebar-switcher-lobbies",
+          url: "chrome://browser/content/sidebar/sidebar-lobbies.html",
+          menuL10nId: "sidebar-menu-lobbies-label",
+          revampL10nId: "sidebar-menu-lobbies-label",
+          iconUrl: "chrome://browser/skin/bookmark-hollow.svg",
         }),
       ],
     ]);

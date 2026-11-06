@@ -80,6 +80,17 @@ pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");
 
+// Adds the new "lobbies" sidebar tool (sidebar-lobbies.mjs, registered in
+// browser-sidebar.js's generateSidebarsMap/toolsNameMap, 2026-11-06) to the
+// launcher bar's icon list, alongside Firefox's built-in tools. Set
+// explicitly as the full list (not just appending "lobbies" via some other
+// mechanism) because the upstream default for this pref is an empty string
+// that only gets populated with SidebarManager.sys.mjs's own hardcoded
+// DEFAULT_LAUNCHER_TOOLS constant on a migration path for new profiles -
+// setting it directly here is more reliable than depending on that
+// migration logic to run and then trying to append to its result.
+pref("sidebar.main.tools", "aichat,syncedtabs,history,bookmarks,opentabs,lobbies");
+
 // Top bar: "The bookmarks bar will be removed." (spec). Upstream default is
 // "newtab" (only shown on the new-tab page); "never" hides it everywhere.
 pref("browser.toolbars.bookmarks.visibility", "never");
