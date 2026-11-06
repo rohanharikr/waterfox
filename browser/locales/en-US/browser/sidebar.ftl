@@ -151,6 +151,9 @@ sidebar-menu-open-tabs-label =
   .label = Open tabs
 sidebar-menu-bookmarks-label =
   .label = Bookmarks
+# DoorWorks Lobbies tool label (2026-11-06) - see sidebar-lobbies.mjs.
+sidebar-menu-lobbies-label =
+  .label = Lobbies
 sidebar-menu-customize-label =
   .label = Customize sidebar
 sidebar-menu-contextual-password-manager-label =
