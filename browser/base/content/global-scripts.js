@@ -21,6 +21,8 @@
   Services.scriptloader.loadSubScript("chrome://browser/content/utilityOverlay.js", this);
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-sets.js", this);
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-doorworks.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/browser-doorworks-lobbies.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/browser-doorworks-breadcrumbs.js", this);
   if (AppConstants.platform == "macosx") {
     Services.scriptloader.loadSubScript("chrome://global/content/macWindowMenu.js", this);
   }

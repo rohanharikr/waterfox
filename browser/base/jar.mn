@@ -60,6 +60,8 @@ browser.jar:
         content/browser/browser-sync.js                     (content/browser-sync.js)
         content/browser/browser-customtitlebar.js           (content/browser-customtitlebar.js)
         content/browser/browser-doorworks.js                (content/browser-doorworks.js)
+        content/browser/browser-doorworks-lobbies.js        (content/browser-doorworks-lobbies.js)
+        content/browser/browser-doorworks-breadcrumbs.js    (content/browser-doorworks-breadcrumbs.js)
         content/browser/browser-toolbarKeyNav.js            (content/browser-toolbarKeyNav.js)
         content/browser/browser-thumbnails.js               (content/browser-thumbnails.js)
         content/browser/browser-trustPanel.js               (content/browser-trustPanel.js)

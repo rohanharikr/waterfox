@@ -277,6 +277,57 @@
     </panel>
   </html:template>
 
+  <!-- DoorWorks Dashboard panel (2026-11-04): opened by the standalone
+       #doorworks-dashboard-button in navigator-toolbox.inc.xhtml. These four
+       entries moved here from the old hamburger-menu scaffold
+       (appmenu-viewcache.inc.xhtml) - same inert disabled="true"
+       placeholders, no command wiring, since none of the four features
+       they'll link to (Registration Authority, MOA Manager, MailSlot,
+       Password Vault) exist yet. Real icons/sub-panels are a separate,
+       later task. -->
+  <panel id="doorworks-dashboard-panel" type="arrow" orient="vertical" noautofocus="true">
+    <vbox class="panel-subview-body">
+      <toolbarbutton id="doorworks-dashboard-registration-authority"
+                     class="subviewbutton"
+                     label="Registration Authority"
+                     disabled="true"/>
+      <toolbarbutton id="doorworks-dashboard-moa-manager"
+                     class="subviewbutton"
+                     label="MOA Manager"
+                     disabled="true"/>
+      <toolbarbutton id="doorworks-dashboard-mailslot"
+                     class="subviewbutton"
+                     label="MailSlot"
+                     disabled="true"/>
+      <toolbarbutton id="doorworks-dashboard-password-vault"
+                     class="subviewbutton"
+                     label="Password Vault"
+                     disabled="true"/>
+    </vbox>
+  </panel>
+
+  <!-- DoorWorks Lobbies panel (2026-11-05): demo UI over
+       DoorWorksLobbies.sys.mjs. Populated dynamically on popupshowing by
+       browser-doorworks-lobbies.js - the two vboxes below start empty and
+       get filled with one row per lobby (label to navigate + pin/unpin
+       button), plus a "No lobbies yet" placeholder row when a list is
+       empty. The seed button lets you add the current page as a lobby
+       without a real door-link to click, since none exist yet - demo/dev
+       convenience only, not part of the real door-link flow. -->
+  <panel id="doorworks-lobbies-panel" type="arrow" orient="vertical" noautofocus="true">
+    <vbox class="panel-subview-body" id="doorworks-lobbies-panel-body">
+      <html:h2 class="subview-subheader">Pinned Lobbies</html:h2>
+      <vbox id="doorworks-lobbies-pinned-list"/>
+      <toolbarseparator/>
+      <html:h2 class="subview-subheader">Other Lobbies</html:h2>
+      <vbox id="doorworks-lobbies-other-list"/>
+      <toolbarseparator/>
+      <toolbarbutton id="doorworks-lobbies-seed-current-page"
+                     class="subviewbutton"
+                     label="Add current page as a Lobby (demo)"/>
+    </vbox>
+  </panel>
+
   <html:template id="editBookmarkPanelTemplate">
     <panel id="editBookmarkPanel"
            class="panel-no-padding"

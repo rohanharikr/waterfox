@@ -199,27 +199,23 @@
                    id="vertical-spacer"
                    removable="false"
                    overflows="false"/>
-      <!-- DoorWorks breadcrumb, placeholder only (2026-10-31): the v2
-           spec wants the address bar and back button replaced entirely
-           with breadcrumbs ("Lobby -> current Indoor Space"). Not done
-           here on purpose: there's no Lobby/Corridor navigation content
-           built yet for a real breadcrumb to reflect, and removing the
-           actual address bar would mean losing working navigation for
-           everything else being tested right now, for a feature that
-           can't show real data yet either way. This is a static,
-           non-interactive label sitting alongside (not replacing) the
-           real address bar below - purely to get the visual concept in
-           place. Real breadcrumb wiring (reading the actual Lobby/Indoor
-           Space hierarchy, replacing rather than sitting beside the
-           urlbar) is a separate, later task once that hierarchy exists. -->
+      <!-- DoorWorks breadcrumb (2026-11-05): real trail now, filled in by
+           browser-doorworks-breadcrumbs.js as the active tab navigates.
+           Still sitting alongside (not replacing) the real address bar -
+           fully replacing the urlbar with breadcrumb-only navigation is
+           still a separate, later task (would mean losing working
+           navigation for a demo that still needs it for lots of other
+           testing). #doorworks-breadcrumb-trail starts empty and gets one
+           label per trail entry plus a separator, added/removed on each
+           navigation - see that file for the room-naming and
+           dedup-by-truncation rules (Kevin's algorithm). -->
       <toolbaritem id="doorworks-breadcrumb-container"
                    class="doorworks-breadcrumb-container"
                    removable="false"
                    overflows="false"
                    style="display: flex; align-items: center; padding-inline: 8px;">
-        <label id="doorworks-breadcrumb-placeholder"
-               class="doorworks-breadcrumb-placeholder"
-               style="opacity: 0.7; font-size: 0.9em; white-space: nowrap;">Lobby</label>
+        <hbox id="doorworks-breadcrumb-trail"
+              style="align-items: center; font-size: 0.9em; white-space: nowrap;"/>
       </toolbaritem>
       <toolbaritem id="urlbar-container"
                    class="urlbar-container"
@@ -582,6 +578,64 @@
                      badged="true"
                      consumeanchor="PanelUI-button"
                      data-l10n-id="appmenu-menu-button-closed2"/>
+    </toolbaritem>
+
+    <!-- DoorWorks Dashboard button (2026-11-04): a genuinely separate
+         toolbar button, not a relabeled hamburger menu (that earlier
+         scaffold is reverted - see appmenu.ftl and
+         appmenu-viewcache.inc.xhtml). Hidden by default; DoorWorksUI.apply()
+         in browser-doorworks.js toggles this button's and PanelUI-button's
+         "hidden" attribute oppositely, so switching the UX mode just swaps
+         which one is visible, per Kevin's ask. Opens #doorworks-dashboard-panel
+         (defined in main-popupset.inc.xhtml) directly via a command
+         listener - no command/oncommand wiring here, matching the pattern
+         used for the DoorWorks toggle menu item (CSP has no unsafe-inline). -->
+    <toolbaritem id="doorworks-dashboard-item"
+                 removable="false"
+                 hidden="true">
+      <!-- Forced sizing + explicit child label (2026-11-05): two layered
+           fixes for a demo-only button with no real icon. (1) Without an
+           icon, the button's anonymous toolbarbutton-icon/
+           toolbarbutton-text content collapsed to 0x0 at 0.5 opacity -
+           never identified the exact theme rule responsible despite
+           checking toolbarbutton.css, toolbarbuttons.css, and
+           customizableui's panelUI-shared.css/customizeMode.css; fixed
+           pragmatically with the forced inline size/opacity below. (2)
+           Even after that, the TEXT stayed invisible: the label="..."
+           attribute's auto-generated .toolbarbutton-text span is
+           visually hidden by default for icon-only toolbar buttons
+           (meant to stay as an accessible name only, not visible text,
+           when a real icon is present) - inline style on the parent
+           button doesn't override that child's own stylesheet rule. Fix:
+           drop the label="" attribute entirely and use an explicit,
+           directly-styled <label> child instead, which isn't subject to
+           that hiding rule. Both fixes are pragmatic/demo-scoped;
+           revisit once a real icon exists for this button. -->
+      <toolbarbutton id="doorworks-dashboard-button"
+                     class="toolbarbutton-1"
+                     tooltiptext="Dashboard"
+                     style="min-width: 80px; min-height: 28px; opacity: 1; padding-inline: 8px; display: flex; align-items: center; justify-content: center;">
+        <label value="Dashboard" style="pointer-events: none; opacity: 1; visibility: visible;"/>
+      </toolbarbutton>
+    </toolbaritem>
+
+    <!-- DoorWorks Lobbies button (2026-11-05): opens
+         #doorworks-lobbies-panel, a minimal demo UI over the
+         DoorWorksLobbies.sys.mjs backend (pinned/other lists, click to
+         navigate the active tab in place, pin/unpin). Shown/hidden
+         alongside the Dashboard button under the same DoorWorks UX
+         toggle - see browser-doorworks-lobbies.js. -->
+    <toolbaritem id="doorworks-lobbies-item"
+                 removable="false"
+                 hidden="true">
+      <!-- Same two layered fixes as doorworks-dashboard-button above
+           (forced sizing + explicit child label instead of label=""). -->
+      <toolbarbutton id="doorworks-lobbies-button"
+                     class="toolbarbutton-1"
+                     tooltiptext="Lobbies"
+                     style="min-width: 70px; min-height: 28px; opacity: 1; padding-inline: 8px; display: flex; align-items: center; justify-content: center;">
+        <label value="Lobbies" style="pointer-events: none; opacity: 1; visibility: visible;"/>
+      </toolbarbutton>
     </toolbaritem>
     <hbox class="titlebar-spacer" type="post-tabs"/>
 #include private-browsing-indicator.inc.xhtml
