@@ -339,6 +339,31 @@
     </vbox>
   </panel>
 
+  <!-- DoorWorks user credential-badge panel (2026-11-11): opened by the
+       standalone #doorworks-badge-button in navigator-toolbox.inc.xhtml.
+       Per v06 spec page 7, this shows "the badge as seen by occupants of
+       the current room" - Osmio's lower-value-display option, so what's
+       shown here may differ from what the Registration Authority tile in
+       the Dashboard panel shows for the same person. No real badge/OIQP
+       backend exists yet, so this is the same kind of spec-placeholder
+       content as the "CITY OF OSMIO" mockup on page 10 (and deliberately
+       not wired to the Dashboard panel's Registration Authority tile,
+       since the whole point of this separate view is that the two can
+       differ). -->
+  <panel id="doorworks-badge-panel" type="arrow" orient="vertical" noautofocus="true">
+    <vbox class="panel-subview-body" style="padding: 10px; min-width: 220px;">
+      <label value="City of Osmio" style="font-weight: 600; font-size: 1.05em;"/>
+      <toolbarseparator/>
+      <label value="&#10003; Email"/>
+      <label value="&#10003; SMS"/>
+      <label value="&#10003; Photo ID"/>
+      <label value="Face-to-Face" style="opacity: 0.6;"/>
+      <toolbarseparator/>
+      <label value="Foundational Certificate rzzp" style="font-size: 0.85em; opacity: 0.8;"/>
+      <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
+    </vbox>
+  </panel>
+
   <!-- DoorWorks Lobbies panel (2026-11-05): demo UI over
        DoorWorksLobbies.sys.mjs. Populated dynamically on popupshowing by
        browser-doorworks-lobbies.js - the two vboxes below start empty and

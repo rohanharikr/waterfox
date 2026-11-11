@@ -162,12 +162,18 @@ var DoorWorksUI = {
     applyDashboardButtonVisibility(enabled) {
         const dashboardItem = document.getElementById('doorworks-dashboard-item');
         const lobbiesItem = document.getElementById('doorworks-lobbies-item');
+        const badgeItem = document.getElementById('doorworks-badge-item');
         const hamburgerItem = document.getElementById('PanelUI-button');
         if (dashboardItem) {
             dashboardItem.hidden = !enabled;
         }
         if (lobbiesItem) {
             lobbiesItem.hidden = !enabled;
+        }
+        // User credential-badge button (2026-11-11, spec page 7) - shows/
+        // hides alongside Dashboard/Lobbies under the same toggle.
+        if (badgeItem) {
+            badgeItem.hidden = !enabled;
         }
         if (hamburgerItem) {
             hamburgerItem.hidden = enabled;
@@ -252,6 +258,25 @@ var DoorWorksUI = {
             document.addEventListener('DOMContentLoaded', wireDashboardButton, { once: true });
         } else {
             wireDashboardButton();
+        }
+
+        // User credential-badge button (2026-11-11, spec page 7) - opens
+        // its own small arrow panel, separate from wireDashboardButton
+        // above since it's a different button/panel pair; same
+        // DOMContentLoaded-deferred wiring pattern.
+        const wireBadgeButton = () => {
+            const button = document.getElementById('doorworks-badge-button');
+            const panel = document.getElementById('doorworks-badge-panel');
+            if (button && panel) {
+                button.addEventListener('command', () => {
+                    panel.openPopup(button, 'bottomright topright');
+                });
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', wireBadgeButton, { once: true });
+        } else {
+            wireBadgeButton();
         }
     }
 };
