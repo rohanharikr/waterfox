@@ -614,8 +614,18 @@
       <toolbarbutton id="doorworks-dashboard-button"
                      class="toolbarbutton-1"
                      tooltiptext="Dashboard"
-                     style="min-width: 80px; min-height: 28px; opacity: 1; padding-inline: 8px; display: flex; align-items: center; justify-content: center;">
+                     style="min-width: 80px; min-height: 28px; opacity: 1; padding-inline: 8px; display: flex; align-items: center; justify-content: center; position: relative;">
         <label value="Dashboard" style="pointer-events: none; opacity: 1; visibility: visible;"/>
+        <!-- Pending-PII-license-request badge (2026-11-11), per the v06
+             spec's "red badge on the Dashboard button indicating that the
+             PII License Request is pending" (pages 9-10 mockups). Hidden
+             by default - no real PII-license-request backend exists yet
+             to drive this for real, so it's only ever toggled by the demo
+             button in #doorworks-dashboard-panel (see
+             DoorWorksUI.toggleDemoBadge() in browser-doorworks.js). -->
+        <html:span id="doorworks-dashboard-badge"
+                   hidden="true"
+                   style="position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; border-radius: 7px; background: #d70022; color: white; font-size: 10px; line-height: 14px; text-align: center; pointer-events: none;">1</html:span>
       </toolbarbutton>
     </toolbaritem>
 

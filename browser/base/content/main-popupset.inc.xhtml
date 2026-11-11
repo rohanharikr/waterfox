@@ -277,32 +277,65 @@
     </panel>
   </html:template>
 
-  <!-- DoorWorks Dashboard panel (2026-11-04): opened by the standalone
-       #doorworks-dashboard-button in navigator-toolbox.inc.xhtml. These four
-       entries moved here from the old hamburger-menu scaffold
-       (appmenu-viewcache.inc.xhtml) - same inert disabled="true"
-       placeholders, no command wiring, since none of the four features
-       they'll link to (Registration Authority, MOA Manager, MailSlot,
-       Password Vault) exist yet. Real icons/sub-panels are a separate,
-       later task. -->
+  <!-- DoorWorks Dashboard panel (2026-11-04, reworked 2026-11-11 to match
+       the v06 spec's "Dashboard Menu" mockup, page 10): opened by the
+       standalone #doorworks-dashboard-button in navigator-toolbox.inc.xhtml.
+       The spec describes four large icons (Registration Authority/Vital
+       Records, MOA Manager, MailSlot, Password Vault), each with "primary
+       stats... shown for a quick overview" beside it, clicking an icon
+       opens that tool's manager in the Dashboard menu. None of those four
+       tools/backends exist yet (see "All of the Moving Parts" table at the
+       end of v06), so this is still a disabled, non-interactive mockup -
+       but now laid out as stat tiles instead of the old plain
+       hamburger-menu-style button list, and the stat numbers shown are the
+       literal placeholder figures from the spec's own mockup screenshot,
+       not live data from anywhere. Swap in real icons/stats once each
+       backend exists. -->
   <panel id="doorworks-dashboard-panel" type="arrow" orient="vertical" noautofocus="true">
-    <vbox class="panel-subview-body">
+    <vbox class="panel-subview-body" style="padding: 8px; min-width: 260px;">
       <toolbarbutton id="doorworks-dashboard-registration-authority"
                      class="subviewbutton"
-                     label="Registration Authority"
-                     disabled="true"/>
+                     disabled="true"
+                     style="flex-direction: column; align-items: flex-start; height: auto; padding: 6px 8px;">
+        <label value="Registration Authority" style="font-weight: 600;"/>
+        <label value="Foundational Certificate rzzp" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
+      </toolbarbutton>
+      <toolbarseparator/>
       <toolbarbutton id="doorworks-dashboard-moa-manager"
                      class="subviewbutton"
-                     label="MOA Manager"
-                     disabled="true"/>
+                     disabled="true"
+                     style="flex-direction: column; align-items: flex-start; height: auto; padding: 6px 8px;">
+        <label value="MOA Manager" style="font-weight: 600;"/>
+        <label value="PII queries - hour: 10 / day: 124 / week: 633 / month: 1297" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="Pending license requests: 2" style="font-size: 0.85em; opacity: 0.8;"/>
+      </toolbarbutton>
+      <toolbarseparator/>
       <toolbarbutton id="doorworks-dashboard-mailslot"
                      class="subviewbutton"
-                     label="MailSlot"
-                     disabled="true"/>
+                     disabled="true"
+                     style="flex-direction: column; align-items: flex-start; height: auto; padding: 6px 8px;">
+        <label value="MailSlot" style="font-weight: 600;"/>
+        <label value="Unread Authentic Email: 32" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="Other Unread Email: 10" style="font-size: 0.85em; opacity: 0.8;"/>
+      </toolbarbutton>
+      <toolbarseparator/>
       <toolbarbutton id="doorworks-dashboard-password-vault"
                      class="subviewbutton"
-                     label="Password Vault"
-                     disabled="true"/>
+                     disabled="true"
+                     style="flex-direction: column; align-items: flex-start; height: auto; padding: 6px 8px;">
+        <label value="Password Vault" style="font-weight: 600;"/>
+        <label value="Connected browsers: Firefox, Chrome" style="font-size: 0.85em; opacity: 0.8;"/>
+      </toolbarbutton>
+      <toolbarseparator/>
+      <!-- Demo-only control (2026-11-11): flips the pending-PII-request
+           badge on the Dashboard toolbar button, since there's no real
+           license-request backend to drive it. Not part of the spec's UI -
+           a dev/demo affordance only, same convention as the Lobbies
+           panel's "Add current page as a Lobby (demo)" button. -->
+      <toolbarbutton id="doorworks-dashboard-toggle-demo-badge"
+                     class="subviewbutton"
+                     label="Toggle pending-request badge (demo)"/>
     </vbox>
   </panel>
 
