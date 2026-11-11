@@ -580,6 +580,27 @@
                      data-l10n-id="appmenu-menu-button-closed2"/>
     </toolbaritem>
 
+    <!-- DoorWorks user credential-badge button (2026-11-11), per v06 spec
+         page 7: "To the left of the Dashboard button is a user icon.
+         Clicking this icon will show the badge as seen by occupants of
+         the current room. This is because Osmio offers the option of
+         displaying lower values so that someone who manages high value
+         assets is not revealed." No real credential/badge backend exists
+         yet (same as the Dashboard tiles below), so this shows the same
+         kind of spec-placeholder data as the "CITY OF OSMIO" badge mockup
+         on page 10 - demo/placeholder, not live. Shown/hidden alongside
+         the Dashboard/Lobbies buttons under the same DoorWorks UX toggle. -->
+    <toolbaritem id="doorworks-badge-item"
+                 removable="false"
+                 hidden="true">
+      <toolbarbutton id="doorworks-badge-button"
+                     class="toolbarbutton-1"
+                     tooltiptext="Your badge, as seen by this room"
+                     style="min-width: 32px; min-height: 28px; opacity: 1; padding-inline: 6px; display: flex; align-items: center; justify-content: center;">
+        <label value="&#128100;" style="pointer-events: none; opacity: 1; visibility: visible; font-size: 1.1em;"/>
+      </toolbarbutton>
+    </toolbaritem>
+
     <!-- DoorWorks Dashboard button (2026-11-04): a genuinely separate
          toolbar button, not a relabeled hamburger menu (that earlier
          scaffold is reverted - see appmenu.ftl and
