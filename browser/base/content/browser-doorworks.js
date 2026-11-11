@@ -123,6 +123,31 @@ var DoorWorksUI = {
             }
         }
         this.applyDashboardButtonVisibility(enabled);
+        this.refreshLobbiesSidebarTool();
+    },
+
+    // The Lobbies sidebar tool (sidebar-lobbies.mjs/"viewLobbiesSidebar") is
+    // filtered out of SidebarController.getTools() when this toggle is off
+    // (see browser-sidebar.js's getTools(), 2026-11-11 - closes the gap
+    // flagged in that file's toolsNameMap comment). getTools() itself only
+    // runs when something asks for the tool list; it's not re-evaluated
+    // automatically just because this pref changed, since nothing else
+    // about sidebar.main.tools or sidebar.revampTools changed. This forces
+    // the already-rendered launcher bar (sidebar-main.mjs) to re-render so
+    // the Lobbies icon appears/disappears immediately on toggle, the same
+    // way browser-sidebar.js itself does for a real sidebar.main.tools
+    // pref change (see its sidebarRevampTools preference-getter observer).
+    // SidebarController may not exist yet on the very first apply() call at
+    // window load (it's wired up later than this script runs) - that's
+    // fine, since init()/show() paths read getTools() fresh anyway once
+    // the sidebar UI actually loads for the first time.
+    refreshLobbiesSidebarTool() {
+        if (typeof SidebarController === 'undefined') {
+            return;
+        }
+        if (SidebarController.revampComponentsLoaded && SidebarController.sidebarMain) {
+            SidebarController.sidebarMain.requestUpdate();
+        }
     },
 
     // Dashboard and Lobbies buttons (2026-11-04/05): separate toolbar
@@ -151,6 +176,16 @@ var DoorWorksUI = {
 
     toggle() {
         Services.prefs.setBoolPref(this.MasterPref, !this.isEnabled());
+    },
+
+    // See the "Toggle pending-request badge (demo)" button in
+    // #doorworks-dashboard-panel (main-popupset.inc.xhtml) - demo-only,
+    // not wired to any real pending-PII-license-request state.
+    toggleDemoBadge() {
+        const badge = document.getElementById('doorworks-dashboard-badge');
+        if (badge) {
+            badge.hidden = !badge.hidden;
+        }
     },
 
     init() {
@@ -202,6 +237,15 @@ var DoorWorksUI = {
                 button.addEventListener('command', () => {
                     panel.openPopup(button, 'bottomright topright');
                 });
+            }
+            // Demo-only badge toggle (2026-11-11) - see the comment on this
+            // button in main-popupset.inc.xhtml. No real PII-license-request
+            // backend exists to drive #doorworks-dashboard-badge, so this is
+            // just a way to show what the spec's pending-request indicator
+            // looks like during a demo.
+            const badgeToggle = document.getElementById('doorworks-dashboard-toggle-demo-badge');
+            if (badgeToggle) {
+                badgeToggle.addEventListener('command', () => this.toggleDemoBadge());
             }
         };
         if (document.readyState === 'loading') {

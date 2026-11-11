@@ -2066,6 +2066,24 @@ var SidebarController = {
   getTools() {
     return Object.keys(toolsNameMap)
       .filter(commandID => this.sidebars.get(commandID))
+      // DoorWorks Lobbies (2026-11-11): hide this tool from the launcher
+      // bar/customize list when the DoorWorks UX toggle is off, matching
+      // the Dashboard/Lobbies toolbar buttons (which hide/show together
+      // via DoorWorksUI.applyDashboardButtonVisibility). This closes the
+      // gap flagged in toolsNameMap's comment above (2026-11-06) - the
+      // tool was previously always registered regardless of toggle state.
+      // DoorWorksUI is a window-global defined in browser-doorworks.js,
+      // loaded via global-scripts.js's <script> tag before browser-main.js
+      // (which is what loads this file via loadSubScript) runs, so it's
+      // already defined by the time getTools() is ever called - the
+      // typeof guard is defensive only, in case getTools() is ever called
+      // unusually early.
+      .filter(
+        commandID =>
+          commandID !== "viewLobbiesSidebar" ||
+          typeof DoorWorksUI === "undefined" ||
+          DoorWorksUI.isEnabled()
+      )
       .map(commandID => {
         const sidebar = this.sidebars.get(commandID);
         const disabled = !this.sidebarTools.includes(toolsNameMap[commandID]);
