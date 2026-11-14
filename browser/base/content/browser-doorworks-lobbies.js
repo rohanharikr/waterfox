@@ -14,6 +14,66 @@
 //
 // var, not const, for the same loadSubScript-scoping reason as
 // DoorWorksUI in browser-doorworks.js.
+//
+// doorworks:// real door-link entry (2026-11-14, revised): Kevin signed off
+// on doorworks:// as the real scheme for Door/InDoor-space links
+// (2026-11-12 email - "I don't see any reason to not use doorworks:// for
+// the app link... Feel free to tweak this as needed to fit requirements"),
+// per the v06 spec's own placeholder usage ("InDoor spaces are at a URL
+// like: doorworks://382.208.892.630/indoors").
+//
+// First attempt (same day) registered doorworks:// as a real Gecko
+// nsIProtocolHandler (via the runtime Services.io.registerProtocolHandler
+// API - see git history for that version if it's ever worth revisiting)
+// that transparently substituted an https: channel for the doorworks:
+// request. That hit a real bug: the substituted channel's content loaded
+// fine over the network (confirmed https://example.com on its own loads
+// instantly), but the tab's loading state never cleared - even after
+// explicitly setting channel.originalURI, which is the standard fix for
+// this class of problem. This points at deeper Gecko redirect/loadInfo
+// machinery (nsIChannelEventSink timing, docShell URI tracking) that
+// can't be reliably debugged without being able to compile and step
+// through Gecko directly, which isn't possible outside Rohan's own build.
+//
+// This version sidesteps the whole class of problem: rather than asking
+// Gecko's networking layer to resolve doorworks: as a scheme at all, Door
+// pages (the Lobby/Corridor/room pages DoorWorks itself renders, per the
+// spec - not arbitrary third-party sites) write their Door links as
+// ordinary https:// URLs with a "#doorworks-entry" fragment marker, e.g.
+// <a href="https://host/path#doorworks-entry">. That's a completely
+// standard link Gecko already knows how to load with zero new plumbing -
+// no protocol registration, no channel substitution, no actor files. The
+// marker is just a convention this file and its author-facing pages agree
+// on; onDoorworksLocationChange below (wired into the same kind of
+// addTabsProgressListener the breadcrumb trail already uses successfully)
+// watches for it, strips it before displaying/storing the URL, and treats
+// a hit as "the visitor walked through a Door" - same addOrPromoteOther
+// call site navigateTo() below already uses for a Lobbies-panel click.
+//
+// Trade-off versus a real doorworks: scheme, noted honestly: this only
+// works for pages DoorWorks itself is rendering and that follow the
+// fragment-marker convention - it's not a true OS-level "any app can hand
+// Waterfox a doorworks: link" registration (that was already out of scope
+// for this pass; see the OS-level protocol registration note on task #75).
+// What this does NOT do yet, same as before: real mTLS/client-certificate
+// authentication (the spec's "Credentials Issued?" piece) - these are
+// ordinary https links for now, that backend doesn't exist yet.
+const DOORWORKS_ENTRY_MARKER = '#doorworks-entry';
+
+function onDoorworksLocationChange(browser, uri) {
+    if (browser !== gBrowser.selectedBrowser) {
+        return;
+    }
+    if (!uri.spec.endsWith(DOORWORKS_ENTRY_MARKER)) {
+        return;
+    }
+    const strippedSpec = uri.spec.slice(0, -DOORWORKS_ENTRY_MARKER.length);
+    DoorWorksLobbiesUI.getModule()
+        .then(lobbies => lobbies.addOrPromoteOther(strippedSpec, strippedSpec))
+        .then(() => DoorWorksLobbiesUI.render())
+        .catch(() => {});
+}
+
 var DoorWorksLobbiesUI = {
     _module: null,
 
@@ -135,6 +195,45 @@ var DoorWorksLobbiesUI = {
             document.addEventListener('DOMContentLoaded', wire, { once: true });
         } else {
             wire();
+        }
+
+        // Real door-link entry (#doorworks-entry marker, see this file's
+        // header comment) - kept as its own deferred step, separate from
+        // wire() above, because it touches gBrowser directly. wire() runs
+        // on DOMContentLoaded, which is safe for plain DOM lookups
+        // (confirmed fine for the panel/button elements above and for the
+        // Dashboard/Lobbies toolbar buttons in browser-doorworks.js), but
+        // NOT safe for gBrowser itself - DoorWorksBreadcrumbs in
+        // browser-doorworks-breadcrumbs.js already hit this exact bug:
+        // this script's own DOMContentLoaded listener (registered early,
+        // during global-scripts.js's <head> parse) fires BEFORE
+        // browser-main.js's gBrowserInit.onDOMContentLoaded handler - the
+        // one that actually adds gBrowser to the window's global scope -
+        // regardless of which target (document/window) is used, because
+        // same-event listeners fire in registration order. "load" fires
+        // strictly after DOMContentLoaded has fully finished, so gBrowser
+        // is guaranteed to exist by then. The breadcrumb-trail-element
+        // check is the same "are we actually in browser.xhtml, not the
+        // Library window or macOS's menu-bar-only hidden window" guard
+        // DoorWorksBreadcrumbs uses, reused here rather than invented
+        // fresh, since this file loads into those other windows too.
+        const wireDoorworksEntryListener = () => {
+            if (!document.getElementById('doorworks-breadcrumb-trail')) {
+                return;
+            }
+            gBrowser.addTabsProgressListener({
+                onLocationChange: (browser, webProgress, request, uri, flags) => {
+                    if (!webProgress.isTopLevel) {
+                        return;
+                    }
+                    onDoorworksLocationChange(browser, uri);
+                }
+            });
+        };
+        if (document.getElementById('doorworks-breadcrumb-trail') && typeof gBrowser !== 'undefined' && gBrowser) {
+            wireDoorworksEntryListener();
+        } else {
+            window.addEventListener('load', wireDoorworksEntryListener, { once: true });
         }
     }
 };
