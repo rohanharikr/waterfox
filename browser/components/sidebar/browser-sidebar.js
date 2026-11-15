@@ -199,7 +199,15 @@ var SidebarController = {
           url: "chrome://browser/content/sidebar/sidebar-lobbies.html",
           menuL10nId: "sidebar-menu-lobbies-label",
           revampL10nId: "sidebar-menu-lobbies-label",
-          iconUrl: "chrome://browser/skin/bookmark-hollow.svg",
+          // Swapped from the bookmark-hollow.svg placeholder (2026-11-15) -
+          // home.svg (a house glyph) reads as "go to a space" far better
+          // than a bookmark icon does for Lobbies, and it's an existing
+          // shipped icon (browser/themes/shared/icons/home.svg, via
+          // jar.inc.mn's skin/classic/browser/home.svg mapping) rather than
+          // a new asset, so no new jar.mn entry or build risk. Still a
+          // placeholder in the sense that there's no Lobbies-specific
+          // artwork yet, just a better-fitting stand-in.
+          iconUrl: "chrome://browser/skin/home.svg",
         }),
       ],
     ]);
