@@ -55,6 +55,15 @@
 // fragment-marker convention - it's not a true OS-level "any app can hand
 // Waterfox a doorworks: link" registration (that was already out of scope
 // for this pass; see the OS-level protocol registration note on task #75).
+//
+// Toolbar panel vs. sidebar tool (2026-11-15 decision): both
+// #doorworks-lobbies-panel here and the sidebar-lobbies.mjs tool now read
+// from the same DoorWorksLobbies.sys.mjs backend, so they're genuinely
+// redundant. Keeping both for now rather than retiring either: the
+// sidebar tool only shows up with sidebar.revamp/verticalTabs on, and
+// this toolbar panel is the one that's been demoed and tested the most
+// so far - not worth risking either path until the sidebar tool has had
+// more real use. Revisit once it has.
 // What this does NOT do yet, same as before: real mTLS/client-certificate
 // authentication (the spec's "Credentials Issued?" piece) - these are
 // ordinary https links for now, that backend doesn't exist yet.
