@@ -69,7 +69,72 @@
 // ordinary https links for now, that backend doesn't exist yet.
 const DOORWORKS_ENTRY_MARKER = '#doorworks-entry';
 
-function onDoorworksLocationChange(browser, uri) {
+// Real signature/IDQA checking (2026-11-30): the query string before the
+// marker is the actual door link in Kevin's finalized format (Nov 27/30
+// emails) - doorworks://host/path?sigpolicyid=..&sigalg=..&digestalg=..
+// &nonce=..&idqa=24140100&sigvalue=..&cert=..[&ocsp=..] - so the #marker
+// is only ever a client-side "treat this https load as a Door" signal
+// (per Kevin's own confirmation that a # never reaches the web server);
+// the signed parameters always live in the query string, same shape on
+// either scheme (see DoorWorksDoorLink.sys.mjs's allowed Schemes).
+//
+// Two things a full implementation needs that this doesn't have a real
+// answer for yet, because Kevin hasn't said where they come from:
+//  - resolveDevTrustedCertificate(): the real plan (his Nov 19/21 emails)
+//    is DoorWorks fetches and caches the building owner's certificate
+//    from Osmio once, by fingerprint. There's no Osmio cert-fetch
+//    endpoint wired up yet, so this reads a dev-only pref instead - a
+//    JSON array of { cert: base64url-fingerprint, pem: cert PEM },
+//    meant only for testing signed links against locally-made test
+//    certs until the real fetch exists.
+//  - devPersonIdqa(): the open question from Rohan's Nov 23 email
+//    ("Where should DoorWorks get the device's own IDQA scores: from
+//    the Number Plate certificate, from Vital Records, or somewhere
+//    else?") is still unanswered as of the Nov 30 thread. Reads a dev
+//    pref (an 8-digit idqa string, or empty meaning "no ID Pair on this
+//    device") as a placeholder for whatever that answer turns out to be.
+//
+// Because of that, requireSigned is left false for now: this device
+// can verify a signed link if a trusted test cert happens to be
+// configured, but an unsigned door page (today's only kind, since no
+// building issues real signed links yet) still reaches the Lobby rather
+// than being refused outright. Revisit once a real building can sign.
+function resolveDevTrustedCertificate(fingerprint) {
+    try {
+        const raw = Services.prefs.getStringPref('browser.doorworks.devTrustedCerts', '[]');
+        const certs = JSON.parse(raw);
+        const match = certs.find(c => c.cert === fingerprint);
+        return match ? match.pem : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function devPersonIdqa() {
+    const raw = Services.prefs.getStringPref('browser.doorworks.devPersonIdqa', '');
+    if (!/^\d{8}$/.test(raw)) {
+        return null; // no ID Pair on this (dev) device yet -> evaluateDoorLink's "enroll" path
+    }
+    return raw.split('').map(Number);
+}
+
+// Stand-in for the real enroll/upgrade UI (not built yet - see task list):
+// tells the person what's missing rather than silently entering the
+// Lobby, since silently proceeding on an enroll/upgrade decision would
+// be wrong, but blocks nothing - this is a notice, not a gate.
+function notifyAccessDecision(action, detail) {
+    const message =
+        action === 'enroll'
+            ? "This Door needs an ID Pair that isn't installed on this device yet. Enrollment isn't built into DoorWorks yet, so this is a placeholder notice."
+            : `This Door needs a higher IDQA than this device has (${detail || 'see shortfalls'}). The upgrade procedure isn't built into DoorWorks yet, so this is a placeholder notice.`;
+    try {
+        Services.prompt.alert(window, 'DoorWorks', message);
+    } catch (e) {
+        // best-effort only
+    }
+}
+
+async function onDoorworksLocationChange(browser, uri) {
     if (browser !== gBrowser.selectedBrowser) {
         return;
     }
@@ -77,6 +142,37 @@ function onDoorworksLocationChange(browser, uri) {
         return;
     }
     const strippedSpec = uri.spec.slice(0, -DOORWORKS_ENTRY_MARKER.length);
+
+    const { DoorWorksDoorLink } = ChromeUtils.importESModule(
+        'moz-src:///browser/components/doorworks/DoorWorksDoorLink.sys.mjs'
+    );
+    let result;
+    try {
+        result = await DoorWorksDoorLink.evaluateDoorLink(strippedSpec, {
+            resolveCertificate: resolveDevTrustedCertificate,
+            personIdqa: devPersonIdqa(),
+            requireSigned: false
+        });
+    } catch (e) {
+        console.error(`DoorWorks: door-link evaluation threw: ${e}`);
+        return;
+    }
+
+    if (!result.ok) {
+        console.error(`DoorWorks: rejected door link (${result.error}): ${strippedSpec}`);
+        return;
+    }
+
+    if (result.action !== 'lobby') {
+        notifyAccessDecision(
+            result.action,
+            result.shortfalls && result.shortfalls.length
+                ? result.shortfalls.map(s => `IDQA ${s.idqa}: needs ${s.required}, have ${s.have}`).join('; ')
+                : null
+        );
+        return;
+    }
+
     DoorWorksLobbiesUI.getModule()
         .then(lobbies => lobbies.addOrPromoteOther(strippedSpec, strippedSpec))
         .then(() => DoorWorksLobbiesUI.render())
