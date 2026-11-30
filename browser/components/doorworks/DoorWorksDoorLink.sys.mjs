@@ -479,6 +479,7 @@ async function evaluateDoorLink(link, options = {}) {
 export const DoorWorksDoorLink = {
   IdqaCount,
   SigvalueMarker,
+  Algorithms,
   parseDoorLink,
   verifyDoorSignature,
   decideAccess,
