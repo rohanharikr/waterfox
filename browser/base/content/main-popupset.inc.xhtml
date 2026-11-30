@@ -361,6 +361,45 @@
       <toolbarseparator/>
       <label value="Foundational Certificate rzzp" style="font-size: 0.85em; opacity: 0.8;"/>
       <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
+      <toolbarseparator/>
+      <toolbarbutton id="doorworks-devicelink-open-button" label="Add a device&#8230;" class="subviewbutton"/>
+    </vbox>
+  </panel>
+
+  <!-- DoorWorks second-device enrollment panel (2026-11-30): logic-only
+       backend (DoorWorksDeviceLink.sys.mjs, WebCrypto port of KeeWeb's
+       device-link.js) finally has a UI in front of it. Opened by the
+       "Add a device..." button in #doorworks-badge-panel above, populated
+       by browser-doorworks-devicelink.js.
+
+       This is the "new device" half of the flow only (Kevin, Nov 24
+       email): generate a key pair here, show its QR + confirm code so a
+       device that already holds the Foundational ID Pair can scan and
+       approve it. The other half - scanning/approving from this browser,
+       and actually submitting the approved request to a real CA - isn't
+       built: there's no camera-scanning UI yet (a real "first device"
+       approval surface is a separate, larger task), and no real Vital
+       Records/CA endpoint exists to send a CSR to once approved. Both
+       are said plainly in the panel copy rather than left to look
+       finished. -->
+  <panel id="doorworks-devicelink-panel" type="arrow" orient="vertical" noautofocus="true">
+    <vbox class="panel-subview-body" style="padding: 10px; min-width: 260px;">
+      <label value="Add a device" style="font-weight: 600; font-size: 1.05em;"/>
+      <label value="Scan this on a device that already has your Foundational ID Pair." style="font-size: 0.85em; opacity: 0.8;" class="wrap-on-overflow"/>
+      <toolbarseparator/>
+      <hbox align="center">
+        <label value="Name:" style="margin-inline-end: 6px;"/>
+        <html:input id="doorworks-devicelink-name-input" type="text" value="NewDevice" style="flex: 1;"/>
+      </hbox>
+      <toolbarbutton id="doorworks-devicelink-generate-button" label="Generate QR code" class="subviewbutton"/>
+      <vbox id="doorworks-devicelink-result" hidden="true" align="center" style="padding-top: 8px;">
+        <html:img id="doorworks-devicelink-qr-image" style="width: 180px; height: 180px;"/>
+        <label id="doorworks-devicelink-confirm-code" style="font-weight: 600; font-size: 1.2em; padding-top: 4px;"/>
+        <label value="Confirm this code matches on both devices before approving." style="font-size: 0.8em; opacity: 0.7;" class="wrap-on-overflow"/>
+      </vbox>
+      <label id="doorworks-devicelink-error" hidden="true" style="color: #c50042; font-size: 0.85em;" class="wrap-on-overflow"/>
+      <toolbarseparator/>
+      <label value="Approving from this browser and issuing the certificate aren't built yet - this only generates and displays the request." style="font-size: 0.75em; opacity: 0.6;" class="wrap-on-overflow"/>
     </vbox>
   </panel>
 
