@@ -363,6 +363,7 @@
       <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
       <toolbarseparator/>
       <toolbarbutton id="doorworks-devicelink-open-button" label="Add a device&#8230;" class="subviewbutton"/>
+      <toolbarbutton id="doorworks-devicelink-scan-open-button" label="Scan a device request&#8230;" class="subviewbutton"/>
     </vbox>
   </panel>
 
@@ -372,16 +373,18 @@
        "Add a device..." button in #doorworks-badge-panel above, populated
        by browser-doorworks-devicelink.js.
 
-       This is the "new device" half of the flow only (Kevin, Nov 24
-       email): generate a key pair here, show its QR + confirm code so a
-       device that already holds the Foundational ID Pair can scan and
-       approve it. The other half - scanning/approving from this browser,
-       and actually submitting the approved request to a real CA - isn't
-       built: there's no camera-scanning UI yet (a real "first device"
-       approval surface is a separate, larger task), and no real Vital
-       Records/CA endpoint exists to send a CSR to once approved. Both
-       are said plainly in the panel copy rather than left to look
-       finished. -->
+       This is the "new device" half of the flow (Kevin, Nov 24 email):
+       generate a key pair here, show its QR + confirm code so a device
+       that already holds the Foundational ID Pair can scan and approve
+       it. The "first device" half - camera scanning - has a panel too
+       now (#doorworks-devicelink-scan-panel, just below), but it only
+       reads and displays a scanned request: actually approving it needs
+       signing with the Foundational private key, which this browser has
+       no way to reach yet (no certificate-store/PSM integration exists
+       here at all - that's its own, more foundational task), and no
+       real Vital Records/CA endpoint exists to send an approved request
+       to either way. Both are said plainly in the panel copy rather
+       than left to look finished. -->
   <panel id="doorworks-devicelink-panel" type="arrow" orient="vertical" noautofocus="true">
     <vbox class="panel-subview-body" style="padding: 10px; min-width: 260px;">
       <label value="Add a device" style="font-weight: 600; font-size: 1.05em;"/>
@@ -400,6 +403,47 @@
       <label id="doorworks-devicelink-error" hidden="true" style="color: #c50042; font-size: 0.85em;" class="wrap-on-overflow"/>
       <toolbarseparator/>
       <label value="Approving from this browser and issuing the certificate aren't built yet - this only generates and displays the request." style="font-size: 0.75em; opacity: 0.6;" class="wrap-on-overflow"/>
+    </vbox>
+  </panel>
+
+  <!-- DoorWorks second-device enrollment: "first device" camera-scan
+       panel (2026-11-30). Opened by "Scan a device request..." in
+       #doorworks-badge-panel; wired by browser-doorworks-devicelink.js.
+
+       Reads a camera frame, decodes any QR code in it with a vendored
+       decoder (doorworks-vendor-qrcode.js, loaded lazily - see that
+       file's header), and on a successful doorworks-link: decode shows
+       the device name and 6-digit confirm code via
+       DoorWorksDeviceLink.parseLinkRequest(). Deliberately stops there:
+       there is no "Approve" button, because approving means signing
+       with the Foundational ID Pair's private key, and this browser has
+       no certificate-store access to reach it yet (see the comment on
+       the panel above). The camera stream is stopped on panel hide or
+       Cancel either way.
+
+       Not verified live (no way to run a real Gecko build in the
+       sandbox this was written in): getUserMedia() is called from
+       chrome-privileged script here, which is the same thing
+       browser/components/webrtc/content/webrtc-preview/webrtc-preview.mjs
+       already does successfully for the WebRTC permission-prompt camera
+       preview - but that call happens inside an active permission flow,
+       and this one doesn't, so whether it prompts, how, or at all is
+       genuinely unconfirmed until tested on a real build. -->
+  <panel id="doorworks-devicelink-scan-panel" type="arrow" orient="vertical" noautofocus="true">
+    <vbox class="panel-subview-body" style="padding: 10px; min-width: 300px;">
+      <label value="Scan a device request" style="font-weight: 600; font-size: 1.05em;"/>
+      <label id="doorworks-devicelink-scan-status" value="Point the camera at the new device's QR code." style="font-size: 0.85em; opacity: 0.8;" class="wrap-on-overflow"/>
+      <toolbarseparator/>
+      <html:video id="doorworks-devicelink-scan-video" muted="true" playsinline="true" style="width: 280px; height: 210px; background: black;"/>
+      <vbox id="doorworks-devicelink-scan-result" hidden="true" align="center" style="padding-top: 8px;">
+        <label id="doorworks-devicelink-scan-name" style="font-weight: 600;"/>
+        <label id="doorworks-devicelink-scan-confirm-code" style="font-weight: 600; font-size: 1.2em; padding-top: 4px;"/>
+        <label value="Confirm this code matches what the other device shows." style="font-size: 0.8em; opacity: 0.7;" class="wrap-on-overflow"/>
+      </vbox>
+      <label id="doorworks-devicelink-scan-error" hidden="true" style="color: #c50042; font-size: 0.85em;" class="wrap-on-overflow"/>
+      <toolbarseparator/>
+      <label value="Approving a scanned request isn't built yet - this browser has no way to sign with your Foundational ID Pair. This only reads and shows what was scanned." style="font-size: 0.75em; opacity: 0.6;" class="wrap-on-overflow"/>
+      <toolbarbutton id="doorworks-devicelink-scan-cancel-button" label="Cancel" class="subviewbutton"/>
     </vbox>
   </panel>
 

@@ -63,6 +63,7 @@ browser.jar:
         content/browser/browser-doorworks-lobbies.js        (content/browser-doorworks-lobbies.js)
         content/browser/browser-doorworks-breadcrumbs.js    (content/browser-doorworks-breadcrumbs.js)
         content/browser/browser-doorworks-devicelink.js     (content/browser-doorworks-devicelink.js)
+        content/browser/doorworks-vendor-qrcode.js          (content/doorworks-vendor-qrcode.js)
         content/browser/browser-toolbarKeyNav.js            (content/browser-toolbarKeyNav.js)
         content/browser/browser-thumbnails.js               (content/browser-thumbnails.js)
         content/browser/browser-trustPanel.js               (content/browser-trustPanel.js)
