@@ -99,6 +99,43 @@ const DOORWORKS_ENTRY_MARKER = '#doorworks-entry';
 // configured, but an unsigned door page (today's only kind, since no
 // building issues real signed links yet) still reaches the Lobby rather
 // than being refused outright. Revisit once a real building can sign.
+//
+// BUG FOUND 2026-12-04, during an unrelated exploratory review: the
+// paragraph above describes behavior this file did not actually have.
+// DoorWorksDoorLink.parseDoorLink() takes an `allowedHttpsHosts` option
+// (default `[]`) and, for every https-scheme link (which is all of
+// them - the doorworks: scheme was abandoned, see this file's top
+// header), rejects it with "Door links over https must be on our
+// domain" unless its hostname is in that list. onDoorworksLocationChange
+// below was never passing `allowedHttpsHosts` through at all, so that
+// check always ran against an empty list and every single https door
+// link - signed or unsigned, real test page or not - was rejected
+// before any of the signed/unsigned/IDQA logic this comment describes
+// ever ran. Confirmed directly against the real, shared door-link.js
+// logic (app/scripts/comp/app/door-link.js in the KeeWeb repo - this
+// file's own header says DoorWorksDoorLink.sys.mjs is an unchanged port
+// of parseDoorLink() from there): a bare `https://example.com/anything`
+// with no `allowedHttpsHosts` option returns
+// `{ ok: false, error: "Door links over https must be on our domain" }`
+// every time, regardless of requireSigned or personIdqa. So the one
+// concrete, already-"demoed and tested" path this file exists for -
+// an unsigned test door page reaching the Lobby - could never actually
+// have worked; it would have failed silently (console.error only, no
+// user-visible notice) however it was being tested, unless whatever
+// test setup reached the backend some other way (e.g. seedCurrentPage()
+// below, which bypasses evaluateDoorLink entirely).
+//
+// Fixed by adding a dev pref for the host allowlist, exactly the same
+// pattern as devTrustedCerts/devPersonIdqa below: a JSON array of
+// hostnames, read fresh on every door-link evaluation, defaulting to
+// empty (so today's "no door link ever succeeds" is still the safe
+// default until a developer explicitly configures test hosts, rather
+// than this fix silently widening what's trusted). This does NOT
+// answer the real production question - which hosts actually get to
+// claim "I'm a DoorWorks Lobby/Corridor/room page" - any more than
+// devTrustedCerts answers where production certificates come from;
+// that's still Kevin's Osmio-cert-fetch plan (this file's own note
+// above) to resolve, not something to guess at here.
 function resolveDevTrustedCertificate(fingerprint) {
     try {
         const raw = Services.prefs.getStringPref('browser.doorworks.devTrustedCerts', '[]');
@@ -107,6 +144,16 @@ function resolveDevTrustedCertificate(fingerprint) {
         return match ? match.pem : null;
     } catch (e) {
         return null;
+    }
+}
+
+function devAllowedHttpsHosts() {
+    try {
+        const raw = Services.prefs.getStringPref('browser.doorworks.devAllowedHttpsHosts', '[]');
+        const hosts = JSON.parse(raw);
+        return Array.isArray(hosts) ? hosts.filter(h => typeof h === 'string') : [];
+    } catch (e) {
+        return [];
     }
 }
 
@@ -151,7 +198,10 @@ async function onDoorworksLocationChange(browser, uri) {
         result = await DoorWorksDoorLink.evaluateDoorLink(strippedSpec, {
             resolveCertificate: resolveDevTrustedCertificate,
             personIdqa: devPersonIdqa(),
-            requireSigned: false
+            requireSigned: false,
+            // See the BUG FOUND 2026-12-04 note above resolveDevTrustedCertificate:
+            // without this, every https door link was rejected unconditionally.
+            allowedHttpsHosts: devAllowedHttpsHosts()
         });
     } catch (e) {
         console.error(`DoorWorks: door-link evaluation threw: ${e}`);
