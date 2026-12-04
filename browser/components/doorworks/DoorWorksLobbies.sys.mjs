@@ -154,10 +154,33 @@ const DoorWorksLobbies = {
      * the Other Lobbies, move it to the top of the Other Lobbies."
      * Does NOT touch Pinned Lobbies - a pinned lobby being revisited
      * doesn't need to move anywhere, it's already reachable.
+     *
+     * BUG FOUND 2026-12-04, during an unrelated exploratory review: that
+     * last sentence described intended behavior this function didn't
+     * actually have. The only two cases handled were "already in Other"
+     * (move to top) and "not found anywhere" (insert new) - there was no
+     * check for "already in Pinned", so revisiting a pinned lobby fell
+     * into the insert-new branch and created a second, duplicate
+     * bookmark for the same URL in Other Lobbies, sitting right alongside
+     * the real pinned one. This is directly reachable through the
+     * already-wired UI: browser-doorworks-lobbies.js's navigateTo() calls
+     * addOrPromoteOther() unconditionally for every row click, pinned or
+     * not (its own comment says "pinned entries don't move", same
+     * assumption this function's header made, but neither place actually
+     * checked). Fixed by checking the pinned folder first and returning
+     * early - a no-op, matching the documented behavior - rather than
+     * falling through to a fresh insert.
      */
     async addOrPromoteOther(url, title) {
-        const otherGuid = await this.otherFolderGuid();
+        const [otherGuid, pinnedGuid] = await Promise.all([
+            this.otherFolderGuid(),
+            this.pinnedFolderGuid()
+        ]);
         const existing = await lazy.PlacesUtils.bookmarks.fetch({ url });
+        if (existing && existing.parentGuid === pinnedGuid) {
+            // Already pinned - leave it exactly where it is.
+            return existing.guid;
+        }
         if (existing && existing.parentGuid === otherGuid) {
             await lazy.PlacesUtils.bookmarks.update({
                 guid: existing.guid,
