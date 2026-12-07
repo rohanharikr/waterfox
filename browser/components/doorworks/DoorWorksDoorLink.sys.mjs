@@ -39,7 +39,28 @@
  * matching and the one signature check, not a full chain validator.
  * ocspDer is threaded through unparsed, same as the original, for a
  * caller to check separately.
+ *
+ * pqsigvalue/pqkey (2026-12-05): this was the real follow-up the original
+ * port flagged above and in docs/certificate-vault-auth.md §21 - a hybrid-
+ * signed door link (classical + ML-DSA-65, keeweb's door-link.js and
+ * scripts/sign-door-link.js --pq-key) was being flatly rejected here, since
+ * TrailingParams didn't recognize pqsigvalue/pqkey at all (anything after
+ * sigvalue that isn't in TrailingParams fails as "unexpected parameter
+ * after the signature"). Ported the same hybrid policy keeweb's door-link.js
+ * uses: both absent, or both present and both must verify - never either/or,
+ * and never optional once present. The ML-DSA-65 primitive itself has no
+ * platform API here (checked directly: NSS already has real ML-DSA support
+ * at the C/PKCS#11 layer - security/nss/lib/util/ml_dsat.h - but it isn't
+ * exposed to privileged JS anywhere in this tree, and WebCrypto's
+ * crypto.subtle doesn't recognize an "ML-DSA" algorithm name), so this uses
+ * the same pure-JS @noble/post-quantum implementation keeweb's pq-sign.js
+ * already relies on for the identical reason, vendored under
+ * thirdparty/noble-post-quantum/ (see the README there for exactly what was
+ * changed from upstream, and - importantly - what about this port could NOT
+ * be verified from a sandbox with no way to build or run this browser).
  */
+
+import { ml_dsa65 } from "./thirdparty/noble-post-quantum/ml-dsa.sys.mjs";
 
 const IdqaCount = 8;
 const Schemes = ["doorworks:", "https:"];
@@ -47,7 +68,18 @@ const SigvalueMarker = "&sigvalue=";
 const Base64UrlRe = /^[A-Za-z0-9_-]+$/;
 const TokenRe = /^[A-Za-z0-9._:-]{1,64}$/;
 const SignedParams = ["sigpolicyid", "sigalg", "digestalg", "nonce", "idqa"];
-const TrailingParams = ["sigvalue", "cert", "ocsp"];
+const TrailingParams = ["sigvalue", "cert", "ocsp", "pqsigvalue", "pqkey"];
+
+// Same never-throws wrapper pq-sign.js uses on the keeweb side, for the same
+// reason: a malformed signature or key must read as "doesn't verify", not
+// propagate an exception up through evaluateDoorLink().
+function pqVerify(publicKey, data, signature) {
+  try {
+    return ml_dsa65.verify(signature, data, publicKey);
+  } catch (e) {
+    return false;
+  }
+}
 
 // sigalg + digestalg -> WebCrypto import/verify params.
 const Algorithms = {
@@ -310,10 +342,25 @@ function parseDoorLink(link, { allowedHttpsHosts = [] } = {}) {
     return { ...base, signed: false };
   }
 
+  // sigvalue, cert, [ocsp], [pqsigvalue, pqkey] must be the last parameters,
+  // in that order. The pq pair is optional but comes as a pair, same rule
+  // keeweb's door-link.js parseDoorLink() uses.
+  const hasPq = "pqsigvalue" in values || "pqkey" in values;
+  if (hasPq && !("pqsigvalue" in values && "pqkey" in values)) {
+    return fail("pqsigvalue and pqkey must both be present, or neither");
+  }
+  const expectedTail = ["sigvalue", "cert"];
+  if ("ocsp" in values) {
+    expectedTail.push("ocsp");
+  }
+  if (hasPq) {
+    expectedTail.push("pqsigvalue", "pqkey");
+  }
   const tail = order.slice(order.indexOf("sigvalue"));
-  const expectedTail = "ocsp" in values ? TrailingParams : TrailingParams.slice(0, 2);
   if (!("sigvalue" in values) || tail.join() !== expectedTail.join()) {
-    return fail("Signature parameters must end the link as sigvalue, cert[, ocsp]");
+    return fail(
+      "Signature parameters must end the link as sigvalue, cert[, ocsp][, pqsigvalue, pqkey]"
+    );
   }
   if (link.split(SigvalueMarker).length !== 2) {
     return fail("Door link must contain exactly one &sigvalue=");
@@ -340,6 +387,8 @@ function parseDoorLink(link, { allowedHttpsHosts = [] } = {}) {
       sigvalue: values.sigvalue,
       cert: values.cert,
       ocsp: values.ocsp || null,
+      pqsigvalue: values.pqsigvalue || null,
+      pqkey: values.pqkey || null,
     },
   };
 }
@@ -349,9 +398,20 @@ function parseDoorLink(link, { allowedHttpsHosts = [] } = {}) {
  *   resolveCertificate(fingerprint) -> certificate (DER/PEM) the caller
  *   already trusts, or null (may be async). fingerprint = base64url
  *   SHA-256 of the DER.
- * Returns { ok, certificate, ocspDer } or { ok: false, error }.
+ *   resolvePqKey(fingerprint) -> raw ML-DSA-65 public key bytes the caller
+ *   already trusts, or null (may be async). fingerprint = base64url SHA-256
+ *   of the raw key. Only consulted when the link carries pqsigvalue/pqkey;
+ *   a link with no PQ signature verifies exactly as before.
+ * Returns { ok, certificate, ocspDer, pqKeyFingerprint } or
+ * { ok: false, error }. pqKeyFingerprint is null when the link had no PQ
+ * signature, so callers can tell "verified classical-only" from "verified
+ * hybrid" if that distinction ever matters to them - same as keeweb's
+ * door-link.js.
  */
-async function verifyDoorSignature(signature, { resolveCertificate, now = new Date(), allowedPolicies }) {
+async function verifyDoorSignature(
+  signature,
+  { resolveCertificate, resolvePqKey, now = new Date(), allowedPolicies }
+) {
   const alg = Algorithms[signature.sigalg];
   if (!alg) {
     return fail("Unsupported signature algorithm");
@@ -413,7 +473,29 @@ async function verifyDoorSignature(signature, { resolveCertificate, now = new Da
       return fail("ocsp is not valid base64url");
     }
   }
-  return { ok: true, certificate: cert, ocspDer };
+
+  let pqKeyFingerprint = null;
+  if (signature.pqsigvalue) {
+    const pqPublicKey = await (resolvePqKey || (() => null))(signature.pqkey);
+    if (!pqPublicKey) {
+      return fail("Door link is signed by an unknown post-quantum key");
+    }
+    if (bytesToBase64Url(await sha256(pqPublicKey)) !== signature.pqkey) {
+      return fail("Post-quantum key does not match its fingerprint");
+    }
+    let pqSignatureBytes;
+    try {
+      pqSignatureBytes = base64UrlToBytes(signature.pqsigvalue);
+    } catch (e) {
+      return fail("pqsigvalue is not valid base64url");
+    }
+    if (!pqVerify(pqPublicKey, new TextEncoder().encode(signature.signingInput), pqSignatureBytes)) {
+      return fail("Door link post-quantum signature is invalid");
+    }
+    pqKeyFingerprint = signature.pqkey;
+  }
+
+  return { ok: true, certificate: cert, ocspDer, pqKeyFingerprint };
 }
 
 /**
@@ -446,9 +528,11 @@ async function evaluateDoorLink(link, options = {}) {
   }
   let ocspDer = null;
   let certificate = null;
+  let pqVerified = false;
   if (parsed.signed) {
     const check = await verifyDoorSignature(parsed.signature, {
       resolveCertificate: options.resolveCertificate || (() => null),
+      resolvePqKey: options.resolvePqKey || (() => null),
       now: options.now,
       allowedPolicies: options.allowedPolicies,
     });
@@ -457,6 +541,7 @@ async function evaluateDoorLink(link, options = {}) {
     }
     ocspDer = check.ocspDer;
     certificate = check.certificate;
+    pqVerified = Boolean(check.pqKeyFingerprint);
   } else if (options.requireSigned) {
     return fail("This door link is not signed");
   }
@@ -468,6 +553,7 @@ async function evaluateDoorLink(link, options = {}) {
     signed: parsed.signed,
     signer: certificate,
     ocspDer,
+    pqVerified,
     nonce: parsed.signed ? parsed.signature.nonce : null,
     sigpolicyid: parsed.signed ? parsed.signature.sigpolicyid : null,
     door: { scheme: parsed.scheme, host: parsed.host, path: parsed.path },

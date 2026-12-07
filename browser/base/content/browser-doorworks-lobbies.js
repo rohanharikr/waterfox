@@ -147,6 +147,34 @@ function resolveDevTrustedCertificate(fingerprint) {
     }
 }
 
+// resolvePqKey() dev stand-in (2026-12-05), same role and same honest
+// caveat as resolveDevTrustedCertificate() above: the real plan is still
+// Kevin's Osmio-fetch-by-fingerprint design, just for a raw ML-DSA-65
+// public key instead of a certificate (there's no certificate wrapper for
+// these - see DoorWorksDoorLink.sys.mjs's header and keeweb's pq-sign.js
+// for why). Until that fetch exists, this reads a dev-only pref: a JSON
+// array of { pqkey: base64url SHA-256 fingerprint, publicKey: base64url raw
+// ML-DSA-65 public key (1952 bytes) }. Defaults to empty, same
+// safe-by-default reasoning as devAllowedHttpsHosts: a PQ-signed door link
+// simply gets rejected ("signed by an unknown post-quantum key") until a
+// developer explicitly configures a trusted test key, rather than this
+// silently widening what's trusted.
+function resolveDevTrustedPqKey(fingerprint) {
+    try {
+        const raw = Services.prefs.getStringPref('browser.doorworks.devTrustedPqKeys', '[]');
+        const keys = JSON.parse(raw);
+        const match = keys.find(k => k.pqkey === fingerprint);
+        if (!match) {
+            return null;
+        }
+        const b64 = match.publicKey.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+        return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+    } catch (e) {
+        return null;
+    }
+}
+
 function devAllowedHttpsHosts() {
     try {
         const raw = Services.prefs.getStringPref('browser.doorworks.devAllowedHttpsHosts', '[]');
@@ -197,6 +225,7 @@ async function onDoorworksLocationChange(browser, uri) {
     try {
         result = await DoorWorksDoorLink.evaluateDoorLink(strippedSpec, {
             resolveCertificate: resolveDevTrustedCertificate,
+            resolvePqKey: resolveDevTrustedPqKey,
             personIdqa: devPersonIdqa(),
             requireSigned: false,
             // See the BUG FOUND 2026-12-04 note above resolveDevTrustedCertificate:
