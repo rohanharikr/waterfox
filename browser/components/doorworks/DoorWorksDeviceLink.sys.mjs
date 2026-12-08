@@ -196,19 +196,37 @@ function parseLinkRequest(qr, { now = new Date() } = {}) {
  * Foundational ID Pair. `foundationalKey` is a CryptoKey (private,
  * usable for "sign") the caller already imported; `foundationalCertDer`
  * its certificate's DER bytes.
+ *
+ * sigalg/digestalg are derived from `foundationalKey.algorithm` itself
+ * (CryptoKey.algorithm is a public, readable property per the WebCrypto
+ * spec), the same way the original Node version introspected
+ * `key.asymmetricKeyType`/`key.asymmetricKeyDetails.namedCurve` rather
+ * than trusting a caller-supplied kind/curve - this used to take
+ * `keyKind`/`curve` as separate parameters instead, which meant a caller
+ * could pass a `curve` that didn't actually match the key it also passed
+ * (e.g. claim "P-256" for an imported P-384 key), producing a signed
+ * approval whose sigalg/digestalg fields describe the wrong algorithm.
+ * That would have failed closed, not open - verifyApproval's importKey
+ * call would reject the mismatch - but there's no reason to leave the
+ * footgun in place for whichever caller wires this up first. No caller
+ * exists yet (checked: browser-doorworks-devicelink.js's UI only reads
+ * requests so far, never signs an approval), so this is safe to tighten
+ * now rather than after something depends on the old shape.
  */
-async function createApproval(link, { foundationalKey, foundationalCertDer, keyKind, curve }) {
+async function createApproval(link, { foundationalKey, foundationalCertDer }) {
+  const keyAlg = foundationalKey.algorithm || {};
   let sigalg;
   let digestalg = "SHA-256";
   let verifyParams;
-  if (keyKind === "ec") {
-    sigalg = curve === "P-384" ? "ECDSA-P384" : "ECDSA-P256";
-    digestalg = curve === "P-384" ? "SHA-384" : "SHA-256";
+  if (keyAlg.name === "ECDSA") {
+    const curve = keyAlg.namedCurve;
     if (!["P-256", "P-384"].includes(curve)) {
       throw new Error("Unsupported curve");
     }
+    sigalg = curve === "P-384" ? "ECDSA-P384" : "ECDSA-P256";
+    digestalg = curve === "P-384" ? "SHA-384" : "SHA-256";
     verifyParams = { name: "ECDSA", hash: digestalg };
-  } else if (keyKind === "rsa") {
+  } else if (keyAlg.name === "RSA-PSS") {
     sigalg = "RSA-PSS";
     verifyParams = Algorithms["RSA-PSS"].verifyParams(digestalg);
   } else {
