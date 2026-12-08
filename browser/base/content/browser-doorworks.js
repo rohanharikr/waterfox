@@ -14,13 +14,25 @@
 // a mozilla-central change outside Rohan's own machine. Loaded into every
 // browser window's global scope, same as the other browser-*.js files.
 //
-// Status (2026-10-29): mechanism only - written and reasoned through
-// against the existing 06-doorworks.js prefs, not yet built or exercised
-// against a running Waterfox. The Tools-menu placement is a placeholder:
-// Kevin's actual v2 mock-up (the still-broken NextCloud link) may call for
-// this to live somewhere else entirely (a toolbar button, a Settings
-// toggle, etc.) - this just gets a working mechanism in place now, so the
-// prefs plumbing is ready regardless of where the control ends up.
+// UPDATE (superseding the 2026-10-29 status note below): the toggle has
+// since been built against and exercised in a running Waterfox - the two
+// commits right after this file's original one (fixing the CSP-blocked
+// inline oncommand, then DoorWorksUI being unreachable from it) got the
+// Tools-menu item actually working, and everything built on top of it
+// since (Lobbies sidebar gating, Dashboard panel, the credential badge)
+// depends on DoorWorksUI.enabled() returning a real answer. The Tools-menu
+// placement is still where the toggle lives - it was never moved to a
+// toolbar button or Settings, so that part of the original note is now
+// just how this ended up shipping, not an open placeholder.
+//
+// Status (2026-10-29, historical - mechanism only as first written):
+// written and reasoned through against the existing 06-doorworks.js
+// prefs, not yet built or exercised against a running Waterfox. The
+// Tools-menu placement is a placeholder: Kevin's actual v2 mock-up (the
+// still-broken NextCloud link) may call for this to live somewhere else
+// entirely (a toolbar button, a Settings toggle, etc.) - this just gets a
+// working mechanism in place now, so the prefs plumbing is ready
+// regardless of where the control ends up.
 
 // var, not const: this file is loaded via Services.scriptloader.loadSubScript
 // (see global-scripts.js), and a top-level const/let in a sub-script is
