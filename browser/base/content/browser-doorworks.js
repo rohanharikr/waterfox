@@ -215,7 +215,30 @@ var DoorWorksUI = {
         // Redundant but harmless (each run just sets/clears the same
         // prefs to the same values); not worth the extra bookkeeping to
         // dedupe across windows for a first pass.
-        Services.prefs.addObserver(this.MasterPref, () => this.apply(this.isEnabled()));
+        //
+        // Services.prefs is a long-lived singleton, not scoped to this
+        // window, so the observer function has to be explicitly removed on
+        // window close or it (and everything it closes over - `this`,
+        // `document`, the whole window) is held forever: every window ever
+        // opened and closed over the life of the process stays alive.
+        // browser-customtitlebar.js's CustomTitlebar pairs the same
+        // addObserver(name, this) with removeObserver(name, this) in its
+        // own uninit(), called via a browser-window-unload-begin category
+        // entry in BrowserComponents.manifest - that mechanism isn't
+        // available here without adding this file to that manifest, which
+        // is exactly the new component registration this file's header
+        // comment chose to avoid. A window 'unload' listener is the
+        // equivalent hook available to a plain loadSubScript-loaded global
+        // script like this one. removeObserver needs the exact function
+        // reference passed to addObserver, so it's kept in a local rather
+        // than passed as a fresh closure each time.
+        const onMasterPrefChanged = () => this.apply(this.isEnabled());
+        Services.prefs.addObserver(this.MasterPref, onMasterPrefChanged);
+        window.addEventListener(
+            'unload',
+            () => Services.prefs.removeObserver(this.MasterPref, onMasterPrefChanged),
+            { once: true }
+        );
 
         // Wire the Tools-menu item's click here via addEventListener rather
         // than an oncommand="" attribute in the XHTML: browser.xhtml sets a
