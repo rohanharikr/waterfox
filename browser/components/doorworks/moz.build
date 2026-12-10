@@ -2,14 +2,28 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-# Registers DoorWorksLobbies.sys.mjs so it gets packaged into the omnijar
-# and is resolvable via moz-src:///browser/components/doorworks/... .
-# Without this, the file sits on disk but moz-src: resolution fails with
+# Registers these .sys.mjs files so they get packaged into the omnijar and
+# are resolvable via moz-src:///browser/components/doorworks/... .
+# Without this, a file sits on disk but moz-src: resolution fails with
 # "Failed to load moz-src:///..." because nothing copied it into the
 # packaged build output - same bug class as the earlier jar.mn omission
 # for browser-doorworks.js, just a different manifest for .sys.mjs files.
+#
+# 2026-12-10: found DoorWorksDoorLink.sys.mjs and DoorWorksDeviceLink.sys.mjs
+# missing from this list even though browser-doorworks-lobbies.js and
+# browser-doorworks-devicelink.js both ChromeUtils.importESModule() them by
+# moz-src: specifier - i.e. both would fail to load in a real packaged
+# build despite passing review and (per their own commit history) passing
+# Node-side logic tests, because those tests load the source file directly
+# and never go through moz-src: resolution. Added both, plus the new
+# DoorWorksExtensionTrust.sys.mjs, below. This file could not be verified
+# by actually building Waterfox from this sandbox - flagging it rather than
+# assuming the fix is complete; worth a real build to confirm.
 
 MOZ_SRC_FILES += [
+    "DoorWorksDeviceLink.sys.mjs",
+    "DoorWorksDoorLink.sys.mjs",
+    "DoorWorksExtensionTrust.sys.mjs",
     "DoorWorksLobbies.sys.mjs",
 ]
 
