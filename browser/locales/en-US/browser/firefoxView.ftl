@@ -22,23 +22,23 @@ firefoxview-page-label =
 firefoxview-just-now-timestamp = Just now
 
 firefoxview-syncedtabs-signin-header-2 = Your { -brand-product-name } on all your devices
-firefoxview-syncedtabs-signin-description-2 = To see tabs you have open on your phone and other devices, sign in or sign up for an account. With an account, you can also sync your passwords, history, and more.
+firefoxview-syncedtabs-signin-description-2 = To see lobbies you have open on your phone and other devices, sign in or sign up for an account. With an account, you can also sync your passwords, history, and more.
 firefoxview-syncedtabs-signin-primarybutton-2 = Sign in
 
-firefoxview-syncedtabs-adddevice-header-2 = Grab tabs from anywhere
-firefoxview-syncedtabs-adddevice-description-2 = Sign in to { -brand-product-name } on your phone or another computer to see tabs here. Learn how to <a data-l10n-name="url">connect additional devices</a>.
+firefoxview-syncedtabs-adddevice-header-2 = Grab lobbies from anywhere
+firefoxview-syncedtabs-adddevice-description-2 = Sign in to { -brand-product-name } on your phone or another computer to see lobbies here. Learn how to <a data-l10n-name="url">connect additional devices</a>.
 firefoxview-syncedtabs-adddevice-primarybutton = Try { -brand-product-name } for mobile
 
-firefoxview-tabpickup-synctabs-primarybutton = Sync open tabs
+firefoxview-tabpickup-synctabs-primarybutton = Sync open lobbies
 
 firefoxview-syncedtabs-synctabs-header = Update your sync settings
-firefoxview-syncedtabs-synctabs-description = To see tabs from other devices, you need to sync your open tabs.
+firefoxview-syncedtabs-synctabs-description = To see lobbies from other devices, you need to sync your open lobbies.
 
 firefoxview-syncedtabs-loading-header = Sync in progress
-firefoxview-syncedtabs-loading-description = When it’s done, you’ll see any tabs you have open on other devices. Check back soon.
+firefoxview-syncedtabs-loading-description = When it’s done, you’ll see any lobbies you have open on other devices. Check back soon.
 
 firefoxview-tabpickup-fxa-admin-disabled-header = Your organization has disabled sync
-firefoxview-tabpickup-fxa-disabled-by-policy-description = { -brand-short-name } is not able to sync tabs between devices because your organization has disabled syncing.
+firefoxview-tabpickup-fxa-disabled-by-policy-description = { -brand-short-name } is not able to sync lobbies between devices because your organization has disabled syncing.
 
 firefoxview-tabpickup-network-offline-header = Check your internet connection
 firefoxview-tabpickup-network-offline-description = If you’re using a firewall or proxy, check that { -brand-short-name } has permission to access the web.
@@ -49,17 +49,17 @@ firefoxview-tabpickup-generic-sync-error-description = { -brand-short-name } can
 firefoxview-tabpickup-sync-error-primarybutton = Try again
 
 firefoxview-tabpickup-sync-disconnected-header = Turn on syncing to continue
-firefoxview-tabpickup-sync-disconnected-description = To grab your tabs, you’ll need to allow syncing in { -brand-short-name }.
+firefoxview-tabpickup-sync-disconnected-description = To grab your lobbies, you’ll need to allow syncing in { -brand-short-name }.
 firefoxview-tabpickup-sync-disconnected-primarybutton = Turn on sync in settings
 
-firefoxview-tabpickup-password-locked-header = Enter your Primary Password to view tabs
-firefoxview-tabpickup-password-locked-description = To grab your tabs, you’ll need to enter the Primary Password for { -brand-short-name }.
+firefoxview-tabpickup-password-locked-header = Enter your Primary Password to view lobbies
+firefoxview-tabpickup-password-locked-description = To grab your lobbies, you’ll need to enter the Primary Password for { -brand-short-name }.
 firefoxview-tabpickup-password-locked-link = Learn more
 firefoxview-tabpickup-password-locked-primarybutton = Enter Primary Password
 firefoxview-syncedtab-password-locked-link = <a data-l10n-name="syncedtab-password-locked-link">Learn more</a>
 
 firefoxview-tabpickup-signed-out-header = Sign in to reconnect
-firefoxview-tabpickup-signed-out-description2 = To reconnect and grab your tabs, sign in to your account.
+firefoxview-tabpickup-signed-out-description2 = To reconnect and grab your lobbies, sign in to your account.
 firefoxview-tabpickup-signed-out-primarybutton = Sign in
 
 # Variables:
@@ -70,7 +70,7 @@ firefoxview-closed-tabs-dismiss-tab =
 # Variables:
 #   $targetURI (string) - URL that will be opened in the new tab
 firefoxview-tabs-list-tab-button =
-  .title = Open { $targetURI } in a new tab
+  .title = Open { $targetURI } in a new lobby
 
 firefoxview-collapse-button-show =
   .title = Show list
@@ -95,21 +95,21 @@ firefoxview-history-context-forget-site = Forget About This Site…
 
 ## Open Tabs in this context refers to all open tabs in the browser
 
-firefoxview-opentabs-nav = Open tabs
-  .title = Open tabs
-firefoxview-opentabs-header = Open tabs
+firefoxview-opentabs-nav = Open lobbies
+  .title = Open lobbies
+firefoxview-opentabs-header = Open lobbies
 
 ## Recently closed tabs in this context refers to recently closed tabs from all windows
 
-firefoxview-recently-closed-nav = Recently closed tabs
-  .title = Recently closed tabs
-firefoxview-recently-closed-header = Recently closed tabs
+firefoxview-recently-closed-nav = Recently closed lobbies
+  .title = Recently closed lobbies
+firefoxview-recently-closed-header = Recently closed lobbies
 
 ## Tabs from other devices refers in this context refers to synced tabs from other devices
 
-firefoxview-synced-tabs-nav = Tabs from other devices
-  .title = Tabs from other devices
-firefoxview-synced-tabs-header = Tabs from other devices
+firefoxview-synced-tabs-nav = Lobbies from other devices
+  .title = Lobbies from other devices
+firefoxview-synced-tabs-header = Lobbies from other devices
 
 ##
 
@@ -147,15 +147,15 @@ firefoxview-search-text-box-bookmarks =
 
 # Placeholder for the input field to search in recently closed tabs ("search" is a verb).
 firefoxview-search-text-box-recentlyclosed =
-  .placeholder = Search recently closed tabs
+  .placeholder = Search recently closed lobbies
 
 # Placeholder for the input field to search in tabs from other devices ("search" is a verb).
 firefoxview-search-text-box-tabs =
-  .placeholder = Search tabs
+  .placeholder = Search lobbies
 
 # Placeholder for the input field to search in open tabs ("search" is a verb).
 firefoxview-search-text-box-opentabs =
-  .placeholder = Search open tabs
+  .placeholder = Search open lobbies
 
 # "Search" is a noun (as in "Results of the search for")
 # Variables:
@@ -177,7 +177,7 @@ firefoxview-search-results-empty = No results for “{ $query }”
 firefoxview-sort-history-by-date-label = Sort by date
 firefoxview-sort-history-by-site-label = Sort by site
 firefoxview-sort-open-tabs-by-recency-label = Sort by recent activity
-firefoxview-sort-open-tabs-by-order-label = Sort by tab order
+firefoxview-sort-open-tabs-by-order-label = Sort by lobby order
 
 ## Variables:
 ##   $date (string) - Date to be formatted based on locale
@@ -227,21 +227,21 @@ firefoxview-import-history-description = Make { -brand-short-name } your go-to b
 
 ## Message displayed in Firefox View when the user has no recently closed tabs data
 
-firefoxview-recentlyclosed-empty-header = Closed a tab too soon?
-firefoxview-recentlyclosed-empty-description = Here you’ll find the tabs you recently closed, so you can reopen any of them quickly.
-firefoxview-recentlyclosed-empty-description-two = To find tabs from longer ago, view your <a data-l10n-name="history-url">browsing history</a>.
+firefoxview-recentlyclosed-empty-header = Closed a lobby too soon?
+firefoxview-recentlyclosed-empty-description = Here you’ll find the lobbies you recently closed, so you can reopen any of them quickly.
+firefoxview-recentlyclosed-empty-description-two = To find lobbies from longer ago, view your <a data-l10n-name="history-url">browsing history</a>.
 
 ## This message is displayed below the name of another connected device when it doesn't have any open tabs.
 
-firefoxview-syncedtabs-device-notabs = No tabs open on this device
+firefoxview-syncedtabs-device-notabs = No lobbies open on this device
 
 firefoxview-syncedtabs-connect-another-device = Connect another device
 
 firefoxview-pinned-tabs =
-  .title = Pinned Tabs
+  .title = Pinned Lobbies
 
 firefoxview-tabs =
-  .title = Tabs
+  .title = Lobbies
 
 ## These tooltips will be displayed when hovering over a pinned tab on the Open Tabs page
 ## Variables:

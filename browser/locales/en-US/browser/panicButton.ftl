@@ -28,4 +28,4 @@ panic-button-day =
 panic-button-action-desc = Proceeding will:
 panic-button-delete-cookies = Delete Recent <strong>Cookies</strong>
 panic-button-delete-history = Delete Recent <strong>History</strong>
-panic-button-delete-tabs-and-windows = Close all <strong>Tabs</strong> and <strong>Windows</strong>
+panic-button-delete-tabs-and-windows = Close all <strong>Lobbies</strong> and <strong>Windows</strong>

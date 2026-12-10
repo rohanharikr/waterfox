@@ -11,7 +11,7 @@ home = Home
 fullscreen = Fullscreen
 touchbar-fullscreen-exit = Exit Fullscreen
 find = Find
-new-tab = New tab
+new-tab = New lobby
 add-bookmark = Add bookmark
 reader-view = Reader View
 # Meant to match the string displayed in an empty URL bar.
@@ -30,7 +30,7 @@ search-search-in = Search in:
 
 search-bookmarks = Bookmarks
 search-history = History
-search-opentabs = Open Tabs
+search-opentabs = Open Lobbies
 search-tags = Tags
 
 ##

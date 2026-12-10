@@ -2,16 +2,16 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-synced-tabs-sidebar-title = Synced Tabs
-synced-tabs-sidebar-noclients-subtitle = Want to see your tabs from other devices here?
-synced-tabs-sidebar-intro = View a list of tabs from your other devices.
+synced-tabs-sidebar-title = Synced Lobbies
+synced-tabs-sidebar-noclients-subtitle = Want to see your lobbies from other devices here?
+synced-tabs-sidebar-intro = View a list of lobbies from your other devices.
 synced-tabs-sidebar-unverified = Your account needs to be verified.
-synced-tabs-sidebar-notabs = No open tabs
+synced-tabs-sidebar-notabs = No open lobbies
 synced-tabs-sidebar-open-settings = Open Sync settings
-synced-tabs-sidebar-tabsnotsyncing = Turn on tab syncing to view a list of tabs from your other devices.
+synced-tabs-sidebar-tabsnotsyncing = Turn on lobby syncing to view a list of lobbies from your other devices.
 synced-tabs-sidebar-connect-another-device = Connect Another Device
 synced-tabs-sidebar-search =
-    .placeholder = Search synced tabs
+    .placeholder = Search synced lobbies
 
 ## Displayed in the Synced Tabs sidebar's context menu when right-clicking tabs
 ## and/or devices in the list. The "Open" strings below should be translated
@@ -23,10 +23,10 @@ synced-tabs-context-open =
     .label = Open
     .accesskey = O
 synced-tabs-context-open-in-tab =
-    .label = Open in New Tab
+    .label = Open in New Lobby
     .accesskey = w
 synced-tabs-context-open-in-container-tab =
-    .label = Open in New Container Tab
+    .label = Open in New Container Lobby
     .accesskey = i
 synced-tabs-context-open-in-window =
     .label = Open in New Window
@@ -43,13 +43,13 @@ synced-tabs-context-open-in-private-window =
 # string is located in tabContextMenu.ftl. So, this string should be translated
 # consistently with the "Bookmark Tab…" string there.
 synced-tabs-context-bookmark =
-    .label = Bookmark Tab…
+    .label = Bookmark Lobby…
     .accesskey = B
 synced-tabs-context-copy =
     .label = Copy
     .accesskey = C
 synced-tabs-context-open-all-in-tabs =
-    .label = Open All in Tabs
+    .label = Open All in Lobbies
     .accesskey = O
 synced-tabs-context-manage-devices =
     .label = Manage Devices…
@@ -70,4 +70,4 @@ synced-tabs-turn-on-sync = Turn on sync
 # send a push to the device to close said tab
 # Variables
 # $deviceName - the name of the device the user is closing a tab for
-synced-tabs-context-close-tab = Close tab in { $deviceName }
+synced-tabs-context-close-tab = Close lobby in { $deviceName }

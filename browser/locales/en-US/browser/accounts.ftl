@@ -56,10 +56,10 @@ account-connection-disconnected = This computer has been disconnected.
 ## a single tab another device sent us to display.
 ## The body for this notification is the URL of the received tab.
 
-account-single-tab-arriving-title = Tab Received
+account-single-tab-arriving-title = Lobby Received
 # Variables:
 #   $deviceName (String): the device name.
-account-single-tab-arriving-from-device-title = Tab from { $deviceName }
+account-single-tab-arriving-from-device-title = Lobby from { $deviceName }
 
 # Used when a tab from a remote device arrives but the URL must be truncated.
 # Should display the URL with an indication that it's been truncated.
@@ -72,25 +72,25 @@ account-single-tab-arriving-truncated-url = { $url }…
 ## Variables:
 ##   $tabCount (Number): the number of tabs received
 
-account-multiple-tabs-arriving-title = Tabs Received
+account-multiple-tabs-arriving-title = Lobbies Received
 
 # Variables:
 #   $deviceName (String): the device name.
 account-multiple-tabs-arriving-from-single-device =
     { $tabCount ->
-        [one] { $tabCount } tab has arrived from { $deviceName }
-       *[other] { $tabCount } tabs have arrived from { $deviceName }
+        [one] { $tabCount } lobby has arrived from { $deviceName }
+       *[other] { $tabCount } lobbies have arrived from { $deviceName }
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] { $tabCount } tab has arrived from your connected devices
-       *[other] { $tabCount } tabs have arrived from your connected devices
+        [one] { $tabCount } lobby has arrived from your connected devices
+       *[other] { $tabCount } lobbies have arrived from your connected devices
     }
 # This version is used when we don't know any device names.
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->
-        [one] { $tabCount } tab has arrived
-       *[other] { $tabCount } tabs have arrived
+        [one] { $tabCount } lobby has arrived
+       *[other] { $tabCount } lobbies have arrived
     }
 
 ## These strings are used in notifications in which the user remotely closed
@@ -98,10 +98,10 @@ account-multiple-tabs-arriving-from-unknown-device =
 ## Variables:
 ##   $closedCount (Number): the number of tabs closed
 
-account-view-recently-closed-tabs = View recently closed tabs
+account-view-recently-closed-tabs = View recently closed lobbies
 account-tabs-closed-remotely =
     {
         $closedCount ->
-            [one] { $closedCount } { -brand-short-name } tab closed
-           *[other] { $closedCount } { -brand-short-name } tabs closed
+            [one] { $closedCount } { -brand-short-name } lobby closed
+           *[other] { $closedCount } { -brand-short-name } lobbies closed
     }

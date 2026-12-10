@@ -153,7 +153,7 @@ genai-chatbot-summarize-sidebar-generic-subtitle = Right-click the sparkles butt
 genai-chatbot-summarize-footer-provider-subtitle = Open your AI chatbot in the sidebar and choose “Summarize page” at the bottom.
 genai-chatbot-summarize-footer-generic-subtitle = Add an AI chatbot to the { -brand-short-name } sidebar to quickly summarize pages.
 
-genai-chatbot-contextual-title = Use an AI chatbot without switching tabs
+genai-chatbot-contextual-title = Use an AI chatbot without switching lobbies
 genai-chatbot-contextual-subtitle = Chat and browse side-by-side when you add an AI chatbot in the { -brand-short-name } sidebar.
 genai-chatbot-contextual-button = Choose a chatbot
 

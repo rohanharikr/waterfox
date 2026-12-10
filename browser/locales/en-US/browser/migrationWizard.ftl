@@ -90,7 +90,7 @@ migration-extensions-option-label = Extensions
 migration-form-autofill-option-label = Form autofill data
 migration-payment-methods-option-label = Payment methods
 migration-cookies-option-label = Cookies
-migration-session-option-label = Windows and tabs
+migration-session-option-label = Windows and lobbies
 migration-otherdata-option-label = Other data
 
 migration-passwords-from-file-progress-header = Import passwords file

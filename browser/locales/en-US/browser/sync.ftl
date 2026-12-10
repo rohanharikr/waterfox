@@ -28,7 +28,7 @@ fxa-menu-send-to-device =
     .label =
         { $tabCount ->
             [1] Send to device
-           *[other] Send { $tabCount } tabs to device
+           *[other] Send { $tabCount } lobbies to device
         }
 # Variables:
 #   $tabCount (Number): The number of tabs sent to the device.
@@ -37,14 +37,14 @@ fxa-menu-send-to-mobile =
     .label =
         { $tabCount ->
             [1] Send to mobile
-           *[other] Send { $tabCount } tabs to mobile
+           *[other] Send { $tabCount } lobbies to mobile
         }
 
 ## The following strings are for displaying elements in the FxA send tab submenu to prompt users to sign in, enable sync, pair a device, troubleshoot device issues, or verify account.
 
-fxa-menu-send-to-mobile-sign-in = Sign in to send tabs
-fxa-menu-send-to-mobile-turn-on-sync = Turn on sync to send tabs
-fxa-menu-send-to-mobile-connect-device = Connect a device to send tabs
+fxa-menu-send-to-mobile-sign-in = Sign in to send lobbies
+fxa-menu-send-to-mobile-turn-on-sync = Turn on sync to send lobbies
+fxa-menu-send-to-mobile-connect-device = Connect a device to send lobbies
 fxa-menu-send-to-mobile-device-missing2 = Don’t see your device?
 fxviewtabrow-send-to-mobile-not-verified = Account not verified
 fxviewtabrow-send-to-mobile-verify-account = Verify your account
@@ -56,7 +56,7 @@ fxa-menu-send-tab-to-device-syncnotready =
     .label = Syncing Devices…
 
 # This is shown within "Send tab to device" in fxa menu if account is not configured.
-fxa-menu-send-tab-to-device-description = Send a tab instantly to any device you’re signed in on.
+fxa-menu-send-tab-to-device-description = Send a lobby instantly to any device you’re signed in on.
 
 fxa-menu-sign-out =
     .label = Sign out…

@@ -12,8 +12,8 @@ content-sharing-modal-more-tabs =
 
 content-sharing-tabs-title =
     { $count ->
-        [one] { $count } tab
-       *[other] { $count } tabs
+        [one] { $count } lobby
+       *[other] { $count } lobbies
     }
 
 content-sharing-modal-view-page-2 =

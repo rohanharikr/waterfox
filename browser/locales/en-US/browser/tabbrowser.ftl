@@ -34,8 +34,8 @@ tabbrowser-tab-tooltip-tab-group-container = { $tabGroupName } — { $containerN
 tabbrowser-close-tabs-button =
     .tooltiptext =
         { $tabCount ->
-            [one] Close tab
-           *[other] Close { $tabCount } tabs
+            [one] Close lobby
+           *[other] Close { $tabCount } lobbies
         }
 
 ## Tooltips for tab audio control
@@ -47,45 +47,45 @@ tabbrowser-close-tabs-button =
 tabbrowser-mute-tab-audio-tooltip =
     .label =
         { $tabCount ->
-            [one] Mute tab ({ $shortcut })
-           *[other] Mute { $tabCount } tabs ({ $shortcut })
+            [one] Mute lobby ({ $shortcut })
+           *[other] Mute { $tabCount } lobbies ({ $shortcut })
         }
 # Variables:
 #   $shortcut (String): The keyboard shortcut for "Unmute tab".
 tabbrowser-unmute-tab-audio-tooltip =
     .label =
         { $tabCount ->
-            [one] Unmute tab ({ $shortcut })
-           *[other] Unmute { $tabCount } tabs ({ $shortcut })
+            [one] Unmute lobby ({ $shortcut })
+           *[other] Unmute { $tabCount } lobbies ({ $shortcut })
         }
 tabbrowser-mute-tab-audio-background-tooltip =
     .label =
         { $tabCount ->
-            [one] Mute tab
-           *[other] Mute { $tabCount } tabs
+            [one] Mute lobby
+           *[other] Mute { $tabCount } lobbies
         }
 tabbrowser-unmute-tab-audio-background-tooltip =
     .label =
         { $tabCount ->
-            [one] Unmute tab
-           *[other] Unmute { $tabCount } tabs
+            [one] Unmute lobby
+           *[other] Unmute { $tabCount } lobbies
         }
 tabbrowser-unblock-tab-audio-tooltip =
     .label =
         { $tabCount ->
-            [one] Play tab
-           *[other] Play { $tabCount } tabs
+            [one] Play lobby
+           *[other] Play { $tabCount } lobbies
         }
 
 ## Tooltips for tab audio control
 
 tabbrowser-unmute-tab-audio-aria-label =
-    .aria-label = Unmute tab
+    .aria-label = Unmute lobby
 tabbrowser-mute-tab-audio-aria-label =
-    .aria-label = Mute tab
+    .aria-label = Mute lobby
 # Used to unblock a tab with audio from autoplaying
 tabbrowser-unblock-tab-audio-aria-label =
-    .aria-label = Play tab
+    .aria-label = Play lobby
 
 ## Confirmation dialog when closing a window with more than one tab open,
 ## or when quitting when only one window is open.
@@ -95,10 +95,10 @@ tabbrowser-unblock-tab-audio-aria-label =
 #   $tabCount (Number): The number of tabs that will be closed.
 tabbrowser-confirm-close-tabs-title =
     { $tabCount ->
-       *[other] Close { $tabCount } tabs?
+       *[other] Close { $tabCount } lobbies?
     }
-tabbrowser-confirm-close-tabs-button = Close tabs
-tabbrowser-ask-close-tabs-checkbox = Ask before closing multiple tabs
+tabbrowser-confirm-close-tabs-button = Close lobbies
+tabbrowser-ask-close-tabs-checkbox = Ask before closing multiple lobbies
 
 ## Confirmation dialog when quitting using the menu and multiple windows are open.
 
@@ -128,13 +128,13 @@ tabbrowser-ask-close-tabs-with-key-checkbox = Ask before quitting with { $quitKe
 ## Confirmation dialog when quitting using the keyboard shortcut (Ctrl/Cmd+Q)
 ## and browser.warnOnQuitShortcut is true.
 
-tabbrowser-confirm-close-warn-shortcut-title = Quit { -brand-short-name } or close current tab?
+tabbrowser-confirm-close-warn-shortcut-title = Quit { -brand-short-name } or close current lobby?
 tabbrowser-confirm-close-windows-warn-shortcut-button =
     { PLATFORM() ->
         [windows] Exit { -brand-short-name }
        *[other] Quit { -brand-short-name }
     }
-tabbrowser-confirm-close-tab-only-button = Close current tab
+tabbrowser-confirm-close-tab-only-button = Close current lobby
 
 ## Confirmation dialog when opening multiple tabs simultaneously
 
@@ -143,10 +143,10 @@ tabbrowser-confirm-open-multiple-tabs-title = Confirm open
 #   $tabCount (Number): The number of tabs that will be opened.
 tabbrowser-confirm-open-multiple-tabs-message =
     { $tabCount ->
-       *[other] You are about to open { $tabCount } tabs. This might slow down { -brand-short-name } while the pages are loading. Are you sure you want to continue?
+       *[other] You are about to open { $tabCount } lobbies. This might slow down { -brand-short-name } while the pages are loading. Are you sure you want to continue?
     }
-tabbrowser-confirm-open-multiple-tabs-button = Open tabs
-tabbrowser-confirm-open-multiple-tabs-checkbox = Warn me when opening multiple tabs might slow down { -brand-short-name }
+tabbrowser-confirm-open-multiple-tabs-button = Open lobbies
+tabbrowser-confirm-open-multiple-tabs-checkbox = Warn me when opening multiple lobbies might slow down { -brand-short-name }
 
 ## Confirmation dialog for enabling caret browsing
 
@@ -156,17 +156,17 @@ tabbrowser-confirm-caretbrowsing-checkbox = Do not show me this dialog box again
 
 ## Confirmation dialog for closing all duplicate tabs
 
-tabbrowser-confirm-close-all-duplicate-tabs-title = Close duplicate tabs?
-tabbrowser-confirm-close-all-duplicate-tabs-text = We’ll close duplicate tabs in this window. The last active
- tab will stay open.
-tabbrowser-confirm-close-all-duplicate-tabs-button-closetabs = Close tabs
+tabbrowser-confirm-close-all-duplicate-tabs-title = Close duplicate lobbies?
+tabbrowser-confirm-close-all-duplicate-tabs-text = We’ll close duplicate lobbies in this window. The last active
+ lobby will stay open.
+tabbrowser-confirm-close-all-duplicate-tabs-button-closetabs = Close lobbies
 
 ##
 
 # Variables:
 #   $domain (String): URL of the page that is trying to steal focus.
 tabbrowser-allow-dialogs-to-get-focus =
-    .label = Allow notifications like this from { $domain } to take you to their tab
+    .label = Allow notifications like this from { $domain } to take you to their lobby
 
 tabbrowser-customizemode-tab-title = Customize { -brand-short-name }
 
@@ -212,11 +212,11 @@ tabbrowser-ctrl-tab-list-all-tabs =
 ##                          used when the group's name is empty.
 
 tabbrowser-manager-mute-tab =
-  .tooltiptext = Mute tab
+  .tooltiptext = Mute lobby
 tabbrowser-manager-unmute-tab =
-  .tooltiptext = Unmute tab
+  .tooltiptext = Unmute lobby
 tabbrowser-manager-close-tab =
-  .tooltiptext = Close tab
+  .tooltiptext = Close lobby
 # This is for tab groups that have been "saved and closed" (see tab-group-editor-action-save). It does
 # not include "deleted" tab groups (see tab-group-editor-action-delete).
 tabbrowser-manager-closed-tab-group =
@@ -235,8 +235,8 @@ tabbrowser-manager-current-window-tab-group =
 tab-groups-list-title = Lobby groups
 
 tab-group-name-default = Unnamed Group
-tab-group-editor-title-create = Create tab group
-tab-group-editor-title-edit = Manage tab group
+tab-group-editor-title-create = Create lobby group
+tab-group-editor-title-edit = Manage lobby group
 tab-group-editor-name-label = Name
 tab-group-editor-name-field =
   .placeholder = Example: Shopping
@@ -273,7 +273,7 @@ tab-group-menu-closed-tab-group =
 ##  $tabGroupName (String): The name of the tab group. Defaults to the value
 ##                          of tab-group-name-default.
 
-tab-group-description = { $tabGroupName } — Tab Group
+tab-group-description = { $tabGroupName } — Lobby Group
 tab-group-label-tooltip-collapsed = { $tabGroupName } — Collapsed
 tab-group-label-tooltip-expanded = { $tabGroupName } — Expanded
 tab-group-preview-name =
@@ -301,21 +301,21 @@ tab-context-unnamed-group =
 tab-group-overflow-count = +{ $tabCount }
 tab-group-overflow-count-tooltip =
     { $tabCount ->
-        [one] { $tabCount } more tab
-        *[other] { $tabCount } more tabs
+        [one] { $tabCount } more lobby
+        *[other] { $tabCount } more lobbies
     }
 tab-context-move-tab-to-new-group =
     .label =
         { $tabCount ->
-            [1] Add Tab to New Group
-           *[other] Add Tabs to New Group
+            [1] Add Lobby to New Group
+           *[other] Add Lobbies to New Group
         }
     .accesskey = G
 tab-context-move-tab-to-group =
     .label =
         { $tabCount ->
-            [1] Add Tab to Group
-           *[other] Add Tabs to Group
+            [1] Add Lobby to Group
+           *[other] Add Lobbies to Group
         }
     .accesskey = G
 tab-context-move-split-view-to-new-group =
@@ -336,12 +336,12 @@ tab-context-move-split-view-to-group =
 ##
 
 tab-splitview-splitter =
-    .aria-label = Resize split view tabs
+    .aria-label = Resize split view lobbies
 
 tab-context-move-tab-to-group-saved-groups =
     .label = Closed Groups
 tab-group-editor-action-new-tab =
-    .label = New tab in group
+    .label = New lobby in group
 tab-group-editor-action-new-window =
     .label = Move group to new window
 # Variables:
@@ -355,7 +355,7 @@ tab-group-editor-action-copy-links =
 tab-group-editor-action-save =
     .label = Save and close group
 tab-group-editor-action-ungroup =
-    .label = Ungroup tabs
+    .label = Ungroup lobbies
 tab-group-editor-action-delete =
     .label = Delete group
 tab-group-editor-done =
@@ -363,10 +363,10 @@ tab-group-editor-done =
     .accessKey = D
 # Share is a verb here. Meaning to "Share" the "tab group"
 tab-group-editor-action-share-tab-group =
-    .label = Share tab group
+    .label = Share lobby group
 
 tab-context-reopen-tab-group =
-    .label = Reopen tab group
+    .label = Reopen lobby group
 
 # Variables:
 #  $groupCount (Number): the number of tab groups that are affected by the action.
@@ -385,9 +385,9 @@ tab-context-ungroup-tab =
 # Text for a button that, when clicked, creates a new tab group
 tab-groups-list-create-group-button = New Group
 
-tab-groups-list-empty-header = Tidy up your tabs
-tab-groups-list-empty-description = Drag one tab onto another or right-click a tab to start organizing. We’ll save your groups here so they’re easy to find later.
-tab-groups-list-empty-button = Create a tab group
+tab-groups-list-empty-header = Tidy up your lobbies
+tab-groups-list-empty-description = Drag one lobby onto another or right-click a lobby to start organizing. We’ll save your groups here so they’re easy to find later.
+tab-groups-list-empty-button = Create a lobby group
 
 ## Open/saved tab group context menu
 
@@ -440,7 +440,7 @@ tab-context-delete-note =
 tab-note-editor-title-create = Add note
 tab-note-editor-title-edit = Edit note
 tab-note-editor-text-field =
-    .placeholder = What do you want to remember about this tab?
+    .placeholder = What do you want to remember about this lobby?
 tab-note-editor-button-cancel =
     .label = Cancel
     .accesskey = C

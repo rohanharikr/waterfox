@@ -11,7 +11,7 @@ sidebar-menu-history =
   .label = History
 
 sidebar-menu-synced-tabs =
-  .label = Synced Tabs
+  .label = Synced Lobbies
 
 sidebar-menu-close =
   .label = Close Sidebar

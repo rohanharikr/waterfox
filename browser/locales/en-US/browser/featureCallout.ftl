@@ -12,22 +12,22 @@ callout-primary-complete-button-label = Got it!
 
 # "Tab pickup" refers to the section in Firefox View that displays open
 # tabs from other devices
-callout-firefox-view-tab-pickup-title = Hop between devices with tab pickup
+callout-firefox-view-tab-pickup-title = Hop between devices with lobby pickup
 
-callout-firefox-view-tab-pickup-subtitle = Quickly grab open tabs from your phone and open them here for maximum flow.
+callout-firefox-view-tab-pickup-subtitle = Quickly grab open lobbies from your phone and open them here for maximum flow.
 
-callout-firefox-view-recently-closed-title = Get back your closed tabs in a snap
+callout-firefox-view-recently-closed-title = Get back your closed lobbies in a snap
 
-callout-firefox-view-recently-closed-subtitle = All your closed tabs will magically show up here. Never worry about accidentally closing a site again.
+callout-firefox-view-recently-closed-subtitle = All your closed lobbies will magically show up here. Never worry about accidentally closing a site again.
 
 ## Continuous Onboarding - Firefox View: Tab pick up
 
 # “Boost your browsing” refers to the added benefit the user receives from having
 # access to the same browsing experience when moving from one browser to another.
 # Alternative: ”Improve your browsing experience with tab pickup”
-continuous-onboarding-firefox-view-tab-pickup-title = Boost your browsing with tab pickup
+continuous-onboarding-firefox-view-tab-pickup-title = Boost your browsing with lobby pickup
 
-continuous-onboarding-firefox-view-tab-pickup-subtitle = Access your open tabs from any device. Plus sync your bookmarks, passwords, and more.
+continuous-onboarding-firefox-view-tab-pickup-subtitle = Access your open lobbies from any device. Plus sync your bookmarks, passwords, and more.
 
 continuous-onboarding-firefox-view-tab-pickup-primary-button-label = Get started
 
@@ -47,54 +47,54 @@ callout-pdfjs-draw-button = Got it!
 
 ## Firefox View Discoverability Strings
 
-fx-view-discoverability-title = Didn’t mean to close that tab?
-fx-view-discoverability-subtitle = Find and reopen it quickly here. We keep a history of your recently closed tabs for you.
+fx-view-discoverability-title = Didn’t mean to close that lobby?
+fx-view-discoverability-subtitle = Find and reopen it quickly here. We keep a history of your recently closed lobbies for you.
 fx-view-discoverability-primary-button-label = Open { -firefoxview-brand-name }
 fx-view-discoverability-secondary-button-label = Dismiss
 
 ## Sidebar Strings
 
-sidebar-button-callout-title = Show tab titles in the sidebar
-sidebar-button-callout-subtitle = Use the sidebar button to expand the sidebar, so you can see tab titles.
-sidebar-button-callout-vertical-tabs = To show your tabs, select the sidebar button in the toolbar.
+sidebar-button-callout-title = Show lobby titles in the sidebar
+sidebar-button-callout-subtitle = Use the sidebar button to expand the sidebar, so you can see lobby titles.
+sidebar-button-callout-vertical-tabs = To show your lobbies, select the sidebar button in the toolbar.
 sidebar-deprecation-callout-title = Updated sidebar coming soon
 sidebar-deprecation-callout-subtitle = We’re phasing out the sidebar version you’re currently using. Try the updated sidebar. It’s faster and you get access to more tools.
 sidebar-deprecation-cta-button = Try it now
 
 ## Sidebar Vertical Tabs Strings
 
-vertical-tabs-callout-1-title = Overwhelmed by too many tabs?
-vertical-tabs-callout-1-subtitle = Try our new vertical tabs layout to quickly scan your list of tabs. Early testers report this layout helps them feel more organized. Switch anytime.
-vertical-tabs-callout-1-cta-button = Try vertical tabs
+vertical-tabs-callout-1-title = Overwhelmed by too many lobbies?
+vertical-tabs-callout-1-subtitle = Try our new vertical lobbies layout to quickly scan your list of lobbies. Early testers report this layout helps them feel more organized. Switch anytime.
+vertical-tabs-callout-1-cta-button = Try vertical lobbies
 vertical-tabs-callout-2-cta-button = Try now
-vertical-tabs-callout-2-title = Keep a lot of tabs open? Try vertical tabs.
-vertical-tabs-callout-2-subtitle = This layout makes it easy to quickly scan your list of tabs. Plus, you can adjust the width to see more or less of your tab titles.
+vertical-tabs-callout-2-title = Keep a lot of lobbies open? Try vertical lobbies.
+vertical-tabs-callout-2-subtitle = This layout makes it easy to quickly scan your list of lobbies. Plus, you can adjust the width to see more or less of your lobby titles.
 
 ## Sidebar Vertical Tabs Pinning Strings
 
-sidebar-pins-callout-title = Losing track of your important tabs?
-sidebar-pins-callout-subtitle = Try pinning them, which keeps them at the top of your list of tabs. Right-click on a tab you want to pin, then choose Pin Tab.
-sidebar-pins-callout-cta-button = Pin tab
+sidebar-pins-callout-title = Losing track of your important lobbies?
+sidebar-pins-callout-subtitle = Try pinning them, which keeps them at the top of your list of lobbies. Right-click on a lobby you want to pin, then choose Pin Lobby.
+sidebar-pins-callout-cta-button = Pin lobby
 
 ## Pinning Tabs Strings
 
-pin-tabs-callout-1-title = Keep important tabs within reach
-pin-tabs-callout-1-subtitle = Drag a tab to the start of the tab strip to pin it. Or right-click and choose Pin Tab.
-pin-tabs-callout-cta-1-button = Pin this tab
-pin-tabs-callout-2-title = Pin tabs you visit the most
-pin-tabs-callout-2-subtitle = To pin any tab, drag it to the start of the tab strip. Or right-click and choose Pin Tab.
-pin-tabs-callout-cta-2-button = Pin this tab
+pin-tabs-callout-1-title = Keep important lobbies within reach
+pin-tabs-callout-1-subtitle = Drag a lobby to the start of the lobby strip to pin it. Or right-click and choose Pin Lobby.
+pin-tabs-callout-cta-1-button = Pin this lobby
+pin-tabs-callout-2-title = Pin lobbies you visit the most
+pin-tabs-callout-2-subtitle = To pin any lobby, drag it to the start of the lobby strip. Or right-click and choose Pin Lobby.
+pin-tabs-callout-cta-2-button = Pin this lobby
 pin-tabs-callout-3-title = Keep important sites within reach
 pin-tabs-callout-4-title = Pin sites you visit the most
 
 ## Sidebar Onboarding Strings
 
-sidebar-customization-callout-1-title = Sidebar: your spot for tools and tabs
-sidebar-customization-callout-1-subtitle = The { -brand-product-name } sidebar gives you quick access to your browsing history, tabs from other devices, and an AI chatbot — all without leaving your main view.
+sidebar-customization-callout-1-title = Sidebar: your spot for tools and lobbies
+sidebar-customization-callout-1-subtitle = The { -brand-product-name } sidebar gives you quick access to your browsing history, lobbies from other devices, and an AI chatbot — all without leaving your main view.
 sidebar-customization-callout-callout-button = Customize sidebar
 sidebar-customization-callout-dismiss-button = Hide sidebar
 sidebar-customization-callout-2-title = Make the { -brand-product-name } sidebar your own
-sidebar-customization-callout-2-subtitle = Add and remove tools. Place your tabs in the sidebar. Give an AI chatbot a try. How you customize your sidebar is up to you.
+sidebar-customization-callout-2-subtitle = Add and remove tools. Place your lobbies in the sidebar. Give an AI chatbot a try. How you customize your sidebar is up to you.
 
 ## Sidebar Callout Survey Strings
 
@@ -132,11 +132,11 @@ sidebar-genai-survey-productive-question =
 # Split View Onboarding Strings
 
 splitview-onboarding-callout-title-1 = Split view: a better way to multitask
-splitview-onboarding-callout-subtitle-1 = Right click this tab and choose “Add Split View” to see two tabs at once.
+splitview-onboarding-callout-subtitle-1 = Right click this lobby and choose “Add Split View” to see two lobbies at once.
 splitview-onboarding-callout-cta-1 = Try it now
 
-splitview-onboarding-callout-title-2 = See two tabs at once with split view
-splitview-onboarding-callout-subtitle-2 = No extra windows. No tab flipping. Right-click this tab and choose “Add Split View.”
+splitview-onboarding-callout-title-2 = See two lobbies at once with split view
+splitview-onboarding-callout-subtitle-2 = No extra windows. No lobby flipping. Right-click this lobby and choose “Add Split View.”
 splitview-onboarding-callout-cta-2 = Try split view
 
 # Unified Search Button callout strings
@@ -147,7 +147,7 @@ unified-search-callout-primary-label = Next
 unified-search-callout-secondary-label = Dismiss
 
 unified-search-engines-callout-title = Search with a shortcut
-unified-search-engines-callout-subtitle = Type “@” followed by a keyword to search your history, bookmarks, tabs, or with another search engine.
+unified-search-engines-callout-subtitle = Type “@” followed by a keyword to search your history, bookmarks, lobbies, or with another search engine.
 unified-search-engines-callout-primary-label = Got it
 
 actions-callout-title = Complete common tasks or access basic settings
@@ -190,13 +190,13 @@ bookmarks-toolbar-callout-1-primary-button-label = Add bookmark
 bookmarks-toolbar-callout-1-secondary-button-label = No Thanks
 # Visible if user adds a bookmark in callout 1, bookmarks toolbar is set to always show when this message renders
 bookmarks-toolbar-callout-2a-title = Easily add more bookmarks
-bookmarks-toolbar-callout-2a-subtitle = You can drag and drop tabs here to keep more of your favorite sites within reach.
+bookmarks-toolbar-callout-2a-subtitle = You can drag and drop lobbies here to keep more of your favorite sites within reach.
 bookmarks-toolbar-callout-2a-primary-button-label = Got it
 # Reverts the bookmarks toolbar to the default setting
 bookmarks-toolbar-callout-2a-secondary-button-label = Hide Toolbar
 # Visible if user declines to add a bookmark in callout 1, bookmarks toolbar is set to always show when this message renders
 bookmarks-toolbar-callout-2b-title = Keep your bookmarks toolbar open?
-bookmarks-toolbar-callout-2b-subtitle = You can add other sites you visit more often. Simply drag and drop tabs here to keep favorite websites within reach.
+bookmarks-toolbar-callout-2b-subtitle = You can add other sites you visit more often. Simply drag and drop lobbies here to keep favorite websites within reach.
 bookmarks-toolbar-callout-2b-primary-button-label = Keep open
 # Reverts the bookmarks toolbar to the default setting
 bookmarks-toolbar-callout-2b-secondary-button-label = No thanks
@@ -267,8 +267,8 @@ windows-10-eos-sync-general-subtitle-1 = Back up and sync your passwords, bookma
 windows-10-eos-sync-general-title-2 = Now’s a good time to back up your passwords and bookmarks.
 windows-10-eos-sync-general-subtitle-2 = Sync now to protect the stuff you trust { -brand-short-name } with — and get it back anywhere, anytime.
 
-windows-10-eos-sync-tour-title-1 = Too many tabs? Tidy up with tab groups.
-windows-10-eos-sync-tour-subtitle-1 = Drag one tab on top of another to create a group and keep things organized.
+windows-10-eos-sync-tour-title-1 = Too many lobbies? Tidy up with lobby groups.
+windows-10-eos-sync-tour-subtitle-1 = Drag one lobby on top of another to create a group and keep things organized.
 windows-10-eos-sync-tour-title-2 = Get organized for Windows 11.
 windows-10-eos-sync-tour-subtitle-2 = Sync your bookmarks, passwords, and settings to back them up before you switch.
 
@@ -292,11 +292,11 @@ link-preview-onboarding-callout-description = See a short description, reading t
 # "Cut the clutter" is an English idiom meaning "reduce visual mess." Please
 # adapt to a phrase that conveys the idea of cleaning up or organizing a busy
 # tab strip in a way that sounds natural in your language.
-tab-groups-2026-onboarding-callout-title = Cut the clutter with tab groups
+tab-groups-2026-onboarding-callout-title = Cut the clutter with lobby groups
 
 # "Drag more in as you go" means users can add additional tabs to the group
 # over time, while they’re working. Please adapt for natural phrasing.
-tab-groups-2026-onboarding-callout-subtitle = Group your tabs by task or topic. Drag more in as you go.
+tab-groups-2026-onboarding-callout-subtitle = Group your lobbies by task or topic. Drag more in as you go.
 
 # Button label — keep short (ideally under ~15 characters) so it fits in the
 # callout UI. "Start a group" means "create a new tab group."

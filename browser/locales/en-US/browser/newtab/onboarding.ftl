@@ -330,7 +330,7 @@ onboarding-easy-setup-security-and-privacy-subtitle = Our non-profit backed brow
 
 # Mobile download screen
 onboarding-mobile-download-security-and-privacy-title = Stay encrypted when you hop between devices
-onboarding-mobile-download-security-and-privacy-subtitle = When you’re synced up, { -brand-short-name } encrypts your passwords, bookmarks, and more. Plus you can grab tabs from your other devices.
+onboarding-mobile-download-security-and-privacy-subtitle = When you’re synced up, { -brand-short-name } encrypts your passwords, bookmarks, and more. Plus you can grab lobbies from your other devices.
 
 # Gratitude screen
 onboarding-gratitude-security-and-privacy-title = { -brand-short-name } has your back
@@ -369,64 +369,64 @@ onboarding-new-user-survey-familiarity-based-option-4 = I used it in the past, b
 # New users
 
 # Setup screen for vertical tabs
-onboarding-new-tabs-title = Tell us where you’d like your tabs
+onboarding-new-tabs-title = Tell us where you’d like your lobbies
 
 # Setup screen for vertical tabs - "Switch it up" refers to switching between horizontal and vertical tabs.
 onboarding-new-tabs-subtitle = Switch it up whenever you want in the sidebar settings.
 
 # Setup screen for vertical tabs - too many tabs variation
-onboarding-many-tabs-title = Your tabs, your way
+onboarding-many-tabs-title = Your lobbies, your way
 
 # Setup screen for vertical tabs - subtitle for too many tabs variation
-onboarding-many-tabs-subtitle = Keep a lot of tabs open? Try your tabs on the side for a more streamlined view. Or keep it classic with tabs on the top. Switch anytime.
+onboarding-many-tabs-subtitle = Keep a lot of lobbies open? Try your lobbies on the side for a more streamlined view. Or keep it classic with lobbies on the top. Switch anytime.
 
 # Setup screen for vertical tabs - focused variation
-onboarding-focused-tabs-title = Choose your tab layout
+onboarding-focused-tabs-title = Choose your lobby layout
 
 # Setup screen for vertical tabs - subtitle for focused variation
-onboarding-focused-tabs-subtitle = For a streamlined view that can help you stay focused, try your tabs on the side. Or keep it classic with tabs on the top. Switch anytime.
+onboarding-focused-tabs-subtitle = For a streamlined view that can help you stay focused, try your lobbies on the side. Or keep it classic with lobbies on the top. Switch anytime.
 
 # Text underneath an image used for selecting browser tabs to appear on the side of the browser.
-onboarding-new-vertical-tabs-label = Tabs on the side
+onboarding-new-vertical-tabs-label = Lobbies on the side
 
 # Text underneath an image used for selecting browser tabs to appear at the top of the browser.
-onboarding-new-horizontal-tabs-label = Tabs on the top
+onboarding-new-horizontal-tabs-label = Lobbies on the top
 
 # Existing users
 
 # Setup screen for vertical tabs for existing users
-onboarding-existing-tabs-title = Vertical tabs are here
+onboarding-existing-tabs-title = Vertical lobbies are here
 
 # Setup screen for vertical tabs for existing users
-onboarding-existing-tabs-title2 = Introducing vertical tabs
+onboarding-existing-tabs-title2 = Introducing vertical lobbies
 
 # Setup screen for vertical tabs for existing users - "Switch it up" refers to switching between horizontal and vertical tabs.
-onboarding-existing-tabs-subtitle = Try your tabs on the side. Switch it up whenever you want in the sidebar settings.
+onboarding-existing-tabs-subtitle = Try your lobbies on the side. Switch it up whenever you want in the sidebar settings.
 
 # Text underneath an image used for selecting browser tabs to appear on the side of the browser.
-onboarding-existing-vertical-tabs-label = Try vertical tabs
+onboarding-existing-vertical-tabs-label = Try vertical lobbies
 onboarding-flair-text = New!
 
 # Text underneath an image used for selecting browser tabs to appear at the top of the browser.
-onboarding-existing-horizontal-tabs-label = Keep horizontal tabs
+onboarding-existing-horizontal-tabs-label = Keep horizontal lobbies
 
 # All users - Initial setup card
 
 # Tooltip displayed on hover for vertical tabs image
 onboarding-vertical-tabs-tooltip =
-    .title = A browser window displaying tabs along the side of the screen as a part of the { -brand-shorter-name } sidebar.
+    .title = A browser window displaying lobbies along the side of the screen as a part of the { -brand-shorter-name } sidebar.
 
 # Description for vertical tabs image
 onboarding-vertical-tabs-description =
-    .aria-description = A browser window displaying tabs along the side of the screen as a part of the { -brand-shorter-name } sidebar.
+    .aria-description = A browser window displaying lobbies along the side of the screen as a part of the { -brand-shorter-name } sidebar.
 
 # Tooltip displayed on hover for horizontal tabs image
 onboarding-horizontal-tabs-tooltip =
-    .title = A browser window displaying tabs along the top.
+    .title = A browser window displaying lobbies along the top.
 
 # Description for horizontal tabs image
 onboarding-horizontal-tabs-description =
-    .aria-description = A browser window displaying tabs along the top.
+    .aria-description = A browser window displaying lobbies along the top.
 
 # Existing users - additional setup card
 
@@ -450,19 +450,19 @@ onboarding-checklist-sign-up = Sign up or sign in to your account
 
 ## Tab Groups feature onboarding strings
 
-tab-groups-onboarding-feature-callout-title = Try tab groups for less clutter, more focus
-tab-groups-onboarding-feature-callout-subtitle = Get organized by dragging one tab on top of another to create your first group.
+tab-groups-onboarding-feature-callout-title = Try lobby groups for less clutter, more focus
+tab-groups-onboarding-feature-callout-subtitle = Get organized by dragging one lobby on top of another to create your first group.
 
 # The text "list all tabs" refers to the string tabs-toolbar-list-all-tabs
-tab-groups-onboarding-create-group-title-3 = Find your tab groups in the List All Tabs menu anytime.
+tab-groups-onboarding-create-group-title-3 = Find your lobby groups in the List All Lobbies menu anytime.
 tab-groups-onboarding-create-group-no-alltabs-button-title = Find your groups by searching for them in the address bar.
 
 # The text "list all tabs" refers to the string tabs-toolbar-list-all-tabs
-tab-groups-onboarding-saved-groups-title-3 = When you close a tab group, reopen it from the List All Tabs menu anytime.
+tab-groups-onboarding-saved-groups-title-3 = When you close a lobby group, reopen it from the List All Lobbies menu anytime.
 tab-groups-onboarding-saved-groups-no-alltabs-button-title-2 = Find your closed groups by searching for them in the address bar.
 
 # The text "list all tabs" refers to the string tabs-toolbar-list-all-tabs
-tab-groups-onboarding-session-restore-title-2 = Reopen your tab groups from the List All Tabs menu anytime.
+tab-groups-onboarding-session-restore-title-2 = Reopen your lobby groups from the List All Lobbies menu anytime.
 tab-groups-onboarding-dismiss = OK
 
 ## Multi Profiles feature onboarding messages

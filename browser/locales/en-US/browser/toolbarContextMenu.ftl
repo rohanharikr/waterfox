@@ -3,37 +3,37 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 toolbar-context-menu-new-tab =
-    .label = New Tab
+    .label = New Lobby
     .accesskey = w
 toolbar-context-menu-reload-selected-tab =
-    .label = Reload Selected Tab
+    .label = Reload Selected Lobby
     .accesskey = R
 toolbar-context-menu-reload-selected-tabs =
-    .label = Reload Selected Tabs
+    .label = Reload Selected Lobbies
     .accesskey = R
 toolbar-context-menu-bookmark-selected-tab =
-    .label = Bookmark Selected Tab…
+    .label = Bookmark Selected Lobby…
     .accesskey = T
 toolbar-context-menu-bookmark-selected-tabs =
-    .label = Bookmark Selected Tabs…
+    .label = Bookmark Selected Lobbies…
     .accesskey = T
 toolbar-context-menu-select-all-tabs =
-    .label = Select All Tabs
+    .label = Select All Lobbies
     .accesskey = S
 # Variables
 #   $tabCount (number) - Number of tabs
 toolbar-context-menu-reopen-closed-tabs =
     .label =
         { $tabCount ->
-            [1] Reopen Closed Tab
-           *[other] Reopen Closed Tabs
+            [1] Reopen Closed Lobby
+           *[other] Reopen Closed Lobbies
         }
     .accesskey = o
 
 toolbar-context-turn-on-vertical-tabs =
-    .label = Turn on Vertical Tabs
+    .label = Turn on Vertical Lobbies
 toolbar-context-turn-off-vertical-tabs =
-    .label = Turn off Vertical Tabs
+    .label = Turn off Vertical Lobbies
 toolbar-context-customize-sidebar =
     .label = Customize Sidebar
 
@@ -89,7 +89,7 @@ toolbar-context-menu-bookmarks-toolbar-never-show-2 =
     .label = Never Show
     .accesskey = N
 toolbar-context-menu-bookmarks-toolbar-on-new-tab-2 =
-    .label = Only Show on New Tab
+    .label = Only Show on New Lobby
     .accesskey = O
 
 toolbar-context-menu-bookmarks-show-other-bookmarks =

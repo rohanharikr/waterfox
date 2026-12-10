@@ -7,9 +7,9 @@
 ## navigates to a website.
 
 taskbar-tab-urlbar-button-open =
-  .tooltiptext = Add tab to taskbar
+  .tooltiptext = Add lobby to taskbar
 taskbar-tab-urlbar-button-close =
-  .tooltiptext = Remove tab from taskbar
+  .tooltiptext = Remove lobby from taskbar
 taskbar-tab-urlbar-button-show = Show Web App page action
 taskbar-tab-urlbar-button-hide = Hide Web App page action
 
@@ -32,9 +32,9 @@ taskbar-tab-shortcut-folder = { -brand-short-name } Web Apps
 ## These strings are used as the tooltip for the mute/unmute button.
 
 taskbar-tab-audio-mute =
-  .tooltiptext = Mute Tab
+  .tooltiptext = Mute Lobby
 taskbar-tab-audio-unmute =
-  .tooltiptext = Unmute Tab
+  .tooltiptext = Unmute Lobby
 
 ## These are used as part of the window title, possibly after the content's
 ## title.

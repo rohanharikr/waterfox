@@ -105,10 +105,10 @@ tab-context-bookmark-tab2 =
     .label = Bookmark
     .accesskey = B
 tab-context-open-in-new-container-tab =
-    .label = Open in New Container Tab
+    .label = Open in New Container Lobby
     .accesskey = e
 tab-context-open-in-new-container-tab2 =
-    .label = Open in a New Container Tab
+    .label = Open in a New Container Lobby
     .accesskey = e
 move-to-start =
     .label = Move to Start
@@ -190,7 +190,7 @@ tab-context-send-to-device =
     .label =
         { $tabCount ->
             [1] Send to Device
-           *[other] Send { $tabCount } Tabs to Device
+           *[other] Send { $tabCount } Lobbies to Device
         }
     .accesskey = n
 tab-context-send-to-device2 =
@@ -201,7 +201,7 @@ tab-context-send-to-mobile =
     .label =
         { $tabCount ->
             [1] Send to Mobile
-           *[other] Send { $tabCount } Tabs to Mobile
+           *[other] Send { $tabCount } Lobbies to Mobile
         }
     .accesskey = n
 

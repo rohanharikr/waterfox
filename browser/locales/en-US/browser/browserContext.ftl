@@ -138,7 +138,7 @@ main-context-menu-open-link =
     .accesskey = O
 
 main-context-menu-open-link-new-tab =
-    .label = Open Link in New Tab
+    .label = Open Link in New Lobby
     .accesskey = T
 
 main-context-menu-open-link-split-view =
@@ -146,7 +146,7 @@ main-context-menu-open-link-split-view =
     .accesskey = M
 
 main-context-menu-open-link-container-tab =
-    .label = Open Link in New Container Tab
+    .label = Open Link in New Container Lobby
     .accesskey = w
 
 main-context-menu-open-link-new-window =
@@ -273,11 +273,11 @@ main-context-menu-image-reload =
     .accesskey = R
 
 main-context-menu-image-view-new-tab =
-    .label = Open Image in New Tab
+    .label = Open Image in New Lobby
     .accesskey = I
 
 main-context-menu-video-view-new-tab =
-    .label = Open Video in New Tab
+    .label = Open Video in New Lobby
     .accesskey = i
 
 main-context-menu-image-copy =
@@ -356,16 +356,16 @@ main-context-menu-send-to-mobile-2 =
 
 ## Displayed within the send tab submenu to prompt users to sign in, enable sync, pair a device, or troubleshoot device issues.
 
-main-context-menu-send-to-mobile-sign-in = Sign in to Send Tabs
-main-context-menu-send-to-mobile-enable-sync2 = Enable sync to send a tab
+main-context-menu-send-to-mobile-sign-in = Sign in to Send Lobbies
+main-context-menu-send-to-mobile-enable-sync2 = Enable sync to send a lobby
 main-context-menu-send-to-mobile-connect-phone2 = Connect your phone
 main-context-menu-send-to-mobile-device-missing2 = Don’t See Your Device?
 main-context-menu-send-to-mobile-sign-in-from-link = Sign in to Send a Link
 main-context-menu-send-to-mobile-sign-in-from-page = Sign in to Send a Page
-main-context-menu-send-to-mobile-enable-sync3 = Turn on Sync to Send Tabs
+main-context-menu-send-to-mobile-enable-sync3 = Turn on Sync to Send Lobbies
 main-context-menu-send-to-mobile-enable-sync-from-link = Turn on Sync to Send a Link
 main-context-menu-send-to-mobile-enable-sync-from-page = Turn on Sync to Send a Page
-main-context-menu-send-to-mobile-connect-phone3 = Connect a Device to Send Tabs
+main-context-menu-send-to-mobile-connect-phone3 = Connect a Device to Send Lobbies
 main-context-menu-send-to-mobile-connect-phone-from-link = Connect a Device to Send a Link
 main-context-menu-send-to-mobile-connect-phone-from-page = Connect a Device to Send a Page
 
@@ -409,7 +409,7 @@ main-context-menu-frame-show-this =
     .accesskey = S
 
 main-context-menu-frame-open-tab =
-    .label = Open Frame in New Tab
+    .label = Open Frame in New Lobby
     .accesskey = T
 
 main-context-menu-frame-open-window =
@@ -478,7 +478,7 @@ main-context-menu-eme-learn-more =
 # Variables
 #   $containerName (String): The name of the current container
 main-context-menu-open-link-in-container-tab =
-    .label = Open Link in New { $containerName } Tab
+    .label = Open Link in New { $containerName } Lobby
     .accesskey = T
 
 main-context-menu-reveal-password =

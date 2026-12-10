@@ -28,7 +28,7 @@ appmenuitem-new-private-window =
 appmenuitem-history =
   .label = History
 appmenuitem-tab-groups =
-  .label = Tab groups
+  .label = Lobby groups
 appmenuitem-downloads =
   .label = Downloads
 appmenuitem-passwords =
@@ -90,30 +90,30 @@ appmenu-remote-tabs-turn-on-sync =
 
 # This is shown after the tabs list if we can display more tabs by clicking on the button
 appmenu-remote-tabs-showmore =
-  .label = Show more tabs
-  .tooltiptext = Show more tabs from this device
+  .label = Show more lobbies
+  .tooltiptext = Show more lobbies from this device
 
 # This is shown as the label for an element to show inactive tabs from this device.
 appmenu-remote-tabs-show-inactive-tabs =
-  .label = Inactive tabs
-  .tooltiptext = See inactive tabs on this device
+  .label = Inactive lobbies
+  .tooltiptext = See inactive lobbies on this device
 
 # This is shown beneath the name of a device when that device has no open tabs
-appmenu-remote-tabs-notabs = No open tabs
+appmenu-remote-tabs-notabs = No open lobbies
 
 # This is shown when Sync is configured but syncing tabs is disabled.
-appmenu-remote-tabs-tabsnotsyncing = Turn on tab syncing to view a list of tabs from your other devices.
+appmenu-remote-tabs-tabsnotsyncing = Turn on lobby syncing to view a list of lobbies from your other devices.
 
 appmenu-remote-tabs-opensettings =
   .label = Settings
 
 # This is shown when Sync is configured but this appears to be the only device attached to
 # the account. We also show links to download Firefox for android/ios.
-appmenu-remote-tabs-noclients = Want to see your tabs from other devices here?
+appmenu-remote-tabs-noclients = Want to see your lobbies from other devices here?
 
 appmenu-remote-tabs-connectdevice =
   .label = Connect Another Device
-appmenu-remote-tabs-welcome = View a list of tabs from your other devices.
+appmenu-remote-tabs-welcome = View a list of lobbies from your other devices.
 appmenu-remote-tabs-unverified = Your account needs to be verified.
 
 appmenuitem-fxa-toolbar-sync-now2 = Sync now
@@ -257,7 +257,7 @@ appmenu-clear-history =
     .label = Clear recent history…
 appmenu-recent-history-subheader = Recent history
 appmenu-recently-closed-tabs =
-    .label = Recently closed tabs
+    .label = Recently closed lobbies
 appmenu-recently-closed-windows =
     .label = Recently closed windows
 # This allows to search through the browser's history.

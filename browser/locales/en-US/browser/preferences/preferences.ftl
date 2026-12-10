@@ -148,7 +148,7 @@ extension-controlling-web-notifications = <img data-l10n-name="icon"/> <strong>{
 
 # This string is shown to notify the user that Container Tabs
 # are being enabled by an extension.
-extension-controlling-privacy-containers = <img data-l10n-name="icon"/> <strong>{ $name }</strong> requires Container Tabs.
+extension-controlling-privacy-containers = <img data-l10n-name="icon"/> <strong>{ $name }</strong> requires Container Lobbies.
 
 # This string is shown to notify the user that their content blocking "All Detected Trackers"
 # preferences are being controlled by an extension.
@@ -190,7 +190,7 @@ always-check-default =
     .accesskey = y
 
 startup-restore-windows-and-tabs =
-    .label = Open previous windows and tabs
+    .label = Open previous windows and lobbies
     .accesskey = s
 startup-windows-launch-on-login-profile-disabled =
     .message = Enable this preference by checking “{ profile-manager-use-selected.label }” in the “Choose User Profile” window.
@@ -202,7 +202,7 @@ windows-launch-on-login-disabled = This preference has been disabled in Windows.
 
 # Option to also opens a new tab, in addition to restoring previous tabs and windows
 windows-launch-on-login-open-new-tab =
-    .label = Also open a new tab
+    .label = Also open a new lobby
     .accesskey = n
 
 disable-extension =
@@ -242,13 +242,13 @@ preferences-copy-profile-select = Select profile
 preferences-copy-profile-button = Copy
 
 tabs-browsing-section =
-  .heading = Tabs and browsing
+  .heading = Lobbies and browsing
 
-pane-tabs-browsing-title2 = Tabs and browsing
-  .title = Tabs and browsing
+pane-tabs-browsing-title2 = Lobbies and browsing
+  .title = Lobbies and browsing
 
 tabs-group-header2 =
-  .label = Tabs
+  .label = Lobbies
 
 tabs-opening-heading =
   .label = Opening
@@ -263,18 +263,18 @@ tabs-closing-heading =
   .label = Closing
 
 ctrl-tab-recently-used-order =
-    .label = Ctrl+Tab cycles through tabs in recently used order
+    .label = Ctrl+Tab cycles through lobbies in recently used order
     .accesskey = T
 
 open-new-link-as-tabs =
-    .label = Open links in tabs instead of new windows
+    .label = Open links in lobbies instead of new windows
     .accesskey = w
 
 open-external-link-next-to-active-tab =
-    .label = Open links from apps next to your active tab
+    .label = Open links from apps next to your active lobby
 
 ask-on-close-multiple-tabs =
-    .label = Ask before closing multiple tabs
+    .label = Ask before closing multiple lobbies
     .accesskey = m
 
 # This string is used for the confirm before quitting preference.
@@ -287,19 +287,19 @@ ask-on-quit-with-key =
     .accesskey = b
 
 warn-on-open-many-tabs =
-    .label = Warn you when opening multiple tabs might slow down { -brand-short-name }
+    .label = Warn you when opening multiple lobbies might slow down { -brand-short-name }
     .accesskey = d
 
 switch-to-new-tabs-2 =
-    .label = When opening links or media in a new tab, switch to it immediately
+    .label = When opening links or media in a new lobby, switch to it immediately
     .accesskey = h
 
 show-tabs-in-taskbar =
-    .label = Show tab previews in the Windows taskbar
+    .label = Show lobby previews in the Windows taskbar
     .accesskey = k
 
 browser-containers-enabled-2 =
-    .label = Use Container Tabs
+    .label = Use Container Lobbies
     .accesskey = n
 
 browser-containers-learn-more = Learn more
@@ -308,21 +308,21 @@ browser-containers-settings-2 =
     .label = Manage settings
     .accesskey = i
 
-containers-disable-alert-title = Close All Container Tabs?
+containers-disable-alert-title = Close All Container Lobbies?
 
 ## Variables:
 ##   $tabCount (number) - Number of tabs
 
 containers-disable-alert-desc =
     { $tabCount ->
-        [one] If you disable Container Tabs now, { $tabCount } container tab will be closed. Are you sure you want to disable Container Tabs?
-       *[other] If you disable Container Tabs now, { $tabCount } container tabs will be closed. Are you sure you want to disable Container Tabs?
+        [one] If you disable Container Lobbies now, { $tabCount } container lobby will be closed. Are you sure you want to disable Container Lobbies?
+       *[other] If you disable Container Lobbies now, { $tabCount } container lobbies will be closed. Are you sure you want to disable Container Lobbies?
     }
 
 containers-disable-alert-ok-button =
     { $tabCount ->
-        [one] Close { $tabCount } Container Tab
-       *[other] Close { $tabCount } Container Tabs
+        [one] Close { $tabCount } Container Lobby
+       *[other] Close { $tabCount } Container Lobbies
     }
 
 ##
@@ -335,36 +335,36 @@ containers-remove-alert-title = Remove This Container?
 #   $count (number) - Number of tabs that will be closed.
 containers-remove-alert-msg =
     { $count ->
-        [one] If you remove this Container now, { $count } container tab will be closed. Are you sure you want to remove this Container?
-       *[other] If you remove this Container now, { $count } container tabs will be closed. Are you sure you want to remove this Container?
+        [one] If you remove this Container now, { $count } container lobby will be closed. Are you sure you want to remove this Container?
+       *[other] If you remove this Container now, { $count } container lobbies will be closed. Are you sure you want to remove this Container?
     }
 
 containers-remove-ok-button = Remove this Container
 containers-remove-cancel-button = Don’t remove this Container
 
 settings-tabs-show-image-in-preview =
-    .label = Show an image preview when you hover on a tab
+    .label = Show an image preview when you hover on a lobby
     .accessKey = h
 
 settings-tabs-drag-to-create-tab-groups =
-    .label = Drag tabs together to create tab groups
+    .label = Drag lobbies together to create lobby groups
 
 browser-layout-header2 =
     .label = Browser layout
 
 browser-layout-horizontal-tabs2 =
-    .label = Horizontal tabs
-    .title = Tabs at the top
-    .description = Tabs at the top
+    .label = Horizontal lobbies
+    .title = Lobbies at the top
+    .description = Lobbies at the top
 
 browser-layout-vertical-tabs2 =
-    .label = Vertical tabs
-    .title = Tabs on the side, in the sidebar
-    .description = Tabs on the side, in the sidebar
+    .label = Vertical lobbies
+    .title = Lobbies on the side, in the sidebar
+    .description = Lobbies on the side, in the sidebar
 
 browser-layout-show-sidebar2 =
     .label = Show sidebar
-    .description = Quickly access bookmarks, tabs from your phone, AI chatbots, and more without leaving your main view.
+    .description = Quickly access bookmarks, lobbies from your phone, AI chatbots, and more without leaving your main view.
 
 page-navigation-group =
     .label = Page navigation
@@ -844,7 +844,7 @@ performance-allow-hw-accel =
 performance-limit-content-process-option = Content process limit
     .accesskey = l
 
-performance-limit-content-process-enabled-desc = Additional content processes can improve performance when using multiple tabs, but will also use more memory.
+performance-limit-content-process-enabled-desc = Additional content processes can improve performance when using multiple lobbies, but will also use more memory.
 performance-limit-content-process-blocked-desc = Modifying the number of content processes is only possible with multiprocess { -brand-short-name }. <a data-l10n-name="learn-more">Learn how to check if multiprocess is enabled</a>
 
 # Variables:
@@ -893,7 +893,7 @@ browsing-picture-in-picture-toggle-enabled-2 =
     .accesskey = e
 
 browsing-picture-in-picture-enable-when-switching-tabs =
-    .label = Keep playing videos in Picture-in-Picture when switching tabs
+    .label = Keep playing videos in Picture-in-Picture when switching lobbies
     .accesskey = s
 
 browsing-media-control =
@@ -926,9 +926,9 @@ network-proxy-connection-settings2 =
 home-section =
     .heading = Home and startup
 
-home-new-windows-tabs-header = New Windows and Tabs
+home-new-windows-tabs-header = New Windows and Lobbies
 
-home-new-windows-tabs-description2 = Choose what you see when you open your homepage, new windows, and new tabs.
+home-new-windows-tabs-description2 = Choose what you see when you open your homepage, new windows, and new lobbies.
 
 ## Home Section - Default Browser
 
@@ -949,7 +949,7 @@ set-as-my-default-browser-2 =
 
 home-homepage-mode-label = Homepage and new windows
 
-home-newtabs-mode-label = New tabs
+home-newtabs-mode-label = New lobbies
 
 home-restore-defaults =
     .label = Restore Defaults
@@ -1123,7 +1123,7 @@ addressbar-locbar-clipboard-option =
     .label = Clipboard
     .accesskey = C
 addressbar-locbar-openpage-option =
-    .label = Open tabs
+    .label = Open lobbies
     .accesskey = O
 # Shortcuts refers to the shortcut tiles on the new tab page, previously known as top sites. Translation should be consistent.
 addressbar-locbar-shortcuts-option =
@@ -1242,9 +1242,9 @@ containers-add-button2 =
     .accesskey = A
 
 containers-new-tab-check2 =
-    .label = Select a container for each new tab
+    .label = Select a container for each new lobby
     .accesskey = S
-    .description = This will open the containers menu every time you press the open new tab button.
+    .description = This will open the containers menu every time you press the open new lobby button.
 
 # Checkbox in the Containers settings. By default, when a link is opened from
 # another application, Firefox tries to pick a matching container for it. When
@@ -1284,7 +1284,7 @@ account-placeholder2 =
 ## more discrete ("signed in" no longer means "and sync is connected").
 
 sync-signedout-caption = Take Your Web With You
-sync-signedout-description2 = Synchronize your bookmarks, history, tabs, passwords, add-ons, and settings across all your devices.
+sync-signedout-description2 = Synchronize your bookmarks, history, lobbies, passwords, add-ons, and settings across all your devices.
 
 sync-signedout-account-signin3 =
     .label = Sign in to sync…
@@ -1393,7 +1393,7 @@ prefs-sync-turn-on-syncing-2 =
     .label = Turn on syncing
     .accesskey = s
 
-prefs-sync-offer-setup-label2 = Synchronize your bookmarks, history, tabs, passwords, add-ons, and settings across all your devices.
+prefs-sync-offer-setup-label2 = Synchronize your bookmarks, history, lobbies, passwords, add-ons, and settings across all your devices.
 
 prefs-sync-now-button =
     .label = Sync Now
@@ -1422,7 +1422,7 @@ sync-syncing-across-devices-empty-state2 =
 
 sync-currently-syncing-bookmarks = Bookmarks
 sync-currently-syncing-history = History
-sync-currently-syncing-tabs = Open tabs
+sync-currently-syncing-tabs = Open lobbies
 sync-currently-syncing-passwords = Passwords
 sync-currently-syncing-addresses = Addresses
 sync-currently-syncing-payment-methods = Payment methods
@@ -1459,7 +1459,7 @@ sync-engine-history =
     .accesskey = r
 
 sync-engine-tabs =
-    .label = Open tabs
+    .label = Open lobbies
     .tooltiptext = A list of what’s open on all synced devices
     .accesskey = t
 
@@ -1946,9 +1946,9 @@ content-blocking-baseline-uncheck-warning-dialog-body = This setting helps fix t
 content-blocking-baseline-uncheck-warning-dialog-ok-button = Turn fixes off
 content-blocking-baseline-uncheck-warning-dialog-cancel-button = Keep fixes on
 
-content-blocking-reload-description = You will need to reload your tabs to apply these changes.
+content-blocking-reload-description = You will need to reload your lobbies to apply these changes.
 content-blocking-reload-tabs-button =
-  .label = Reload All Tabs
+  .label = Reload All Lobbies
   .accesskey = R
 
 content-blocking-tracking-content-label =
@@ -2456,8 +2456,8 @@ preferences-ai-controls-pdfjs-control =
     .description = When you add images to PDFs, this adds descriptions to make them accessible.
 
 preferences-ai-controls-tab-group-suggestions-control =
-    .label = Tab group suggestions
-    .description = Get suggestions to name and organize your tabs.
+    .label = Lobby group suggestions
+    .description = Get suggestions to name and organize your lobbies.
 
 preferences-ai-controls-key-points-control =
     .label = Key points in link previews
@@ -2491,7 +2491,7 @@ preferences-ai-controls-block-confirmation-description = You won’t see new or 
 preferences-ai-controls-block-confirmation-features-start = What will be blocked:
 preferences-ai-controls-block-confirmation-translations = Translations
 preferences-ai-controls-block-confirmation-pdfjs = Image alt text in { -brand-short-name } PDF viewer
-preferences-ai-controls-block-confirmation-tab-group-suggestions = Tab group suggestions
+preferences-ai-controls-block-confirmation-tab-group-suggestions = Lobby group suggestions
 preferences-ai-controls-block-confirmation-key-points = Key points in link previews
 preferences-ai-controls-block-confirmation-sidebar-chatbot = Chatbot providers in sidebar
 preferences-ai-controls-block-confirmation-features-after = Blocking also affects extensions that use AI provided by { -brand-short-name }.
@@ -2580,9 +2580,9 @@ preferences-etp-customize-button =
     .label = Customize tracking protection
 
 preferences-etp-reload-tabs-hint =
-    .message = Reload your tabs to apply these changes.
+    .message = Reload your lobbies to apply these changes.
 preferences-etp-reload-tabs-hint-button =
-  .label = Reload all tabs
+  .label = Reload all lobbies
 
 preferences-etp-rfp-warning-message =
     .message = You’re using Resist Fingerprinting (RFP), which replaces some of { -brand-short-name }’s fingerprinting protection settings. This might cause some sites to break.

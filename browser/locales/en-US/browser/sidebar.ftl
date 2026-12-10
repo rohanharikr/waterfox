@@ -12,7 +12,7 @@ menu-view-contextual-password-manager =
 # "Open Tabs" is a noun phrase referring to the tabs currently open in
 # the browser, not an instruction to open tabs.
 menu-view-open-tabs =
-  .label = Open Tabs
+  .label = Open Lobbies
 
 sidebar-options-menu-button =
   .title = Open menu
@@ -68,11 +68,11 @@ sidebar-customize-firefox-tools-header2 =
   .label = Tools
 sidebar-customize-firefox-settings = Manage { -brand-short-name } settings
 sidebar-vertical-tabs =
-  .label = Vertical tabs
+  .label = Vertical lobbies
 sidebar-settings2 =
   .label = Settings
 sidebar-hide-tabs-and-sidebar =
-  .label = Hide tabs and sidebar
+  .label = Hide lobbies and sidebar
 sidebar-show-on-the-right =
   .label = Move sidebar to the right
 sidebar-show-on-the-left =
@@ -90,9 +90,9 @@ sidebar-context-menu-manage-extension =
 sidebar-context-menu-report-extension =
   .label = Report extension
 sidebar-context-menu-open-in-tab =
-  .label = Open in New Tab
+  .label = Open in New Lobby
 sidebar-context-menu-open-in-container-tab =
-  .label = Open in New Container Tab
+  .label = Open in New Container Lobby
 sidebar-context-menu-open-in-window =
   .label = Open in New Window
 sidebar-context-menu-open-in-private-window =
@@ -100,19 +100,19 @@ sidebar-context-menu-open-in-private-window =
 sidebar-context-menu-forget-site =
   .label = Clear All Data for Website…
 sidebar-context-menu-bookmark-tab =
-  .label = Bookmark Tab…
+  .label = Bookmark Lobby…
 sidebar-context-menu-copy-link =
   .label = Copy Link
 sidebar-context-menu-hide-sidebar =
   .label = Hide Sidebar
 sidebar-context-menu-enable-vertical-tabs =
-  .label = Turn on Vertical Tabs
+  .label = Turn on Vertical Lobbies
 sidebar-context-menu-customize-sidebar =
   .label = Customize Sidebar
 # Variables:
 #   $deviceName (String) - The name of the device the user is closing a tab for
 sidebar-context-menu-close-remote-tab =
-  .label = Close tab on { $deviceName }
+  .label = Close lobby on { $deviceName }
 sidebar-context-menu-remove-extension2 =
   .label = Remove from { -brand-short-name }
 sidebar-context-menu-unpin-extension =
@@ -143,12 +143,12 @@ sidebar-menu-genai-chat-label =
 sidebar-menu-history-label =
   .label = History
 sidebar-menu-synced-tabs-label =
-  .label = Tabs from other devices
+  .label = Lobbies from other devices
 # Label for the Open Tabs panel in the sidebar tools list and customize
 # menu. "Open tabs" is a noun phrase referring to the tabs currently open
 # in the browser, not an instruction to open tabs.
 sidebar-menu-open-tabs-label =
-  .label = Open tabs
+  .label = Open lobbies
 sidebar-menu-bookmarks-label =
   .label = Bookmarks
 # DoorWorks Lobbies tool label (2026-11-06) - see sidebar-lobbies.mjs.
@@ -203,11 +203,11 @@ sidebar-menu-customize-header =
 sidebar-menu-history-header =
   .heading = History
 sidebar-menu-syncedtabs-header =
-  .heading = Tabs from other devices
+  .heading = Lobbies from other devices
 # Heading shown at the top of the Open Tabs sidebar panel. "Open tabs"
 # refers to the tabs currently open in the browser.
 sidebar-menu-open-tabs-header =
-  .heading = Open tabs
+  .heading = Open lobbies
 sidebar-menu-cpm-header =
   .heading = Passwords
 sidebar-menu-bookmarks-header =
@@ -224,15 +224,15 @@ sidebar-bookmarks-folder-mobile = Mobile Bookmarks
 
 sidebar-customize-title = Customize sidebar
 sidebar-history-title = History
-sidebar-syncedtabs-title = Tabs from other devices
+sidebar-syncedtabs-title = Lobbies from other devices
 # Title of the Open Tabs sidebar panel. "Open tabs" refers to the tabs
 # currently open in the browser.
-sidebar-opentabs-title = Open tabs
+sidebar-opentabs-title = Open lobbies
 
 # Title attribute for the pinned tabs section in the Open Tabs sidebar
 # panel.
 sidebar-opentabs-pinned-tabs =
-  .title = Pinned tabs
+  .title = Pinned lobbies
 
 # Heading shown above the tab list for the currently focused window
 # in the Open Tabs sidebar panel.
@@ -255,7 +255,7 @@ sidebar-opentabs-window-header =
 # Variables:
 #   $deviceName (String) - the name of the device the user is closing a tab for
 synced-tabs-context-close-tab-title =
-    .title = Close tab on { $deviceName }
+    .title = Close lobby on { $deviceName }
 
 show-sidebars =
   .tooltiptext = Show sidebars
@@ -290,4 +290,4 @@ sidebar-widget-hide-sidebar2 =
 # Promotional message displayed in the expanded sidebar state for Vertical Tabs
 # users who do not have any pinned tabs. Indicates that they can drop tabs in
 # this area to pin them.
-sidebar-pins-promo-text = Drag important tabs here to keep them within reach
+sidebar-pins-promo-text = Drag important lobbies here to keep them within reach

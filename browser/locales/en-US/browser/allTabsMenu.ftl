@@ -4,23 +4,23 @@
 
 # "Search" is a verb, as in "Search through tabs".
 all-tabs-menu-search-tabs =
-  .label = Search tabs
+  .label = Search lobbies
 
 all-tabs-menu-new-user-context =
-  .label = New container tab
+  .label = New container lobby
 
 all-tabs-menu-hidden-tabs =
-  .label = Hidden tabs
+  .label = Hidden lobbies
 
 all-tabs-menu-close-all-duplicate-tabs =
-  .label = Close all duplicate tabs
+  .label = Close all duplicate lobbies
 
 all-tabs-menu-synced-tabs =
-  .label = Tabs from other devices
+  .label = Lobbies from other devices
 
 # "Recent" refers to tab groups being sorted in recently used order. We show up
 # to five of these in this section.
-all-tabs-menu-recent-tab-groups-header = Recent tab groups
+all-tabs-menu-recent-tab-groups-header = Recent lobby groups
 
 # This opens the sub view listing _all_ open and saved tab groups.
 all-tabs-menu-tab-groups-show-all =
@@ -28,6 +28,6 @@ all-tabs-menu-tab-groups-show-all =
 
 # This is header for the sub view listing _all_ open and saved tab groups.
 all-tabs-menu-tab-groups-sub-view =
-  .title = Tab groups
+  .title = Lobby groups
 
 all-tabs-menu-current-window-header = Current window

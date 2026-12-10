@@ -16,9 +16,9 @@ customkeys-conflict-confirm = This key is already assigned to { $conflict }. Do 
 
 customkeys-reset-all-confirm = Are you sure you wish to reset all keyboard shortcuts to their defaults?
 
-customkeys-file-duplicate-tab = Duplicate Tab
+customkeys-file-duplicate-tab = Duplicate Lobby
 customkeys-file-focus-search = Focus the Search Bar
-customkeys-history-reopen-tab = Reopen Last Closed Tab
+customkeys-history-reopen-tab = Reopen Last Closed Lobby
 customkeys-history-reopen-window = Reopen Last Closed window
 customkeys-sidebar-toggle = Toggle Sidebar
 customkeys-view-bookmarks-toolbar = Toggle Bookmarks Toolbar
@@ -47,15 +47,15 @@ customkeys-nav-reload = Reload
 customkeys-nav-reload-skip-cache = Reload (Override Cache)
 customkeys-nav-stop = Stop
 
-customkeys-nav-select-tab-1 = Go to Tab 1
-customkeys-nav-select-tab-2 = Go to Tab 2
-customkeys-nav-select-tab-3 = Go to Tab 3
-customkeys-nav-select-tab-4 = Go to Tab 4
-customkeys-nav-select-tab-5 = Go to Tab 5
-customkeys-nav-select-tab-6 = Go to Tab 6
-customkeys-nav-select-tab-7 = Go to Tab 7
-customkeys-nav-select-tab-8 = Go to Tab 8
-customkeys-nav-select-last-tab = Go to Last Tab
+customkeys-nav-select-tab-1 = Go to Lobby 1
+customkeys-nav-select-tab-2 = Go to Lobby 2
+customkeys-nav-select-tab-3 = Go to Lobby 3
+customkeys-nav-select-tab-4 = Go to Lobby 4
+customkeys-nav-select-tab-5 = Go to Lobby 5
+customkeys-nav-select-tab-6 = Go to Lobby 6
+customkeys-nav-select-tab-7 = Go to Lobby 7
+customkeys-nav-select-tab-8 = Go to Lobby 8
+customkeys-nav-select-last-tab = Go to Last Lobby
 customkeys-nav-toggle-mute = Mute/Unmute Audio
 
 customkeys-edit-find-previous = Find Previous

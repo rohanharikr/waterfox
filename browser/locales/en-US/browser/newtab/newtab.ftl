@@ -4,7 +4,7 @@
 
 ### Firefox Home / New Tab strings for about:home / about:newtab.
 
-newtab-page-title = New Tab
+newtab-page-title = New Lobby
 #  (developer note): @nova-cleanup(remove-string): Remove newtab-customize-panel-icon-button once Nova lands, will be using newtab-customize-panel-label instead
 newtab-customize-panel-icon-button =
     .title = Customize this page
@@ -386,7 +386,7 @@ newtab-wallpaper-category-title-firefox = { -brand-product-name }
 #   $webpage_string (String) - The name of the webpage where the photo is located.
 newtab-wallpaper-attribution = Photo by <a data-l10n-name="name-link">{ $author_string }</a> on <a data-l10n-name="webpage-link">{ $webpage_string }</a>
 newtab-wallpaper-feature-highlight-header = Try a splash of color
-newtab-wallpaper-feature-highlight-content = Give your New Tab a fresh look with wallpapers.
+newtab-wallpaper-feature-highlight-content = Give your New Lobby a fresh look with wallpapers.
 newtab-wallpaper-feature-highlight-button = Got it
 # Tooltip for dismiss button
 feature-highlight-dismiss-button =
@@ -564,13 +564,13 @@ newtab-custom-wallpaper-cta = Try it
 ## Strings for new user activation custom wallpaper highlight
 
 newtab-new-user-custom-wallpaper-title = Choose a wallpaper to make { -brand-product-name } yours
-newtab-new-user-custom-wallpaper-subtitle = Make every new tab feel like home with custom wallpapers and colors.
+newtab-new-user-custom-wallpaper-subtitle = Make every new lobby feel like home with custom wallpapers and colors.
 newtab-new-user-custom-wallpaper-cta = Try it now
 
 ## Strings for Nova wallpaper feature highlight
 
 newtab-wallpaper-feature-highlight-title = Fresh new wallpapers just landed
-newtab-wallpaper-feature-highlight-subtitle = Choose your favorite and make every new tab feel like home.
+newtab-wallpaper-feature-highlight-subtitle = Choose your favorite and make every new lobby feel like home.
 newtab-wallpaper-feature-highlight-cta = Choose wallpaper
 
 ## Strings for download mobile highlight
@@ -578,7 +578,7 @@ newtab-wallpaper-feature-highlight-cta = Choose wallpaper
 newtab-download-mobile-highlight-title = Download { -brand-product-name } for mobile
 # "Scan the code" refers to scanning the QR code that appears above the body text that leads to Firefox for mobile download.
 newtab-download-mobile-highlight-body-variant-a = Scan the code to securely browse on the go.
-newtab-download-mobile-highlight-body-variant-b = Pick up where you left off when you sync your tabs, passwords, and more.
+newtab-download-mobile-highlight-body-variant-b = Pick up where you left off when you sync your lobbies, passwords, and more.
 newtab-download-mobile-highlight-body-variant-c = Did you know you can take { -brand-product-name } on the go? Same browser. In your pocket.
 newtab-download-mobile-highlight-image =
     .aria-label = QR code to download { -brand-product-name } for mobile
@@ -761,7 +761,7 @@ newtab-sports-widget-menu-key-dates = Key dates
 newtab-sports-widget-menu-learn-more = Learn more
 
 # “Keep tabs on” is an informal expression meaning to stay updated on, stay informed on, or regularly follow something (in this case, World Cup matches and updates).
-newtab-sports-widget-keep-tabs = Keep tabs on the World Cup
+newtab-sports-widget-keep-tabs = Keep lobbies on the World Cup
 newtab-sports-widget-get-updates = Get live match updates and more.
 newtab-sports-widget-view-matches =
     .label = View matches
@@ -1205,7 +1205,7 @@ home-homepage-new-windows =
     .label = New windows
 
 home-homepage-new-tabs =
-    .label = New tabs
+    .label = New lobbies
 
 # This option leads to the "Custom Homepage" subpage
 home-homepage-custom-homepage-button =
@@ -1290,7 +1290,7 @@ home-prefs-firefox-logo-header =
 # The user must select Firefox Home as their homepage for either new tabs or new windows to enable
 # the features in settings.
 home-prefs-firefox-home-disabled-notice =
-    .message = To use these features, set new tabs or new windows to { -firefox-home-brand-name }.
+    .message = To use these features, set new lobbies or new windows to { -firefox-home-brand-name }.
 
 # Variables:
 #   $num (number) - Number of rows displayed

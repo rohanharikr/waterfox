@@ -314,7 +314,7 @@ vpn-error-page-continue-description = Choose how to continue without VPN
 vpn-error-page-keep-browsing = Keep browsing in this session
 vpn-error-page-new-session = Start a new session
 
-vpn-paused-alert-close-tabs-button = Close all tabs
+vpn-paused-alert-close-tabs-button = Close all lobbies
 vpn-paused-alert-continue-wo-vpn-button = Continue without VPN
 
 vpn-error-alert-title = VPN isn’t working right now.

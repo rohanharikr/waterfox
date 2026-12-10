@@ -6,14 +6,14 @@
 ## and should follow the same capitalization (title case for English).
 ## Check menubar.ftl for reference.
 
-recently-closed-menu-reopen-all-tabs = Reopen All Tabs
+recently-closed-menu-reopen-all-tabs = Reopen All Lobbies
 recently-closed-menu-reopen-all-windows = Reopen All Windows
 
 ## These strings are used in the app menu,
 ## and should follow the same capitalization (sentence case for English).
 ## Check appmenu.ftl for reference.
 
-recently-closed-panel-reopen-all-tabs = Reopen all tabs
+recently-closed-panel-reopen-all-tabs = Reopen all lobbies
 recently-closed-panel-reopen-all-windows = Reopen all windows
 
 ##
@@ -25,6 +25,6 @@ recently-closed-panel-reopen-all-windows = Reopen all windows
 recently-closed-window-panel-tooltip =
     { $tabCount ->
         [0] { $winTitle }
-        [one] { $winTitle } ({ $tabCount } tab, closed at { DATETIME($closedAt, dateStyle: "short", timeStyle: "short") })
-       *[other] { $winTitle } ({ $tabCount } tabs, closed at { DATETIME($closedAt, dateStyle: "short", timeStyle: "short") })
+        [one] { $winTitle } ({ $tabCount } lobby, closed at { DATETIME($closedAt, dateStyle: "short", timeStyle: "short") })
+       *[other] { $winTitle } ({ $tabCount } lobbies, closed at { DATETIME($closedAt, dateStyle: "short", timeStyle: "short") })
     }

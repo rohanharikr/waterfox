@@ -222,7 +222,7 @@ annotations-make-default-pdf-next-label = Next
 ## FxA sync CFR
 
 fxa-sync-cfr-header = New device in your future?
-fxa-sync-cfr-body = Make sure your latest bookmarks, passwords, and tabs come with you any time you open a new { -brand-product-name } browser.
+fxa-sync-cfr-body = Make sure your latest bookmarks, passwords, and lobbies come with you any time you open a new { -brand-product-name } browser.
 fxa-sync-cfr-primary = Learn more
   .accesskey = L
 fxa-sync-cfr-secondary = Remind me later
@@ -282,7 +282,7 @@ launch-on-login-spotlight-pin-taskbar-checkbox = Pin to taskbar
 # This checkbox label intentionally matches “startup-restore-windows-and-tabs”
 # in the Settings (preferences.ftl). Localizers can reuse the existing
 # translation suggested by translation memory.
-launch-on-login-spotlight-restore-checkbox = Open previous windows and tabs
+launch-on-login-spotlight-restore-checkbox = Open previous windows and lobbies
 launch-on-login-spotlight-primary-button = Save and close { -brand-short-name }
 
 ## Tail Fox Set Default Spotlight
@@ -344,8 +344,8 @@ fxa-menu-message-backup-sync-primary-text = Keep your data safe and synced
 fxa-menu-message-backup-sync-secondary-text = Sync backs up most of your data so you can access it everywhere you use { -brand-short-name }.
 fxa-menu-message-backup-sync-collapsed-text = Sync and back up data
 
-fxa-menu-message-mobile-primary-text = Send tabs to your phone
-fxa-menu-message-mobile-secondary-text = Pick up where you left off instantly when you sync your tabs with a mobile device.
+fxa-menu-message-mobile-primary-text = Send lobbies to your phone
+fxa-menu-message-mobile-secondary-text = Pick up where you left off instantly when you sync your lobbies with a mobile device.
 fxa-menu-message-mobile-collapsed-text = Sync with your phone
 
 ## Multi-CTA Fox Doodle Spotlight
@@ -407,7 +407,7 @@ windows-10-eos-sync-callout-get-started-button = Get started
 
 ## Windows 10 EoS Sync messages group 2 toast notification
 
-windows-10-eos-feature-toast-title = Vertical tabs and tab groups are here!
+windows-10-eos-feature-toast-title = Vertical lobbies and lobby groups are here!
 
 # In English, "dropped" is a colloquial form for released.
 windows-10-eos-feature-toast-subtitle = By popular request, { -brand-product-name } just dropped new features to keep your browsing streamlined and focused.

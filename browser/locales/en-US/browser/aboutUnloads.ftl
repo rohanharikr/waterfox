@@ -5,20 +5,20 @@
 ### Strings used in about:unloads, allowing users to manage the "tab unloading"
 ### feature.
 
-about-unloads-page-title = Tab Unloading
+about-unloads-page-title = Lobby Unloading
 about-unloads-intro =
-    { -brand-short-name } has a feature that automatically unloads tabs
+    { -brand-short-name } has a feature that automatically unloads lobbies
     to prevent the application from crashing due to insufficient memory
-    when the system’s available memory is low. The next tab to be unloaded is
+    when the system’s available memory is low. The next lobby to be unloaded is
     chosen based on multiple attributes. This page shows how
-    { -brand-short-name } prioritizes tabs and which tab will be unloaded
-    when tab unloading is triggered. You can trigger tab unloading manually
+    { -brand-short-name } prioritizes lobbies and which lobby will be unloaded
+    when lobby unloading is triggered. You can trigger lobby unloading manually
     by clicking the <em>Unload</em> button below.
 
 # The link points to a Firefox documentation page, only available in English,
 # with title "Tab Unloading"
 about-unloads-learn-more =
-    See <a data-l10n-name="doc-link">Tab Unloading</a> to learn more about
+    See <a data-l10n-name="doc-link">Lobby Unloading</a> to learn more about
     the feature and this page.
 
 about-unloads-last-updated =
@@ -27,20 +27,20 @@ about-unloads-last-updated =
         hour: "numeric", minute: "numeric", second: "numeric",
         hour12: "false") }
 about-unloads-button-unload = Unload
-  .title = Unload tab with the highest priority
-about-unloads-no-unloadable-tab = There are no unloadable tabs.
+  .title = Unload lobby with the highest priority
+about-unloads-no-unloadable-tab = There are no unloadable lobbies.
 
 about-unloads-column-priority = Priority
 about-unloads-column-host = Host
 about-unloads-column-last-accessed = Last Accessed
 about-unloads-column-weight = Base Weight
-  .title = Tabs are first sorted by this value, which derives from some special attributes such as playing a sound, WebRTC, etc.
+  .title = Lobbies are first sorted by this value, which derives from some special attributes such as playing a sound, WebRTC, etc.
 about-unloads-column-sortweight = Secondary Weight
-  .title = If available, tabs are sorted by this value after being sorted by the base weight. The value derives from tab’s memory usage and the count of processes.
+  .title = If available, lobbies are sorted by this value after being sorted by the base weight. The value derives from lobby’s memory usage and the count of processes.
 about-unloads-column-memory = Memory
-  .title = Tab’s estimated memory usage
+  .title = Lobby’s estimated memory usage
 about-unloads-column-processes = Process IDs
-  .title = IDs of the processes hosting tab’s content
+  .title = IDs of the processes hosting lobby’s content
 
 about-unloads-last-accessed = { DATETIME($date,
         year: "numeric", month: "numeric", day: "numeric",

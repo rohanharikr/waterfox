@@ -135,7 +135,7 @@ urlbar-tabtosearch-onboard = Select this shortcut to find what you need faster.
 ## Local search mode indicator labels in the urlbar
 
 urlbar-search-mode-bookmarks = Bookmarks
-urlbar-search-mode-tabs = Tabs
+urlbar-search-mode-tabs = Lobbies
 urlbar-search-mode-history = History
 urlbar-search-mode-actions = Actions
 
@@ -220,7 +220,7 @@ search-one-offs-change-settings-compact-button =
     .tooltiptext = Change search settings
 
 search-one-offs-context-open-new-tab =
-    .label = Search in New Tab
+    .label = Search in New Lobby
     .accesskey = T
 search-one-offs-context-set-as-default =
     .label = Set as Default Search Engine
@@ -259,7 +259,7 @@ search-one-offs-add-engine-menu =
 search-one-offs-bookmarks =
     .tooltiptext = Bookmarks ({ $restrict })
 search-one-offs-tabs =
-    .tooltiptext = Tabs ({ $restrict })
+    .tooltiptext = Lobbies ({ $restrict })
 search-one-offs-history =
     .tooltiptext = History ({ $restrict })
 search-one-offs-actions =
@@ -320,7 +320,7 @@ quickactions-logins2 = Manage passwords
 quickactions-cmd-logins = logins, passwords
 
 # Mutes all tabs playing audio
-quickactions-mute = Mute tabs playing audio
+quickactions-mute = Mute lobbies playing audio
 # List of words that would trigger the "mute tabs" action from the address bar.
 # Replace with idiomatic expressions in your language to silence something or
 # someone.
@@ -385,7 +385,7 @@ quickactions-learn-more =
 # Will be shown to users the first configurable number of times
 # they experience actions giving them instructions on how to
 # select the action shown by pressing the tab key.
-press-tab-label = Press tab to select:
+press-tab-label = Press lobby to select:
 
 ## Bookmark Panel
 
@@ -522,10 +522,10 @@ popup-all-windows-shared = All visible windows on your screen will be shared.
 
 ## WebRTC window or screen share tab switch warning
 
-sharing-warning-window = You are sharing { -brand-short-name }. Other people can see when you switch to a new tab.
-sharing-warning-screen = You are sharing your entire screen. Other people can see when you switch to a new tab.
+sharing-warning-window = You are sharing { -brand-short-name }. Other people can see when you switch to a new lobby.
+sharing-warning-screen = You are sharing your entire screen. Other people can see when you switch to a new lobby.
 sharing-warning-proceed-to-tab =
-  .label = Proceed to Tab
+  .label = Proceed to Lobby
 sharing-warning-disable-for-session =
   .label = Disable sharing protection for this session
 
@@ -581,7 +581,7 @@ urlbar-placeholder-search-mode-other-history =
 # This placeholder is used when searching open tabs.
 urlbar-placeholder-search-mode-other-tabs =
   .placeholder = Enter search terms
-  .aria-label = Search tabs
+  .aria-label = Search lobbies
 
 # This placeholder is used when searching quick actions.
 urlbar-placeholder-search-mode-other-actions =
@@ -601,7 +601,7 @@ urlbar-remote-control-notification-anchor2 =
 urlbar-permissions-granted =
   .tooltiptext = You have granted this website additional permissions.
 urlbar-switch-to-tab =
-  .value = Switch to tab:
+  .value = Switch to lobby:
 
 # Used to indicate that a selected autocomplete entry is provided by an extension.
 urlbar-extension =
@@ -633,14 +633,14 @@ urlbar-result-action-search-in-private = Search in a Private Window
 #  $engine (String): the name of a search engine
 urlbar-result-action-search-w-engine = Search with { $engine }
 urlbar-result-action-sponsored = Sponsored
-urlbar-result-action-switch-tab = Switch to Tab
-urlbar-result-action-move-tab-to-split-view = Move Tab to Split View
+urlbar-result-action-switch-tab = Switch to Lobby
+urlbar-result-action-move-tab-to-split-view = Move Lobby to Split View
 urlbar-result-action-visit = Visit
 # "Switch to tab with container" is used when the target tab is located in a
 # different container.
 # Variables
 # $container (String): the name of the target container
-urlbar-result-action-switch-tab-with-container = Switch to Tab · <span>{ $container }</span>
+urlbar-result-action-switch-tab-with-container = Switch to Lobby · <span>{ $container }</span>
 # Used when the target tab is in a tab group that doesn't have a label.
 urlbar-result-action-tab-group-unnamed = Unnamed group
 # Allows the user to visit a URL that was previously copied to the clipboard.
@@ -876,7 +876,7 @@ urlbar-searchmode-dropmarker2 =
     .title = Pick a Search Engine
 urlbar-searchmode-bookmarks3 = Bookmarks
     .accesskey = B
-urlbar-searchmode-tabs3 = Tabs
+urlbar-searchmode-tabs3 = Lobbies
     .accesskey = T
 urlbar-searchmode-history3 = History
     .accesskey = H
@@ -925,7 +925,7 @@ urlbar-result-search-with-engine-keywords = {$keywords} - Search with { $engine 
 
 urlbar-result-action-search-bookmarks = Search Bookmarks
 urlbar-result-action-search-history = Search History
-urlbar-result-action-search-tabs = Search Tabs
+urlbar-result-action-search-tabs = Search Lobbies
 urlbar-result-action-search-actions = Search Actions
 
 # Label for a quickaction result used to switch to an open tab group.
@@ -938,10 +938,10 @@ urlbar-result-action-open-saved-tabgroup = Open { $group }
 ## Used in the context menu in urlbar view.
 
 urlbar-view-context-menu-open-in-tab =
-  .label = Open in New Tab
+  .label = Open in New Lobby
   .accesskey = w
 urlbar-view-context-menu-open-in-container-tab =
-  .label = Open in New Container Tab
+  .label = Open in New Container Lobby
   .accesskey = i
 urlbar-view-context-menu-open-in-window =
   .label = Open in New Window
@@ -1098,7 +1098,7 @@ bookmarks-toolbar-placeholder-button =
 
 # "Bookmark" is a verb, as in "Add current tab to bookmarks".
 bookmarks-subview-bookmark-tab =
-  .label = Bookmark current tab…
+  .label = Bookmark current lobby…
 
 ## Library Panel items
 
@@ -1177,12 +1177,12 @@ toolbar-button-open-file =
   .tooltiptext = Open a file ({ $shortcut })
 
 toolbar-button-synced-tabs =
-  .label = Synced tabs
-  .tooltiptext = Show tabs from other devices
+  .label = Synced lobbies
+  .tooltiptext = Show lobbies from other devices
 
 toolbar-button-send-tab =
-  .label = Send tab
-  .tooltiptext = Send current tab to another device
+  .label = Send lobby
+  .tooltiptext = Send current lobby to another device
 
 # Variables
 # $shortcut (string) - Keyboard shortcut to open a new private browsing window
@@ -1195,8 +1195,8 @@ toolbar-button-share-tab =
   .tooltiptext = Share this page
 
 toolbar-button-tab-groups =
-  .label = Tab groups
-  .tooltiptext = Show your tab groups
+  .label = Lobby groups
+  .tooltiptext = Show your lobby groups
 
 ## EME notification panel
 
@@ -1301,7 +1301,7 @@ navbar-search =
 # "toolbar" is appended automatically and should not be included in
 # in the string
 tabs-toolbar =
-    .aria-label = Browser tabs
+    .aria-label = Browser lobbies
 
 tabs-toolbar-new-tab =
     .label = New Lobby
@@ -1312,12 +1312,12 @@ tabs-toolbar-list-all-tabs =
 
 ## Drop indicator text for pinned tabs when no tabs are pinned.
 
-pinned-tabs-drop-indicator = Drop tab here to pin
+pinned-tabs-drop-indicator = Drop lobby here to pin
 
 ## Infobar shown at startup to suggest session-restore
 
 # <img data-l10n-name="icon"/> will be replaced by the application menu icon
-restore-session-startup-suggestion-message = <strong>Open previous tabs?</strong> You can restore your previous session from the { -brand-short-name } application menu <img data-l10n-name="icon"/>, under History.
+restore-session-startup-suggestion-message = <strong>Open previous lobbies?</strong> You can restore your previous session from the { -brand-short-name } application menu <img data-l10n-name="icon"/>, under History.
 restore-session-startup-suggestion-button = Show me how
 
 ## Infobar shown when the user tries to open a file picker and file pickers are blocked by enterprise policy

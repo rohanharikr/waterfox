@@ -98,7 +98,7 @@ delete-profile-description = { -brand-short-name } will permanently delete the f
 # Open is an adjective, as in "browser windows currently open".
 delete-profile-windows = Open windows
 # Open is an adjective, as in "browser tabs currently open".
-delete-profile-tabs = Open tabs
+delete-profile-tabs = Open lobbies
 delete-profile-bookmarks = Bookmarks
 delete-profile-history = History (visited pages, cookies, site data)
 delete-profile-autofill = Autofill data (addresses, payment methods)

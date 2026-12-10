@@ -56,16 +56,29 @@ pref("browser.newtabpage.activity-stream.widgets.system.weather.enabled", false)
 // spec describes identically. sidebar.visibility=always-show matches the
 // spec's always-visible left bar (not an auto-hiding one).
 //
-// Not done by this alone, and NOT yet built: relabeling "Tabs" to
-// "Lobbies" anywhere Firefox's own UI names it, moving the remove ("X")
-// control to the upper-left corner of each entry (native Firefox puts it
-// on hover, not a fixed corner), and the spec's bookmark-like persistence -
-// "recent lobbies will be saved at the top of the 'other' lobbies after
-// they are closed" is not how native open/vertical tabs behave (a closed
-// tab is just gone); that needs real new storage/UI work, tracked
-// separately. This pref change alone is a visible first slice: the tab
-// list now lives in the left bar with pin/drag/scroll working, nothing
-// more.
+// Not done by this alone: moving the remove ("X") control to the
+// upper-left corner of each entry (native Firefox puts it on hover, not a
+// fixed corner), and the spec's bookmark-like persistence - "recent
+// lobbies will be saved at the top of the 'other' lobbies after they are
+// closed" is not how native open/vertical tabs behave (a closed tab is
+// just gone); that needs real new storage/UI work, tracked separately.
+// This pref change alone is a visible first slice: the tab list now lives
+// in the left bar with pin/drag/scroll working, nothing more.
+//
+// Relabeling "Tabs" to "Lobbies" anywhere Firefox's own UI names it: this
+// comment used to say "NOT yet built" here, which was stale - the rename
+// was already well underway (tabbrowser.ftl, tabContextMenu.ftl,
+// menubar.ftl, sidebar.ftl and others) by the time this was noticed
+// (2026-12-10), just not reflected in this comment. Completed the sweep
+// the same day across every remaining browser/locales/en-US/**/*.ftl
+// value: every user-visible "Tab"/"Tabs" string now reads "Lobby"/
+// "Lobbies" (message IDs, Fluent term/message cross-references, and
+// keyboard-shortcut names like "Ctrl+Tab" were deliberately left alone -
+// those aren't user-visible labels). Verified with the real Fluent parser
+// (0 syntax errors across all 103 files) and a script checking every
+// cross-file message reference still resolves - not visually verified,
+// since this browser can't be built or run from a sandbox; worth a real
+// build to confirm the rendered UI reads right.
 // 2026-11-05: live-toggling these two via browser-doorworks.js's "DoorWorks:
 // Toggle Revised UI" menu item (clearUserPref/setBoolPref while the browser
 // is already running) hits a real crash in Waterfox's own sidebar code -

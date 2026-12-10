@@ -13,7 +13,7 @@ fxviewtabrow-time = { DATETIME($time, timeStyle: "short") }
 # Variables:
 #   $targetURI (string) - URL of tab that will be opened in the new tab
 fxviewtabrow-tabs-list-tab =
-  .title = Open { $targetURI } in a new tab
+  .title = Open { $targetURI } in a new lobby
 
 # Variables:
 #   $tabTitle (string) - Title of tab being closed
@@ -46,9 +46,9 @@ fxviewtabrow-save-to-pocket = Save to { -pocket-brand-name }
     .accesskey = o
 fxviewtabrow-copy-link = Copy Link
     .accesskey = L
-fxviewtabrow-close-tab = Close Tab
+fxviewtabrow-close-tab = Close Lobby
     .accesskey = C
-fxviewtabrow-move-tab = Move Tab
+fxviewtabrow-move-tab = Move Lobby
     .accesskey = v
 fxviewtabrow-move-tab-start = Move to Start
     .accesskey = S
@@ -60,13 +60,13 @@ fxviewtabrow-send-to-device = Send to Device
     .accesskey = n
 fxviewtabrow-send-to-mobile = Send to Mobile
     .accesskey = n
-fxviewtabrow-pin-tab = Pin Tab
+fxviewtabrow-pin-tab = Pin Lobby
     .accesskey = P
-fxviewtabrow-unpin-tab = Unpin Tab
+fxviewtabrow-unpin-tab = Unpin Lobby
     .accesskey = p
-fxviewtabrow-mute-tab = Mute Tab
+fxviewtabrow-mute-tab = Mute Lobby
     .accesskey = M
-fxviewtabrow-unmute-tab = Unmute Tab
+fxviewtabrow-unmute-tab = Unmute Lobby
     .accesskey = m
 
 # Variables:
@@ -77,15 +77,15 @@ fxviewtabrow-options-menu-button =
 ## Strings below are to be used without context (tab title/URL) on mute/unmute buttons
 
 fxviewtabrow-mute-tab-button-no-context =
-  .title = Mute tab
+  .title = Mute lobby
 fxviewtabrow-unmute-tab-button-no-context =
-  .title = Unmute tab
+  .title = Unmute lobby
 
 ## The following strings are for displaying elements in Firefox View to prompt users to sign in, enable sync, pair a device, or troubleshoot device issues.
 
-fxviewtabrow-send-to-mobile-sign-in = Sign in to Send Tabs
-fxviewtabrow-send-to-mobile-turn-on-sync = Turn on Sync to Send Tabs
-fxviewtabrow-send-to-mobile-connect-device = Connect a Device to Send Tabs
+fxviewtabrow-send-to-mobile-sign-in = Sign in to Send Lobbies
+fxviewtabrow-send-to-mobile-turn-on-sync = Turn on Sync to Send Lobbies
+fxviewtabrow-send-to-mobile-connect-device = Connect a Device to Send Lobbies
 fxviewtabrow-send-to-mobile-device-missing2 = Don’t See Your Device?
 fxviewtabrow-send-to-mobile-not-verified = Account Not Verified
 fxviewtabrow-send-to-mobile-verify-account = Verify Your Account
