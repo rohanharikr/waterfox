@@ -499,6 +499,43 @@ async function verifyDoorSignature(
 }
 
 /**
+ * "Credentials Issued?" (v06 spec) - checked before IDQA, same relative
+ * order the spec's own flowchart puts it in: whether this device even
+ * carries an mTLS-presentable credential for this Door is a separate,
+ * earlier question than how good that credential's IDQA score is.
+ *
+ * Genuinely unlike the IDQA/signature checks above: there is still no
+ * real mechanism behind either side of this (2026-12-10). Two blockers,
+ * not one:
+ *  (1) no signal exists anywhere in the door-link grammar (or any Kevin
+ *      email) for "this Door requires mTLS" - required is caller-supplied
+ *      here, same honest placeholder shape as devPersonIdqa() in
+ *      browser-doorworks-lobbies.js (a dev pref, not a decided protocol).
+ *  (2) there is no straightforward privileged-JS API this file found for
+ *      "was a client certificate actually presented and accepted for the
+ *      TLS connection that loaded this page" - that lives deep in
+ *      nsITransportSecurityInfo/the socket transport, and actually
+ *      *requiring* one browser-side means overriding the registered
+ *      nsIClientAuthDialogService component (security/manager/ssl/
+ *      ClientAuthDialogService.sys.mjs) - real platform surgery, not
+ *      something to attempt blind from a sandbox with no way to build or
+ *      run this browser. clientCertPresented is caller-supplied here for
+ *      the same reason personIdqa is: a placeholder for a real signal
+ *      nobody has built yet, not a working implementation of one.
+ *
+ * Returns { ok: true } or { ok: false, action: 'credentials-required' }.
+ * Never throws - a bad/missing `required` is treated as "not required",
+ * same fail-open-on-not-configured posture devAllowedHttpsHosts already
+ * uses (a Door simply isn't held to a requirement nothing asked for).
+ */
+function decideMtlsAccess({ required, clientCertPresented }) {
+  if (!required) {
+    return { ok: true };
+  }
+  return clientCertPresented ? { ok: true } : { ok: false, action: "credentials-required" };
+}
+
+/**
  * Compares the door's IDQA minimums with the person's scores.
  *   person: number[8], or null when there's no ID Pair on this device yet.
  * Returns { action: 'lobby' | 'enroll' | 'upgrade', shortfalls: [{ idqa, required, have }] }
@@ -545,11 +582,12 @@ async function evaluateDoorLink(link, options = {}) {
   } else if (options.requireSigned) {
     return fail("This door link is not signed");
   }
-  const decision = decideAccess(parsed.idqa, options.personIdqa || null);
-  return {
-    ok: true,
-    action: decision.action,
-    shortfalls: decision.shortfalls,
+
+  const mtls = decideMtlsAccess({
+    required: options.mtlsRequired,
+    clientCertPresented: options.clientCertPresented,
+  });
+  const base = {
     signed: parsed.signed,
     signer: certificate,
     ocspDer,
@@ -560,6 +598,16 @@ async function evaluateDoorLink(link, options = {}) {
     idqa: parsed.idqa,
     ignored: parsed.ignored,
   };
+  if (!mtls.ok) {
+    // Checked before IDQA, same order as the spec's own flowchart (see
+    // decideMtlsAccess's header) - shortfalls is empty here, not omitted,
+    // so callers can treat every action the same shape without a branch
+    // for "does this one have shortfalls".
+    return { ok: true, action: mtls.action, shortfalls: [], ...base };
+  }
+
+  const decision = decideAccess(parsed.idqa, options.personIdqa || null);
+  return { ok: true, action: decision.action, shortfalls: decision.shortfalls, ...base };
 }
 
 export const DoorWorksDoorLink = {
@@ -569,6 +617,7 @@ export const DoorWorksDoorLink = {
   parseDoorLink,
   verifyDoorSignature,
   decideAccess,
+  decideMtlsAccess,
   evaluateDoorLink,
   bytesToBase64Url,
   base64UrlToBytes,
