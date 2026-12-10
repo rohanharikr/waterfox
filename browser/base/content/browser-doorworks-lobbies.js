@@ -64,10 +64,47 @@
 // this toolbar panel is the one that's been demoed and tested the most
 // so far - not worth risking either path until the sidebar tool has had
 // more real use. Revisit once it has.
-// What this does NOT do yet, same as before: real mTLS/client-certificate
-// authentication (the spec's "Credentials Issued?" piece) - these are
-// ordinary https links for now, that backend doesn't exist yet.
+// mTLS/client-certificate authentication (the spec's "Credentials Issued?"
+// piece, 2026-12-10 update): a tested decision *primitive* now exists
+// (decideMtlsAccess() in DoorWorksDoorLink.sys.mjs, gated behind the
+// devMtlsRequiredHosts()/devClientCertPresented() dev prefs below) - but
+// nothing real feeds it yet. There is still no door-link wire-format signal
+// for "this Door requires mTLS", and still no privileged-JS way to read
+// whether a TLS client cert was actually presented for a connection; real
+// enforcement would also mean overriding the already-registered
+// nsIClientAuthDialogService component. See decideMtlsAccess()'s own header
+// comment for the full story. These are still ordinary https links in
+// practice - the primitive just decides correctly once something tells it
+// what's required and what was presented.
 const DOORWORKS_ENTRY_MARKER = '#doorworks-entry';
+
+// "Design the Lobby" (2026-12-10) - no spec, email, or mockup anywhere in
+// either repo says what entering a Lobby should look/feel like; before this,
+// a successful 'lobby' decision did nothing but silently add the raw URL to
+// the sidebar list (via addOrPromoteOther(url, title) - that function has
+// always taken a title param, the call site below just never passed
+// anything better than the URL again). This is an honest, scoped
+// placeholder, not real visual design: a transient confirmation hint (the
+// same ConfirmationHint.show() mechanism already used for "Saved to
+// bookmarks") naming the Door, anchored on the existing Lobbies toolbar
+// button, plus a slightly more readable bookmark title than the bare URL.
+// Worth a real conversation with Kevin about what a Lobby should actually
+// look like once entered - this only stops the experience from being
+// completely silent.
+function deriveLobbyName(urlString) {
+    try {
+        const url = new URL(urlString);
+        const segments = url.pathname.split('/').filter(Boolean);
+        const last = segments.length ? segments[segments.length - 1] : '';
+        const readable = last
+            .replace(/[-_]+/g, ' ')
+            .replace(/\.[a-zA-Z0-9]+$/, '')
+            .trim();
+        return readable ? `${readable} (${url.hostname})` : url.hostname;
+    } catch (e) {
+        return urlString;
+    }
+}
 
 // Real signature/IDQA checking (2026-11-30): the query string before the
 // marker is the actual door link in Kevin's finalized format (Nov 27/30
@@ -291,10 +328,28 @@ async function onDoorworksLocationChange(browser, uri) {
         return;
     }
 
+    const lobbyName = deriveLobbyName(strippedSpec);
+
     DoorWorksLobbiesUI.getModule()
-        .then(lobbies => lobbies.addOrPromoteOther(strippedSpec, strippedSpec))
+        .then(lobbies => lobbies.addOrPromoteOther(strippedSpec, lobbyName))
         .then(() => DoorWorksLobbiesUI.render())
         .catch(() => {});
+
+    // See deriveLobbyName's header comment above - a scoped placeholder for
+    // the real, undesigned "what does entering a Lobby feel like" question,
+    // not a finished entry experience. Silently does nothing if the button
+    // isn't in the toolbar (e.g. customized away) rather than erroring.
+    const anchor = document.getElementById('doorworks-lobbies-button');
+    if (anchor && typeof ConfirmationHint !== 'undefined') {
+        try {
+            ConfirmationHint.show(anchor, 'confirmation-hint-doorworks-lobby-entered', {
+                l10nArgs: { lobbyName },
+                hideCheckmark: true
+            });
+        } catch (e) {
+            // Non-fatal - the sidebar list above is still updated either way.
+        }
+    }
 }
 
 var DoorWorksLobbiesUI = {

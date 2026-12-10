@@ -27,3 +27,10 @@ confirmation-hint-duplicate-tabs-closed =
       [one] Closed { $tabCount } lobby
       *[other] Closed { $tabCount } lobbies
   }
+# Placeholder notice shown on entering a DoorWorks Lobby (2026-12-10) - see
+# deriveLobbyName()'s header comment in browser-doorworks-lobbies.js. This is
+# a scoped stand-in for a real, undesigned Lobby entry experience, not a
+# finished one.
+# Variables:
+#   $lobbyName (String): a readable label derived from the door link's URL.
+confirmation-hint-doorworks-lobby-entered = Entered { $lobbyName }
