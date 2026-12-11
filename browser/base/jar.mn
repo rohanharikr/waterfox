@@ -66,6 +66,7 @@ browser.jar:
         content/browser/doorworks-vendor-qrcode.js          (content/doorworks-vendor-qrcode.js)
         content/browser/doorworks-civic-theme/manifest.json  (content/doorworks-civic-theme/manifest.json)
         content/browser/doorworks-civic-theme/NovaCivic3.jpg (content/doorworks-civic-theme/NovaCivic3.jpg)
+        content/browser/doorworks-page-signature.js          (../components/doorworks/content-scripts/doorworks-page-signature.js)
         content/browser/browser-toolbarKeyNav.js            (content/browser-toolbarKeyNav.js)
         content/browser/browser-thumbnails.js               (content/browser-thumbnails.js)
         content/browser/browser-trustPanel.js               (content/browser-trustPanel.js)
