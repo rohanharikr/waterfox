@@ -499,41 +499,34 @@ async function verifyDoorSignature(
 }
 
 /**
- * "Credentials Issued?" (v06 spec) - checked before IDQA, same relative
- * order the spec's own flowchart puts it in: whether this device even
- * carries an mTLS-presentable credential for this Door is a separate,
- * earlier question than how good that credential's IDQA score is.
+ * REMOVED (2026-12-11), per Kevin's correction: "mTLS authentication is
+ * required by the web server (Apache or Nginx), not the browser. The
+ * browser responds and selects a locally installed certificate to use in
+ * response. This is standard with all TLS urls that begin with https:// ...
+ * If all of this seems like it's getting complex, then we're probably
+ * doing it wrong. The browser already knows how to do everything that
+ * we're asking of it."
  *
- * Genuinely unlike the IDQA/signature checks above: there is still no
- * real mechanism behind either side of this (2026-12-10). Two blockers,
- * not one:
- *  (1) no signal exists anywhere in the door-link grammar (or any Kevin
- *      email) for "this Door requires mTLS" - required is caller-supplied
- *      here, same honest placeholder shape as devPersonIdqa() in
- *      browser-doorworks-lobbies.js (a dev pref, not a decided protocol).
- *  (2) there is no straightforward privileged-JS API this file found for
- *      "was a client certificate actually presented and accepted for the
- *      TLS connection that loaded this page" - that lives deep in
- *      nsITransportSecurityInfo/the socket transport, and actually
- *      *requiring* one browser-side means overriding the registered
- *      nsIClientAuthDialogService component (security/manager/ssl/
- *      ClientAuthDialogService.sys.mjs) - real platform surgery, not
- *      something to attempt blind from a sandbox with no way to build or
- *      run this browser. clientCertPresented is caller-supplied here for
- *      the same reason personIdqa is: a placeholder for a real signal
- *      nobody has built yet, not a working implementation of one.
- *
- * Returns { ok: true } or { ok: false, action: 'credentials-required' }.
- * Never throws - a bad/missing `required` is treated as "not required",
- * same fail-open-on-not-configured posture devAllowedHttpsHosts already
- * uses (a Door simply isn't held to a requirement nothing asked for).
+ * This file used to export a decideMtlsAccess({required, clientCertPresented})
+ * primitive here (added 2026-12-10, see git history), gated behind two
+ * caller-supplied dev placeholders in browser-doorworks-lobbies.js
+ * (devMtlsRequiredHosts/devClientCertPresented, also removed). That was
+ * the wrong layer for this entirely: "Credentials Issued?" isn't something
+ * the DoorWorks app should be deciding at all. Every door link this file
+ * actually evaluates is already an ordinary https:// request (the literal
+ * doorworks:// scheme Kevin originally proposed was abandoned back on
+ * 2026-11-14 for an unrelated nsIProtocolHandler loading bug - see this
+ * file's own header and browser-doorworks-lobbies.js's "doorworks:// real
+ * door-link entry" comment - every real door link since has been a plain
+ * https://host/path?...#doorworks-entry URL, loaded through gBrowser's
+ * normal navigation like any other link). Apache/Nginx's SSLVerifyClient
+ * requirement and Firefox's own built-in client-certificate chooser
+ * (nsIClientAuthDialogService) already handle the entire "Credentials
+ * Issued?" exchange with zero app-level code, exactly as they do for any
+ * other https:// mTLS-protected site - there was never anything here for
+ * this file to add. evaluateDoorLink() below no longer calls into this at
+ * all; mtlsRequired/clientCertPresented are no longer recognized options.
  */
-function decideMtlsAccess({ required, clientCertPresented }) {
-  if (!required) {
-    return { ok: true };
-  }
-  return clientCertPresented ? { ok: true } : { ok: false, action: "credentials-required" };
-}
 
 /**
  * Compares the door's IDQA minimums with the person's scores.
@@ -583,10 +576,11 @@ async function evaluateDoorLink(link, options = {}) {
     return fail("This door link is not signed");
   }
 
-  const mtls = decideMtlsAccess({
-    required: options.mtlsRequired,
-    clientCertPresented: options.clientCertPresented,
-  });
+  // mTLS ("Credentials Issued?") is no longer evaluated here at all - see
+  // the removed decideMtlsAccess()'s replacement comment above. The server
+  // and Firefox's own TLS client-cert chooser already handle it before
+  // this code ever runs, for the same reason it's unconditionally handled
+  // for any other https:// mTLS-protected site.
   const base = {
     signed: parsed.signed,
     signer: certificate,
@@ -598,13 +592,6 @@ async function evaluateDoorLink(link, options = {}) {
     idqa: parsed.idqa,
     ignored: parsed.ignored,
   };
-  if (!mtls.ok) {
-    // Checked before IDQA, same order as the spec's own flowchart (see
-    // decideMtlsAccess's header) - shortfalls is empty here, not omitted,
-    // so callers can treat every action the same shape without a branch
-    // for "does this one have shortfalls".
-    return { ok: true, action: mtls.action, shortfalls: [], ...base };
-  }
 
   const decision = decideAccess(parsed.idqa, options.personIdqa || null);
   return { ok: true, action: decision.action, shortfalls: decision.shortfalls, ...base };
@@ -617,7 +604,6 @@ export const DoorWorksDoorLink = {
   parseDoorLink,
   verifyDoorSignature,
   decideAccess,
-  decideMtlsAccess,
   evaluateDoorLink,
   bytesToBase64Url,
   base64UrlToBytes,

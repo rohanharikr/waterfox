@@ -65,17 +65,17 @@
 // so far - not worth risking either path until the sidebar tool has had
 // more real use. Revisit once it has.
 // mTLS/client-certificate authentication (the spec's "Credentials Issued?"
-// piece, 2026-12-10 update): a tested decision *primitive* now exists
-// (decideMtlsAccess() in DoorWorksDoorLink.sys.mjs, gated behind the
-// devMtlsRequiredHosts()/devClientCertPresented() dev prefs below) - but
-// nothing real feeds it yet. There is still no door-link wire-format signal
-// for "this Door requires mTLS", and still no privileged-JS way to read
-// whether a TLS client cert was actually presented for a connection; real
-// enforcement would also mean overriding the already-registered
-// nsIClientAuthDialogService component. See decideMtlsAccess()'s own header
-// comment for the full story. These are still ordinary https links in
-// practice - the primitive just decides correctly once something tells it
-// what's required and what was presented.
+// piece) - REMOVED here (2026-12-11), per Kevin's correction: this isn't
+// something the DoorWorks app should be deciding at all. The decideMtlsAccess()
+// primitive this file used to call into (and the devMtlsRequiredHosts()/
+// devClientCertPresented() dev prefs that fed it) is gone - see that
+// function's removal comment in DoorWorksDoorLink.sys.mjs for the full
+// story. Every door link here is already an ordinary https:// request (see
+// the "doorworks:// real door-link entry" comment below - the literal
+// doorworks:// scheme was abandoned back on 2026-11-14), so Apache/Nginx's
+// SSLVerifyClient requirement and Firefox's own built-in client-certificate
+// chooser already handle "Credentials Issued?" with zero app-level code,
+// exactly as they do for any other https:// mTLS-protected site.
 const DOORWORKS_ENTRY_MARKER = '#doorworks-entry';
 
 // "Design the Lobby" (2026-12-10) - no spec, email, or mockup anywhere in
@@ -243,39 +243,17 @@ function devPersonIdqa() {
     return raw.split('').map(Number);
 }
 
-// "Credentials Issued?" (2026-12-10) - see DoorWorksDoorLink.sys.mjs's
-// decideMtlsAccess() header for the two real blockers this doesn't solve
-// (no defined door-link signal for "requires mTLS", no real way from here
-// to read whether a TLS client cert was actually presented for this
-// connection). Both dev prefs below are placeholders for those, same
-// fail-open-when-unconfigured posture as devAllowedHttpsHosts/
-// devPersonIdqa: an unconfigured Door is never held to a requirement
-// nothing asked for, and this device is assumed to have presented
-// nothing until a developer says otherwise.
-function devMtlsRequiredHosts() {
-    try {
-        const raw = Services.prefs.getStringPref('browser.doorworks.devMtlsRequiredHosts', '[]');
-        const hosts = JSON.parse(raw);
-        return Array.isArray(hosts) ? hosts.filter(h => typeof h === 'string') : [];
-    } catch (e) {
-        return [];
-    }
-}
-
-function devClientCertPresented() {
-    return Services.prefs.getBoolPref('browser.doorworks.devClientCertPresented', false);
-}
-
 // Stand-in for the real enroll/upgrade UI (not built yet - see task list):
 // tells the person what's missing rather than silently entering the
 // Lobby, since silently proceeding on an enroll/upgrade decision would
 // be wrong, but blocks nothing - this is a notice, not a gate.
 function notifyAccessDecision(action, detail) {
+    // 'credentials-required' used to be a third branch here (mTLS) - removed
+    // 2026-12-11 along with decideMtlsAccess() itself; see this file's top
+    // header comment for why that check doesn't belong at this layer at all.
     const message =
         action === 'enroll'
             ? "This Door needs an ID Pair that isn't installed on this device yet. Enrollment isn't built into DoorWorks yet, so this is a placeholder notice."
-            : action === 'credentials-required'
-            ? 'This Door requires a credential (mTLS) this device has not presented. Real mTLS enforcement isn\'t built into DoorWorks yet, so this is a placeholder notice.'
             : `This Door needs a higher IDQA than this device has (${detail || 'see shortfalls'}). The upgrade procedure isn't built into DoorWorks yet, so this is a placeholder notice.`;
     try {
         Services.prompt.alert(window, 'DoorWorks', message);
@@ -296,18 +274,6 @@ async function onDoorworksLocationChange(browser, uri) {
     const { DoorWorksDoorLink } = ChromeUtils.importESModule(
         'moz-src:///browser/components/doorworks/DoorWorksDoorLink.sys.mjs'
     );
-    // "Credentials Issued?" (2026-12-10) - see decideMtlsAccess()'s header in
-    // DoorWorksDoorLink.sys.mjs for why both of these are caller-supplied dev
-    // placeholders, not a real mTLS signal or a real client-cert read.
-    let doorHost = null;
-    try {
-        doorHost = new URL(strippedSpec).hostname;
-    } catch (e) {
-        // Leave doorHost null - devMtlsRequiredHosts().includes(null) is
-        // false, so an unparseable spec just means "not required", same
-        // fail-open posture as everywhere else here.
-    }
-
     let result;
     try {
         result = await DoorWorksDoorLink.evaluateDoorLink(strippedSpec, {
@@ -317,9 +283,10 @@ async function onDoorworksLocationChange(browser, uri) {
             requireSigned: false,
             // See the BUG FOUND 2026-12-04 note above resolveDevTrustedCertificate:
             // without this, every https door link was rejected unconditionally.
-            allowedHttpsHosts: devAllowedHttpsHosts(),
-            mtlsRequired: doorHost !== null && devMtlsRequiredHosts().includes(doorHost),
-            clientCertPresented: devClientCertPresented()
+            allowedHttpsHosts: devAllowedHttpsHosts()
+            // mtlsRequired/clientCertPresented removed 2026-12-11 - see this
+            // file's top header comment. evaluateDoorLink() no longer
+            // recognizes either option.
         });
     } catch (e) {
         console.error(`DoorWorks: door-link evaluation threw: ${e}`);
