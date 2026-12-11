@@ -46,6 +46,134 @@
 // oncommand hit a ReferenceError, swallowed with no visible error, while
 // DoorWorksUI.init() a few lines below still worked fine since it runs in
 // this same script's scope.)
+// The "Civic" theme (2026-12-11, spec v08 p.13-14 + Kevin's Dec 10 11:15pm
+// email): "The trademark 'banner' was implemented as a Firefox theme."
+// Kevin's manifest is shipped verbatim at
+// chrome://browser/content/doorworks-civic-theme/manifest.json (registered
+// as plain static jar.mn entries, same low-risk pattern this file's own
+// header comment already uses for the DoorWorks scripts themselves - no
+// moz.build/AddonManager-component registration, just two more lines in the
+// jar.mn list that already exists). The one deliberate deviation from
+// Kevin's literal manifest: the image filename is "NovaCivic3.jpg" (no
+// space), not "Nova Civic3.jpg" - jar.mn's source/dest pairs are
+// whitespace-tokenized, so a literal space in a jar.mn-registered filename
+// would break the build. manifest.json's own theme_frame reference was
+// updated to match, so this is purely a filename difference, not a
+// behavior one.
+//
+// Known gap, flagged rather than hidden: the image itself is a generated
+// placeholder gradient approximating the spec's three colors (toolbar
+// rgb(33,49,96) on the left shading toward frame rgb(171,213,255) on the
+// right), NOT Kevin's real Nova Civic3.jpeg - that file is an email
+// attachment I don't have filesystem access to in this session. The spec
+// doc's own text already concedes Kevin's version is "an approximation,
+// for now", so this is one approximation layered on another, not a
+// regression from a finished asset - but it should be swapped for the real
+// file the moment it's available (just replace NovaCivic3.jpg in
+// browser/base/content/doorworks-civic-theme/ and re-copy the Nov 13 PDF's
+// manifest text if Kevin ever changes the colors).
+//
+// AddonManager.installTemporaryAddon() needs a real nsIFile (a directory or
+// .xpi on disk), not a chrome:// URI - chrome:// resources may live inside
+// a packed omni.ja with no real on-disk path. So this fetches the two
+// chrome:// resources (manifest.json, NovaCivic3.jpg - both contentaccessible
+// per this file's %content line) and writes them out to a real directory
+// under the profile folder once, then installs/enables from there. This
+// mirrors the "temporary add-on" mechanism behind about:debugging's "Load
+// Temporary Add-on" - a real, supported Gecko capability, not something
+// improvised - chosen specifically because it needs no moz.build/
+// BuiltInThemes.sys.mjs registration (see that file's own
+// maybeInstallBuiltinAddon()/BuiltInThemeConfig.sys.mjs machinery, which
+// *would* need exactly that kind of registration this project avoids).
+//
+// Caveat this mechanism doesn't hide: a temporary add-on install does not
+// survive a full browser restart (same as any about:debugging temporary
+// extension) - it needs re-installing each session. A real built-in-theme
+// registration would survive restarts, but at the cost of the build-system
+// risk this project has consistently avoided elsewhere. Revisit if that
+// restart gap ever actually blocks a demo.
+var DoorWorksCivicTheme = {
+    AddonId: 'doorworks-civic-theme@osmio.dev',
+    PriorThemePref: 'browser.doorworks.priorThemeID',
+    _installing: false,
+
+    async _ensureFilesOnDisk() {
+        const dir = PathUtils.join(PathUtils.profileDir, 'doorworks-civic-theme');
+        await IOUtils.makeDirectory(dir, { ignoreExisting: true });
+        const files = [
+            ['manifest.json', 'chrome://browser/content/doorworks-civic-theme/manifest.json'],
+            ['NovaCivic3.jpg', 'chrome://browser/content/doorworks-civic-theme/NovaCivic3.jpg']
+        ];
+        for (const [name, chromeUrl] of files) {
+            const destPath = PathUtils.join(dir, name);
+            // Re-fetch every time rather than checking existence first -
+            // this is a handful of KB, runs at most once per DoorWorks
+            // toggle, and guarantees the on-disk copy can never drift from
+            // whatever's actually packaged if this file is ever updated.
+            const response = await fetch(chromeUrl);
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            await IOUtils.write(destPath, bytes);
+        }
+        return dir;
+    },
+
+    // enabled=true: remember whatever theme was active (only if we haven't
+    // already stashed one from an earlier toggle-on this session, so
+    // repeated toggling doesn't eventually stash "Civic" itself as the
+    // thing to restore), install/enable Civic.
+    // enabled=false: re-enable the stashed prior theme, falling back to
+    // Firefox's own default theme if that lookup fails for any reason
+    // (uninstalled, id typo, etc.) - never leave the user on Civic with no
+    // way back short of this file working correctly.
+    async apply(enabled) {
+        if (this._installing) {
+            return; // best-effort de-dup for rapid toggle clicks
+        }
+        this._installing = true;
+        try {
+            if (enabled) {
+                const currentId = Services.prefs.getStringPref('extensions.activeThemeID', 'default-theme@mozilla.org');
+                if (currentId !== this.AddonId && !Services.prefs.prefHasUserValue(this.PriorThemePref)) {
+                    Services.prefs.setStringPref(this.PriorThemePref, currentId);
+                }
+                const dir = await this._ensureFilesOnDisk();
+                const nsIFile = Components.classes['@mozilla.org/file/local;1'].createInstance(Components.interfaces.nsIFile);
+                nsIFile.initWithPath(dir);
+                const { AddonManager } = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
+                // installTemporaryAddon, not getInstallForFile/.install() -
+                // deliberately: this is an unsigned theme, and the normal
+                // install path enforces Mozilla's addon-signing requirement
+                // in a release-configured build, which this would always
+                // fail. installTemporaryAddon is the same unsigned-friendly
+                // mechanism about:debugging's "Load Temporary Add-on" uses
+                // (see this object's header comment) - that's what makes
+                // the "doesn't survive a restart" trade-off worth it.
+                let addon = await AddonManager.installTemporaryAddon(nsIFile);
+                if (addon && !addon.isActive) {
+                    await addon.enable();
+                    addon = await AddonManager.getAddonByID(addon.id);
+                }
+            } else {
+                const priorId = Services.prefs.getStringPref(this.PriorThemePref, 'default-theme@mozilla.org');
+                const { AddonManager } = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
+                const prior = await AddonManager.getAddonByID(priorId) || await AddonManager.getAddonByID('default-theme@mozilla.org');
+                if (prior) {
+                    await prior.enable();
+                }
+                Services.prefs.clearUserPref(this.PriorThemePref);
+            }
+        } catch (e) {
+            // Best-effort, same posture as the rest of this file's
+            // DOM-lookup guards - a failed theme swap shouldn't break
+            // DoorWorks toggling itself, just leave the toolbar colors
+            // wrong until this is retried (e.g. next toggle).
+            console.error(`DoorWorks: Civic theme apply(${enabled}) failed: ${e}`);
+        } finally {
+            this._installing = false;
+        }
+    }
+};
+
 var DoorWorksUI = {
     MasterPref: 'browser.doorworks.uiRevisions.enabled',
 
@@ -135,7 +263,16 @@ var DoorWorksUI = {
             }
         }
         this.applyDashboardButtonVisibility(enabled);
+        this.applyChromeVisibility(enabled);
         this.refreshLobbiesSidebarTool();
+        // Not awaited, same as refreshLobbiesSidebarTool/DoorWorksLobbiesUI
+        // elsewhere in this codebase - apply() itself stays synchronous,
+        // the theme swap happens in the background. See
+        // DoorWorksCivicTheme's own header comment for the full mechanism
+        // and its honest caveats (placeholder image, no restart survival).
+        DoorWorksCivicTheme.apply(enabled).catch(e =>
+            console.error(`DoorWorks: Civic theme toggle failed: ${e}`)
+        );
     },
 
     // The Lobbies sidebar tool (sidebar-lobbies.mjs/"viewLobbiesSidebar") is
@@ -189,6 +326,52 @@ var DoorWorksUI = {
         }
         if (hamburgerItem) {
             hamburgerItem.hidden = enabled;
+        }
+    },
+
+    // Top-bar chrome removal (2026-12-11, spec v08 p.3 + the TheDoorWorksUX.png
+    // Kevin attached, which crosses out the tab strip and the entire nav-bar
+    // row in red): "There's no address bar nor forwared/back buttons. In
+    // their place there will be breadcrumbs..." The bookmarks bar is already
+    // handled correctly via the browser.toolbars.bookmarks.visibility pref
+    // in 06-doorworks.js/this.Prefs above - "never" vs. upstream "newtab" -
+    // so it's not duplicated here. This only covers what isn't already a
+    // plain pref: the tab strip, back/forward, and the urlbar, none of which
+    // have an upstream pref that hides them outright.
+    //
+    // Deliberately NOT touching #stop-reload-button - the spec only lists
+    // the address bar and forward/back as removed; the Refresh icon stays
+    // ("Next to that is the Refresh icon") per the Top Bar section.
+    //
+    // Same hidden-attribute toggle pattern as applyDashboardButtonVisibility
+    // above, for the same reason: this needs to be instantly reversible by
+    // flipping DoorWorksUI back off, since that's the escape hatch for
+    // testing/navigating normally that this file's header comment already
+    // promises elsewhere (no new pref, no restart required).
+    applyChromeVisibility(enabled) {
+        const tabsToolbar = document.getElementById('TabsToolbar');
+        const backButton = document.getElementById('back-button');
+        const forwardButton = document.getElementById('forward-button');
+        const urlbarContainer = document.getElementById('urlbar-container');
+        const breadcrumbContainer = document.getElementById('doorworks-breadcrumb-container');
+        if (tabsToolbar) {
+            tabsToolbar.hidden = enabled;
+        }
+        if (backButton) {
+            backButton.hidden = enabled;
+        }
+        if (forwardButton) {
+            forwardButton.hidden = enabled;
+        }
+        if (urlbarContainer) {
+            urlbarContainer.hidden = enabled;
+        }
+        // Let the breadcrumb trail actually take the space the urlbar
+        // vacates, rather than leaving a gap - flex:1 only while DoorWorks
+        // revisions are on; back to its small intrinsic width otherwise so
+        // it doesn't crowd the (now-visible-again) urlbar next to it.
+        if (breadcrumbContainer) {
+            breadcrumbContainer.style.flex = enabled ? '1' : '';
         }
     },
 
@@ -272,6 +455,11 @@ var DoorWorksUI = {
         // DOMContentLoaded).
         const wireDashboardButton = () => {
             this.applyDashboardButtonVisibility(this.isEnabled());
+            // Same re-apply-after-DOM-exists reasoning as the line above -
+            // the chrome-removal elements (TabsToolbar, urlbar-container,
+            // etc.) are also toolbar markup that may not exist yet on the
+            // first apply() call at script-load time.
+            this.applyChromeVisibility(this.isEnabled());
             const button = document.getElementById('doorworks-dashboard-button');
             const panel = document.getElementById('doorworks-dashboard-panel');
             if (button && panel) {

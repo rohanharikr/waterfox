@@ -106,6 +106,19 @@ function deriveLobbyName(urlString) {
     }
 }
 
+// CORRECTION (2026-12-11): the real v08 spec, read for the first time today,
+// says room names come from the page's <title></title> tag, not the URL -
+// deriveLobbyName() above was built without that spec in hand and is wrong
+// per spec now that it's been seen. Kept as-is (unchanged, same tests still
+// pass) and demoted to a fallback for a Door page with no title yet - see
+// browser-doorworks-breadcrumbs.js's roomNameFromTitle() for the identical
+// title-first/URL-fallback pattern and its own honest caveat about late
+// titles, which applies equally here.
+function resolveLobbyName(browser, urlString) {
+    const title = browser && browser.contentTitle;
+    return title && title.trim() ? title.trim() : deriveLobbyName(urlString);
+}
+
 // Real signature/IDQA checking (2026-11-30): the query string before the
 // marker is the actual door link in Kevin's finalized format (Nov 27/30
 // emails) - doorworks://host/path?sigpolicyid=..&sigalg=..&digestalg=..
@@ -328,7 +341,7 @@ async function onDoorworksLocationChange(browser, uri) {
         return;
     }
 
-    const lobbyName = deriveLobbyName(strippedSpec);
+    const lobbyName = resolveLobbyName(browser, strippedSpec);
 
     DoorWorksLobbiesUI.getModule()
         .then(lobbies => lobbies.addOrPromoteOther(strippedSpec, lobbyName))

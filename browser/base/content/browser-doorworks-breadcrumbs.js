@@ -31,12 +31,38 @@ var DoorWorksBreadcrumbs = {
     // elevator-hopping example), not about surviving a restart.
     _trail: [],
 
-    // Extracts a room name from a URL the way Kevin described: last path
-    // segment, URL-decoded, extension stripped, case preserved. Returns
-    // null for URLs with no meaningful filename (e.g. a bare directory
-    // URL, about: pages, etc.) so callers can skip those rather than
-    // adding a confusing empty/garbage trail entry.
-    roomNameFromURL(urlString) {
+    // CORRECTION (2026-12-11): the v08 spec (p.3) is explicit that this was
+    // wrong - "The name of each room will be taken from the <title></title>
+    // html tag in the HTML... The content of each breadcrumb will be the
+    // same as what might display in a tab." That's browser.contentTitle,
+    // not anything derived from the URL. The URL-derived heuristic below is
+    // kept only as roomNameFromURLFallback(), used when a page has no title
+    // yet (contentTitle is still empty at the moment onLocationChange
+    // fires, which is common - titles often arrive after the initial
+    // navigation event, not before it).
+    //
+    // Known gap, flagged rather than silently accepted: an untitled page
+    // whose title arrives late gets its trail entry's *display* corrected
+    // in place once TabAttrModified("label") fires (see wire() below), but
+    // the entry was still recorded (and de-duped against) under the
+    // fallback URL-derived name at the moment of navigation. If a page's
+    // real title happens to match an earlier trail entry's name, the
+    // loop-collapse described in this file's top header won't retroactively
+    // apply - it only runs at record time. Revisit if that turns out to
+    // matter in practice; for the "elevator" example in the spec, the
+    // rooms are pages Kevin controls, so this is unlikely to bite there.
+    roomNameFromTitle(browser) {
+        const title = browser && browser.contentTitle;
+        return title && title.trim() ? title.trim() : null;
+    },
+
+    // Extracts a room name from a URL the way this file used to do it
+    // unconditionally (last path segment, URL-decoded, extension stripped,
+    // case preserved). Returns null for URLs with no meaningful filename
+    // (e.g. a bare directory URL, about: pages, etc.) so callers can skip
+    // those rather than adding a confusing empty/garbage trail entry. Now
+    // only a fallback for untitled pages - see roomNameFromTitle's header.
+    roomNameFromURLFallback(urlString) {
         let uri;
         try {
             uri = Services.io.newURI(urlString);
@@ -79,6 +105,20 @@ var DoorWorksBreadcrumbs = {
         this.render();
     },
 
+    // Cosmetic-only correction for a title that wasn't ready yet when
+    // recordVisit() ran (see roomNameFromTitle's header comment for why
+    // this doesn't redo the dedup-by-truncation decision). Only touches the
+    // trail's last entry, and only if it's still for the same url - if the
+    // visitor has already navigated on by the time the real title arrives,
+    // leave history alone rather than rewriting an earlier stop.
+    correctLastEntryName(url, title) {
+        const last = this._trail[this._trail.length - 1];
+        if (last && last.url === url && last.name !== title) {
+            last.name = title;
+            this.render();
+        }
+    },
+
     render() {
         const container = document.getElementById('doorworks-breadcrumb-trail');
         if (!container) {
@@ -110,9 +150,29 @@ var DoorWorksBreadcrumbs = {
         if (browser !== gBrowser.selectedBrowser) {
             return;
         }
-        const roomName = this.roomNameFromURL(uri.spec);
+        // Per spec: title first, URL-derived heuristic only as a fallback
+        // for a page with no title (yet) - see roomNameFromTitle's header.
+        const roomName = this.roomNameFromTitle(browser) || this.roomNameFromURLFallback(uri.spec);
         if (roomName) {
             this.recordVisit(roomName, uri.spec);
+        }
+    },
+
+    // Late-title correction (see correctLastEntryName's header) - fires on
+    // every tab attribute change, not just title, so this bails out fast
+    // for anything else via the attrName check.
+    onTabAttrModified(event) {
+        if (event.detail && event.detail.changed && !event.detail.changed.includes('label')) {
+            return;
+        }
+        const tab = event.target;
+        const browser = tab && tab.linkedBrowser;
+        if (!browser || browser !== gBrowser.selectedBrowser) {
+            return;
+        }
+        const title = this.roomNameFromTitle(browser);
+        if (title) {
+            this.correctLastEntryName(browser.currentURI.spec, title);
         }
     },
 
@@ -144,6 +204,12 @@ var DoorWorksBreadcrumbs = {
                     this.onLocationChange(browser, webProgress, request, uri);
                 }
             });
+            // Late-title correction (see onTabAttrModified's header) -
+            // tabContainer is the standard place this event is observed
+            // from elsewhere in this tree (see tab-hover-preview.mjs).
+            gBrowser.tabContainer.addEventListener('TabAttrModified', event =>
+                this.onTabAttrModified(event)
+            );
             this.render();
         };
         // Wait for "load", not "DOMContentLoaded" - and it's not a
