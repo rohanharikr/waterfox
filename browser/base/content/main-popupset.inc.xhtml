@@ -290,7 +290,22 @@
        hamburger-menu-style button list, and the stat numbers shown are the
        literal placeholder figures from the spec's own mockup screenshot,
        not live data from anywhere. Swap in real icons/stats once each
-       backend exists. -->
+       backend exists.
+
+       Registration Authority tile specifically (2026-12-13, per Kevin's
+       live feedback on the demo call): this is where enrollment/
+       verification-status content belongs - which email/SMS/Photo ID
+       checks have been done, certificate identifiers - not the badge
+       panel above (#doorworks-badge-panel), which only shows IDQA as seen
+       by others. Kevin was explicit that this isn't this portion of the
+       app's job to build at all: it comes from a separate Enrollment app
+       that gets integrated into DoorWorks later, which is also why this
+       tile stays disabled rather than getting real content now. Added the
+       Email/SMS/Photo ID lines (moved from the badge panel, where they
+       were wrongly placed) alongside the certificate labels already here,
+       so the full set of enrollment-status content this tile is meant to
+       eventually show lives in one place, correctly labeled as waiting on
+       the Enrollment app rather than buildable now. -->
   <panel id="doorworks-dashboard-panel" type="arrow" orient="vertical" noautofocus="true">
     <vbox class="panel-subview-body" style="padding: 8px; min-width: 260px;">
       <toolbarbutton id="doorworks-dashboard-registration-authority"
@@ -298,8 +313,13 @@
                      disabled="true"
                      style="flex-direction: column; align-items: flex-start; height: auto; padding: 6px 8px;">
         <label value="Registration Authority" style="font-weight: 600;"/>
+        <label value="&#10003; Email" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="&#10003; SMS" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="&#10003; Photo ID" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="Face-to-Face" style="font-size: 0.85em; opacity: 0.5;"/>
         <label value="Foundational Certificate rzzp" style="font-size: 0.85em; opacity: 0.8;"/>
         <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
+        <label value="Waiting on Enrollment app integration" style="font-size: 0.7em; opacity: 0.5;"/>
       </toolbarbutton>
       <toolbarseparator/>
       <toolbarbutton id="doorworks-dashboard-moa-manager"
@@ -339,28 +359,33 @@
     </vbox>
   </panel>
 
-  <!-- DoorWorks user credential-badge panel (2026-11-11): opened by the
+  <!-- DoorWorks user credential-badge panel (2026-11-11, scope-corrected
+       2026-12-13 per Kevin's live feedback on the demo call): opened by the
        standalone #doorworks-badge-button in navigator-toolbox.inc.xhtml.
        Per v06 spec page 7, this shows "the badge as seen by occupants of
-       the current room" - Osmio's lower-value-display option, so what's
-       shown here may differ from what the Registration Authority tile in
-       the Dashboard panel shows for the same person. No real badge/OIQP
-       backend exists yet, so this is the same kind of spec-placeholder
-       content as the "CITY OF OSMIO" mockup on page 10 (and deliberately
-       not wired to the Dashboard panel's Registration Authority tile,
-       since the whole point of this separate view is that the two can
-       differ). -->
+       the current room" - Osmio's lower-value-display option. That part of
+       the original intent was always right; what was wrong was the
+       content: the Email/SMS/Photo ID checkmarks and certificate labels
+       this panel used to show are enrollment/verification-status details,
+       not "what others see about you" - Kevin was explicit on the call
+       that this content belongs in the Dashboard panel's Registration
+       Authority tile instead (see that tile's own comment below), and that
+       it isn't even this portion of the app's job to build - it comes from
+       a separate Enrollment app DoorWorks will integrate later. So this
+       panel now shows only a single IDQA-as-seen-by-others placeholder
+       value, matching what it's actually meant to represent, still
+       honestly labeled as placeholder since no real OIQP backend exists
+       yet (same kind of spec-placeholder content as the "CITY OF OSMIO"
+       mockup on page 10) - not the Dashboard tile's job either way, since
+       the whole point of this being a separate view is that the two can
+       differ once both are real. -->
   <panel id="doorworks-badge-panel" type="arrow" orient="vertical" noautofocus="true">
     <vbox class="panel-subview-body" style="padding: 10px; min-width: 220px;">
       <label value="City of Osmio" style="font-weight: 600; font-size: 1.05em;"/>
       <toolbarseparator/>
-      <label value="&#10003; Email"/>
-      <label value="&#10003; SMS"/>
-      <label value="&#10003; Photo ID"/>
-      <label value="Face-to-Face" style="opacity: 0.6;"/>
-      <toolbarseparator/>
-      <label value="Foundational Certificate rzzp" style="font-size: 0.85em; opacity: 0.8;"/>
-      <label value="Number Plate Certificate gqt0" style="font-size: 0.85em; opacity: 0.8;"/>
+      <label value="IDQA as seen by this room" style="font-size: 0.85em; opacity: 0.8;"/>
+      <label value="-- -- -- -- -- -- -- --" style="font-weight: 600; font-size: 1.1em;"/>
+      <label value="Placeholder - no real OIQP backend exists yet." style="font-size: 0.75em; opacity: 0.6;" class="wrap-on-overflow"/>
       <toolbarseparator/>
       <toolbarbutton id="doorworks-devicelink-open-button" label="Add a device&#8230;" class="subviewbutton"/>
       <toolbarbutton id="doorworks-devicelink-scan-open-button" label="Scan a device request&#8230;" class="subviewbutton"/>

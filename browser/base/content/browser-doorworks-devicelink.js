@@ -154,10 +154,22 @@ var DoorWorksDeviceLinkUI = {
             const badgePanel = document.getElementById('doorworks-badge-panel');
             const devicelinkPanel = document.getElementById('doorworks-devicelink-panel');
             const generateButton = document.getElementById('doorworks-devicelink-generate-button');
-            if (openButton && badgePanel && devicelinkPanel) {
+            // Anchor to the toolbar badge button itself (#doorworks-badge-button,
+            // navigator-toolbox.inc.xhtml), not to openButton/scanOpenButton -
+            // both of those live *inside* badgePanel, and badgePanel.hidePopup()
+            // is called on the line right before openPopup() runs. Once that
+            // panel starts closing, its own child buttons' layout frames go
+            // away, leaving openPopup() nothing stable to anchor against, so it
+            // silently fails to open at all (found 2026-12-11 screenshotting
+            // this against Rohan's build - "nothing happens" on click, not the
+            // deliberate no-Approve-button limitation described above, a real
+            // bug). The toolbar button stays visible/anchorable regardless of
+            // the badge panel's own open/closed state.
+            const badgeButton = document.getElementById('doorworks-badge-button');
+            if (openButton && badgePanel && devicelinkPanel && badgeButton) {
                 openButton.addEventListener('command', () => {
                     badgePanel.hidePopup();
-                    devicelinkPanel.openPopup(openButton, 'bottomright topright');
+                    devicelinkPanel.openPopup(badgeButton, 'bottomright topright');
                 });
             }
             if (generateButton) {
@@ -167,10 +179,10 @@ var DoorWorksDeviceLinkUI = {
             const scanOpenButton = document.getElementById('doorworks-devicelink-scan-open-button');
             const scanPanel = document.getElementById('doorworks-devicelink-scan-panel');
             const scanCancelButton = document.getElementById('doorworks-devicelink-scan-cancel-button');
-            if (scanOpenButton && badgePanel && scanPanel) {
+            if (scanOpenButton && badgePanel && scanPanel && badgeButton) {
                 scanOpenButton.addEventListener('command', () => {
                     badgePanel.hidePopup();
-                    scanPanel.openPopup(scanOpenButton, 'bottomright topright');
+                    scanPanel.openPopup(badgeButton, 'bottomright topright');
                 });
                 // Camera must stop the moment the panel isn't visible, not
                 // just on an explicit Cancel click - covers Esc, clicking

@@ -19,6 +19,22 @@
 # DoorWorksExtensionTrust.sys.mjs, below. This file could not be verified
 # by actually building Waterfox from this sandbox - flagging it rather than
 # assuming the fix is complete; worth a real build to confirm.
+#
+# 2026-12-11: that flag was warranted - a real build surfaced a second,
+# deeper instance of the same bug class. DoorWorksDoorLink.sys.mjs imports
+# "./thirdparty/noble-post-quantum/ml-dsa.sys.mjs" by relative path, and
+# that subdirectory was never visited by the build system at all (no DIRS
+# entry here, and no moz.build existed in thirdparty/noble-post-quantum/
+# until now). Found via Browser Console error "Failed to load
+# moz-src:///browser/components/doorworks/thirdparty/noble-post-quantum/ml-dsa.sys.mjs"
+# when opening the "Add a device"/"Scan a device request" panels. Added
+# the DIRS entry below, following the browser/components/customkeys/moz.build
+# pattern (DIRS for a subdirectory, listed before this directory's own
+# MOZ_SRC_FILES).
+
+DIRS += [
+    "thirdparty/noble-post-quantum",
+]
 
 MOZ_SRC_FILES += [
     "DoorWorksDeviceLink.sys.mjs",

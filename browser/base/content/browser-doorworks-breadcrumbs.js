@@ -146,8 +146,33 @@ var DoorWorksBreadcrumbs = {
         });
     },
 
+    // BUG FOUND 2026-12-11, from a real build: a new window/Lobby's very
+    // first onLocationChange - fired for whatever page the tab starts on
+    // before the person ever navigates anywhere themselves (about:blank,
+    // about:newtab, the built-in start page, etc.) - was being recorded as
+    // a real trail entry. roomNameFromTitle(browser) reads
+    // browsingContext.currentWindowGlobal.documentTitle (confirmed in
+    // toolkit/content/widgets/browser-custom-element.mjs's contentTitle
+    // getter) - the real, already-loaded document's actual <title>, not a
+    // placeholder - so whatever internal page loads first contributes its
+    // own real title as a bogus "room". Concretely this surfaced as a
+    // breadcrumb entry reading "153.6" (this build's own version number,
+    // per browser/config/version.txt/version_display.txt) ahead of the
+    // real "home" room, because whatever page the tab opened on first had
+    // that as its document title - not something a person ever visited.
+    //
+    // Per spec (this file's top header and the v08 spec itself), rooms are
+    // real web content reached via door links - always http(s) today (the
+    // doorworks: scheme was abandoned, see DoorWorksLobbies.sys.mjs's
+    // header). Internal browser pages (about:, chrome:, etc.) were never
+    // meant to be rooms at all, so the fix is a scheme guard here rather
+    // than trying to special-case version-looking strings or any other
+    // symptom of the same underlying page.
     onLocationChange(browser, _progress, _request, uri) {
         if (browser !== gBrowser.selectedBrowser) {
+            return;
+        }
+        if (uri.scheme !== 'http' && uri.scheme !== 'https') {
             return;
         }
         // Per spec: title first, URL-derived heuristic only as a fallback

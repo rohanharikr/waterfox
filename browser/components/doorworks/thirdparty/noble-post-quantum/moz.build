@@ -1,0 +1,40 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Registers the vendored noble-post-quantum .sys.mjs files so they're
+# packaged into the omnijar and resolvable - same reason the parent
+# browser/components/doorworks/moz.build registers the top-level
+# DoorWorks*.sys.mjs files (see that file's 2026-12-10 comment).
+#
+# 2026-12-11: this directory was never registered at all, in either this
+# file (which didn't exist) or the parent's DIRS. DoorWorksDoorLink.sys.mjs
+# imports "./thirdparty/noble-post-quantum/ml-dsa.sys.mjs" by relative
+# path, and a relative ESM import under moz-src: still needs its target
+# packaged the same way the importing module itself does - the parent's
+# own MOZ_SRC_FILES entry for DoorWorksDoorLink.sys.mjs only covers that
+# one file, not what it imports. Found via a real `./mach run` (Rohan's
+# machine) failing with "Failed to load
+# moz-src:///browser/components/doorworks/thirdparty/noble-post-quantum/ml-dsa.sys.mjs"
+# when opening the "Add a device"/"Scan a device request" panels, which
+# are the only UI paths that exercise this import chain today (both call
+# into DoorWorksDeviceLink.sys.mjs, which imports DoorWorksDoorLink.sys.mjs,
+# which imports this). Everything else that's used DoorWorksDoorLink.sys.mjs
+# so far (door-link evaluation in browser-doorworks-lobbies.js) apparently
+# doesn't reach the PQ code path in normal use, which is why this went
+# unnoticed until now.
+
+MOZ_SRC_FILES += [
+    "curves-fft.sys.mjs",
+    "curves-modular.sys.mjs",
+    "curves-utils.sys.mjs",
+    "hashes-sha3.sys.mjs",
+    "hashes-u64.sys.mjs",
+    "hashes-utils.sys.mjs",
+    "ml-dsa.sys.mjs",
+    "pq-crystals.sys.mjs",
+    "pq-utils.sys.mjs",
+]
+
+with Files("**"):
+    BUG_COMPONENT = ("Firefox", "General")

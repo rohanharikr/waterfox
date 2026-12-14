@@ -264,6 +264,7 @@ var DoorWorksUI = {
         }
         this.applyDashboardButtonVisibility(enabled);
         this.applyChromeVisibility(enabled);
+        this.applyContrastOverrides(enabled);
         this.refreshLobbiesSidebarTool();
         // Not awaited, same as refreshLobbiesSidebarTool/DoorWorksLobbiesUI
         // elsewhere in this codebase - apply() itself stays synchronous,
@@ -373,6 +374,58 @@ var DoorWorksUI = {
         if (breadcrumbContainer) {
             breadcrumbContainer.style.flex = enabled ? '1' : '';
         }
+    },
+
+    // Contrast fix (2026-12-11, found by Rohan screenshotting the Civic
+    // theme against the real spec): the Civic theme's `colors` only cover
+    // `toolbar`/`sidebar`/`icons`/etc (see doorworks-civic-theme/manifest.json),
+    // which isn't exhaustive - some chrome elements don't read any of those
+    // keys at all. The clearest case: the vertical-tabs sidebar's native
+    // "new tab" button (#vertical-tabs-newtab-button, relabeled "New Lobby"
+    // by the Tab->Lobby locale sweep) renders its icon/label at a dimmed
+    // opacity by Firefox's own default styling, independent of theme colors
+    // entirely - so even with sidebar_text: white set, it stayed low-
+    // contrast against the dark navy sidebar background. Rather than chase
+    // every such element through Firefox's internal CSS one at a time,
+    // this injects a small scoped stylesheet directly into the chrome
+    // document while DoorWorks is enabled, forcing full-opacity white on
+    // the specific elements found to be unreadable, and removes it when
+    // disabled - same instant-escape-hatch shape as applyChromeVisibility
+    // above. If more low-contrast elements turn up in later screenshots,
+    // add their selectors to STYLE_TEXT below rather than building a new
+    // mechanism.
+    _contrastStyleEl: null,
+    applyContrastOverrides(enabled) {
+        const STYLE_ID = 'doorworks-contrast-overrides';
+        const STYLE_TEXT = `
+            #vertical-tabs-newtab-button,
+            #tabs-newtab-button {
+                opacity: 1 !important;
+                color: rgb(255, 255, 255) !important;
+                fill: rgb(255, 255, 255) !important;
+            }
+            #doorworks-breadcrumb-trail,
+            #doorworks-breadcrumb-trail * {
+                color: rgb(255, 255, 255) !important;
+            }
+        `;
+        if (!enabled) {
+            if (this._contrastStyleEl && this._contrastStyleEl.isConnected) {
+                this._contrastStyleEl.remove();
+            }
+            this._contrastStyleEl = null;
+            return;
+        }
+        if (document.getElementById(STYLE_ID)) {
+            return;
+        }
+        const styleEl = document.createXULElement
+            ? document.createElementNS('http://www.w3.org/1999/xhtml', 'style')
+            : document.createElement('style');
+        styleEl.id = STYLE_ID;
+        styleEl.textContent = STYLE_TEXT;
+        (document.head || document.documentElement).appendChild(styleEl);
+        this._contrastStyleEl = styleEl;
     },
 
     toggle() {
