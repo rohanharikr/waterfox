@@ -6,7 +6,10 @@
     "images": {
       "theme_frame": "./gold-plain.jpg"
     },
-    "properties": {},
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "light"
+    },
     "colors": {
       "toolbar": "rgb(171, 213, 255)",
       "frame": "rgb(33, 49, 96)",

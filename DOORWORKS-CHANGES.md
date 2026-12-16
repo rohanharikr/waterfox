@@ -87,10 +87,26 @@ to port wholesale to a fresh fork.
   version that was in the tree before). The contrast-override colors in
   `browser-doorworks.js`'s `applyContrastOverrides()` were re-derived to
   match (toolbar is now the light color, so override text flipped from
-  white to the dark navy). The old Firefox-only manifest/image
+  white to the dark navy), and extended to cover the Dashboard/Lobbies
+  toolbar buttons (same underlying "doesn't read theme colors" bug as the
+  sidebar newtab button). The old Firefox-only manifest/image
   (`NovaCivic3.jpg`, a generated placeholder gradient, not a real asset)
   was removed — if a Firefox pivot ever happens, that's the one piece that
   would need to be swapped back, not carried over as-is.
+  A real build surfaced a second, deeper issue the CSS overrides above
+  don't fix on their own: the native window titlebar's text (not a chrome
+  element this project controls) was unreadable against the dark frame
+  region, because Firefox's light/dark native-chrome-text heuristic
+  (`toolkit/modules/LightweightThemeConsumer.sys.mjs`'s `_isToolbarDark`)
+  keys off `theme.toolbar`'s brightness alone, not `frame`'s - with
+  toolbar now light, Firefox inferred the whole theme was light and used
+  dark native text everywhere, including over the dark frame. Fixed by
+  setting `properties.color_scheme: "dark"` explicitly in the manifest
+  (a real WebExtension theme key - see
+  `toolkit/components/extensions/schemas/theme.json`), with
+  `properties.content_color_scheme: "light"` set alongside it so page
+  content (e.g. the default start page) doesn't also flip to light text
+  against its own bright gold `ntp_background`.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,

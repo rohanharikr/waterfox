@@ -401,6 +401,34 @@ var DoorWorksUI = {
     // one (rgb(33,49,96)), the reverse of before. These elements render
     // against the toolbar, so the override color flipped from white to the
     // dark navy to stay readable against the now-light toolbar background.
+    // Also added #doorworks-dashboard-button/#doorworks-lobbies-button here
+    // - same underlying bug as the newtab button above (their <label>
+    // children don't reliably pick up the manifest's toolbar_text/icons
+    // colors), newly visible once they started rendering against the
+    // theme_frame image instead of a flat color.
+    //
+    // UPDATE 2 (2026-12-16, real build, Rohan's screenshot): the swap above
+    // was not sufficient on its own - the active Lobby's title, rendered in
+    // the native window titlebar (not any element this file controls),
+    // was unreadable: dark text on the dark navy frame region. Root cause,
+    // found in toolkit/modules/LightweightThemeConsumer.sys.mjs: Firefox
+    // decides whether native chrome (titlebar included) should use light-
+    // or dark-scheme text from theme.toolbar's own brightness alone
+    // (_isToolbarDark), not frame's. Our toolbar is the light color, so
+    // Firefox inferred "light theme" and used dark native text everywhere,
+    // including over the dark frame region this file doesn't touch. Fixed
+    // in the manifest itself (not here) by setting properties.color_scheme
+    // to "dark" explicitly (real, schema-recognized WebExtension theme key
+    // - see toolkit/components/extensions/schemas/theme.json), which
+    // overrides the brightness heuristic so native chrome gets light text
+    // regardless of toolbar's own color. properties.content_color_scheme
+    // is set to "light" alongside it, independently, so the NTP content
+    // area (whose text would otherwise also flip dark-scheme/light-text
+    // under the same unified-scheme default) stays dark-text, correct
+    // against ntp_background's own bright gold. Explicit toolbar_text/
+    // icons/sidebar_text keys below are unaffected by either setting -
+    // they take priority over the scheme-derived default wherever an
+    // element actually reads them.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -414,6 +442,13 @@ var DoorWorksUI = {
             #doorworks-breadcrumb-trail,
             #doorworks-breadcrumb-trail * {
                 color: rgb(33, 49, 96) !important;
+            }
+            #doorworks-dashboard-button,
+            #doorworks-dashboard-button *,
+            #doorworks-lobbies-button,
+            #doorworks-lobbies-button * {
+                color: rgb(33, 49, 96) !important;
+                fill: rgb(33, 49, 96) !important;
             }
         `;
         if (!enabled) {
