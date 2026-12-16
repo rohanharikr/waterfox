@@ -54,29 +54,29 @@
 // header comment already uses for the DoorWorks scripts themselves - no
 // moz.build/AddonManager-component registration, just two more lines in the
 // jar.mn list that already exists). The one deliberate deviation from
-// Kevin's literal manifest: the image filename is "NovaCivic3.jpg" (no
-// space), not "Nova Civic3.jpg" - jar.mn's source/dest pairs are
-// whitespace-tokenized, so a literal space in a jar.mn-registered filename
-// would break the build. manifest.json's own theme_frame reference was
-// updated to match, so this is purely a filename difference, not a
-// behavior one.
+// Kevin's literal manifest: no filename deviation needed this time (unlike
+// the original "NovaCivic3.jpg" workaround for a space in "Nova Civic3.jpg"
+// - jar.mn's source/dest pairs are whitespace-tokenized, so a literal space
+// in a jar.mn-registered filename would break the build. "gold-plain.jpg"
+// has no space, so it's registered under its real name as-is.
 //
-// Known gap, flagged rather than hidden: the image itself is a generated
-// placeholder gradient approximating the spec's three colors (toolbar
-// rgb(33,49,96) on the left shading toward frame rgb(171,213,255) on the
-// right), NOT Kevin's real Nova Civic3.jpeg - that file is an email
-// attachment I don't have filesystem access to in this session. The spec
-// doc's own text already concedes Kevin's version is "an approximation,
-// for now", so this is one approximation layered on another, not a
-// regression from a finished asset - but it should be swapped for the real
-// file the moment it's available (just replace NovaCivic3.jpg in
-// browser/base/content/doorworks-civic-theme/ and re-copy the Nov 13 PDF's
-// manifest text if Kevin ever changes the colors).
+// UPDATE (2026-12-16): swapped to the Waterfox-specific manifest/image
+// Kevin sent 2026-12-14 (the one shipped before this was Firefox-only and
+// never actually correct for Waterfox - see Kevin's Dec 14/15 emails on
+// the "How the certificate-based vault encryption actually works" thread).
+// This is also the first time the real asset has been available - the
+// prior "NovaCivic3.jpg" was a generated placeholder gradient approximating
+// the old manifest's colors, since Kevin's actual image was an email
+// attachment with no filesystem access in that session. gold-plain.jpg
+// here is the real file. toolbar/frame are swapped relative to the old
+// manifest (toolbar is now the light color, frame the dark one), which
+// also required re-deriving the contrast-override colors below - see
+// applyContrastOverrides()'s own comment for that.
 //
 // AddonManager.installTemporaryAddon() needs a real nsIFile (a directory or
 // .xpi on disk), not a chrome:// URI - chrome:// resources may live inside
 // a packed omni.ja with no real on-disk path. So this fetches the two
-// chrome:// resources (manifest.json, NovaCivic3.jpg - both contentaccessible
+// chrome:// resources (manifest.json, gold-plain.jpg - both contentaccessible
 // per this file's %content line) and writes them out to a real directory
 // under the profile folder once, then installs/enables from there. This
 // mirrors the "temporary add-on" mechanism behind about:debugging's "Load
@@ -102,7 +102,7 @@ var DoorWorksCivicTheme = {
         await IOUtils.makeDirectory(dir, { ignoreExisting: true });
         const files = [
             ['manifest.json', 'chrome://browser/content/doorworks-civic-theme/manifest.json'],
-            ['NovaCivic3.jpg', 'chrome://browser/content/doorworks-civic-theme/NovaCivic3.jpg']
+            ['gold-plain.jpg', 'chrome://browser/content/doorworks-civic-theme/gold-plain.jpg']
         ];
         for (const [name, chromeUrl] of files) {
             const destPath = PathUtils.join(dir, name);
@@ -388,12 +388,19 @@ var DoorWorksUI = {
     // contrast against the dark navy sidebar background. Rather than chase
     // every such element through Firefox's internal CSS one at a time,
     // this injects a small scoped stylesheet directly into the chrome
-    // document while DoorWorks is enabled, forcing full-opacity white on
+    // document while DoorWorks is enabled, forcing full-opacity text on
     // the specific elements found to be unreadable, and removes it when
     // disabled - same instant-escape-hatch shape as applyChromeVisibility
     // above. If more low-contrast elements turn up in later screenshots,
     // add their selectors to STYLE_TEXT below rather than building a new
     // mechanism.
+    //
+    // UPDATE (2026-12-16): the Waterfox-specific manifest swapped in this
+    // same day swaps toolbar/frame relative to the old Firefox-only one -
+    // toolbar is now the light color (rgb(171,213,255)) and frame the dark
+    // one (rgb(33,49,96)), the reverse of before. These elements render
+    // against the toolbar, so the override color flipped from white to the
+    // dark navy to stay readable against the now-light toolbar background.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -401,12 +408,12 @@ var DoorWorksUI = {
             #vertical-tabs-newtab-button,
             #tabs-newtab-button {
                 opacity: 1 !important;
-                color: rgb(255, 255, 255) !important;
-                fill: rgb(255, 255, 255) !important;
+                color: rgb(33, 49, 96) !important;
+                fill: rgb(33, 49, 96) !important;
             }
             #doorworks-breadcrumb-trail,
             #doorworks-breadcrumb-trail * {
-                color: rgb(255, 255, 255) !important;
+                color: rgb(33, 49, 96) !important;
             }
         `;
         if (!enabled) {

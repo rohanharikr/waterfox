@@ -1,16 +1,23 @@
 {
   "manifest_version": 2,
-  "version": "1.1",
+  "version": "1.0",
   "name": "Civic",
   "theme": {
     "images": {
-      "theme_frame": "./NovaCivic3.jpg"
+      "theme_frame": "./gold-plain.jpg"
     },
     "properties": {},
     "colors": {
-      "toolbar": "rgb(33, 49, 96)",
-      "frame": "rgb(171, 213, 255)",
-      "ntp_background": "rgb(255, 199, 0)"
+      "toolbar": "rgb(171, 213, 255)",
+      "frame": "rgb(33, 49, 96)",
+      "ntp_background": "rgb(255, 199, 0)",
+      "toolbar_text": "rgb(33, 49, 96)",
+      "bookmark_text": "rgb(33, 49, 96)",
+      "icons": "rgb(33, 49, 96)",
+      "sidebar": "rgb(171, 213, 255)",
+      "sidebar_text": "rgb(33, 49, 96)",
+      "sidebar_highlight": "rgb(33, 49, 96)",
+      "sidebar_highlight_text": "rgb(255, 255, 255)"
     }
   }
 }

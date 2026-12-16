@@ -80,11 +80,17 @@ to port wholesale to a fresh fork.
   frame mid-close — fixed Dec 14).
 - `browser/base/content/doorworks-vendor-qrcode.js` — vendored QR code
   generation for the device-link "Add a device" flow.
-- `browser/base/content/doorworks-civic-theme/` — the Civic Firefox theme
-  (`manifest.json` + background image). **Two variants exist**: the
-  Firefox-only manifest/image currently in the tree, and a
-  Waterfox-specific manifest (`gold-plain.jpg`, swapped toolbar/frame
-  colors) Kevin sent Dec 14 — not yet swapped in, tracked as its own task.
+- `browser/base/content/doorworks-civic-theme/` — the Civic theme
+  (`manifest.json` + background image). As of Dec 16, this is the
+  Waterfox-specific manifest Kevin sent Dec 14 (`gold-plain.jpg`, real
+  asset, toolbar/frame colors swapped relative to the original Firefox-only
+  version that was in the tree before). The contrast-override colors in
+  `browser-doorworks.js`'s `applyContrastOverrides()` were re-derived to
+  match (toolbar is now the light color, so override text flipped from
+  white to the dark navy). The old Firefox-only manifest/image
+  (`NovaCivic3.jpg`, a generated placeholder gradient, not a real asset)
+  was removed — if a Firefox pivot ever happens, that's the one piece that
+  would need to be swapped back, not carried over as-is.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
