@@ -94,19 +94,22 @@ to port wholesale to a fresh fork.
   was removed — if a Firefox pivot ever happens, that's the one piece that
   would need to be swapped back, not carried over as-is.
   A real build surfaced a second, deeper issue the CSS overrides above
-  don't fix on their own: the native window titlebar's text (not a chrome
-  element this project controls) was unreadable against the dark frame
-  region, because Firefox's light/dark native-chrome-text heuristic
-  (`toolkit/modules/LightweightThemeConsumer.sys.mjs`'s `_isToolbarDark`)
-  keys off `theme.toolbar`'s brightness alone, not `frame`'s - with
-  toolbar now light, Firefox inferred the whole theme was light and used
-  dark native text everywhere, including over the dark frame. Fixed by
-  setting `properties.color_scheme: "dark"` explicitly in the manifest
-  (a real WebExtension theme key - see
-  `toolkit/components/extensions/schemas/theme.json`), with
-  `properties.content_color_scheme: "light"` set alongside it so page
-  content (e.g. the default start page) doesn't also flip to light text
-  against its own bright gold `ntp_background`.
+  don't fix on their own: the window-frame/title-strip text (the active
+  Lobby's name) was unreadable against the dark frame region. First
+  attempt: `properties.color_scheme: "dark"` in the manifest (a real
+  WebExtension theme key), reasoning that Firefox's light/dark
+  native-chrome-text heuristic (`LightweightThemeConsumer.sys.mjs`'s
+  `_isToolbarDark`) keys off `theme.toolbar`'s brightness alone, not
+  `frame`'s. That didn't fully fix it (confirmed by a second screenshot) -
+  the actual mechanism is different: the legacy `textcolor` color key,
+  which is what frame-region text historically read, is explicitly
+  deprecated and "ignored in Firefox >= 70" per
+  `toolkit/components/extensions/schemas/theme.json`, replaced by
+  `tab_background_text` (and `tab_text` for an active tab) - neither of
+  which this manifest had ever set. Added both, white, to read against
+  the dark navy frame. `color_scheme`/`content_color_scheme` are kept
+  from the first attempt since they're still correct for other
+  native-chrome text (scrollbars, form controls) not yet screenshotted.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,

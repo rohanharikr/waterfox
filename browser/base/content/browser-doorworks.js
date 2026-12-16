@@ -407,28 +407,32 @@ var DoorWorksUI = {
     // colors), newly visible once they started rendering against the
     // theme_frame image instead of a flat color.
     //
-    // UPDATE 2 (2026-12-16, real build, Rohan's screenshot): the swap above
-    // was not sufficient on its own - the active Lobby's title, rendered in
-    // the native window titlebar (not any element this file controls),
-    // was unreadable: dark text on the dark navy frame region. Root cause,
-    // found in toolkit/modules/LightweightThemeConsumer.sys.mjs: Firefox
-    // decides whether native chrome (titlebar included) should use light-
-    // or dark-scheme text from theme.toolbar's own brightness alone
-    // (_isToolbarDark), not frame's. Our toolbar is the light color, so
-    // Firefox inferred "light theme" and used dark native text everywhere,
-    // including over the dark frame region this file doesn't touch. Fixed
-    // in the manifest itself (not here) by setting properties.color_scheme
-    // to "dark" explicitly (real, schema-recognized WebExtension theme key
-    // - see toolkit/components/extensions/schemas/theme.json), which
-    // overrides the brightness heuristic so native chrome gets light text
-    // regardless of toolbar's own color. properties.content_color_scheme
-    // is set to "light" alongside it, independently, so the NTP content
-    // area (whose text would otherwise also flip dark-scheme/light-text
-    // under the same unified-scheme default) stays dark-text, correct
-    // against ntp_background's own bright gold. Explicit toolbar_text/
-    // icons/sidebar_text keys below are unaffected by either setting -
-    // they take priority over the scheme-derived default wherever an
-    // element actually reads them.
+    // UPDATE 2 (2026-12-16, real build, Rohan's first screenshot): the swap
+    // above was not sufficient on its own - the active Lobby's title,
+    // rendered in the window-frame/title-strip region (not any element
+    // this file controls), was unreadable: dark text on the dark navy
+    // frame region. First root-cause attempt, found in
+    // toolkit/modules/LightweightThemeConsumer.sys.mjs: Firefox decides
+    // whether native chrome should use light- or dark-scheme text from
+    // theme.toolbar's own brightness alone (_isToolbarDark), not frame's.
+    // Fixed (partially - see UPDATE 3) with properties.color_scheme: "dark"
+    // in the manifest, plus properties.content_color_scheme: "light"
+    // alongside it so NTP content text didn't also flip as a side effect.
+    //
+    // UPDATE 3 (2026-12-16, real build, Rohan's second screenshot): the
+    // title text was still unreadable after UPDATE 2 - color_scheme wasn't
+    // the actual mechanism controlling it. Found the real one in
+    // toolkit/components/extensions/schemas/theme.json: the legacy
+    // `textcolor` color key (which is what frame/titlebar text historically
+    // read) is explicitly marked "deprecated ... ignored in Firefox >= 70,
+    // use theme.colors.tab_background_text instead" - and this manifest
+    // never set tab_background_text (or tab_text, its active-tab
+    // counterpart) at all, so that text was always using Firefox's
+    // uncontrolled default, regardless of color_scheme. Fixed by adding
+    // both to the manifest's colors, set to white to read against the dark
+    // navy frame. color_scheme/content_color_scheme from UPDATE 2 are kept
+    // - they're still correct for other native-chrome text (scrollbars,
+    // form controls) this project hasn't specifically screenshotted yet.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
