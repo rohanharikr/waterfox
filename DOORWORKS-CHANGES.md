@@ -1,0 +1,168 @@
+# DoorWorks changes to Waterfox
+
+Purpose: a single reference listing everything DoorWorks has added or changed
+in this Waterfox tree, so that if the project ever needs to pivot to a fresh
+Firefox ESR fork (per Kevin, Dec 15 2026 — "continue to develop on Waterfox,
+make good notes of our edits so we can pivot to Firefox if the need arises"),
+there's a concrete punch list instead of a full-tree diff.
+
+Current base: Firefox ESR 153 (confirmed via `config/milestone.txt` /
+`browser/config/version_display.txt` = `153.6.0` / `153.6.0esr`, plus real
+upstream `[ESR 153]`-labeled commits merged into the branch, most recently
+Dec 1 2026).
+
+Everything below lives on the `current` branch. All DoorWorks-specific
+commits have `doorworks` (any case) in the commit message, so
+`git log --oneline --grep=doorworks -i` finds the full set (35 commits as of
+Dec 2026).
+
+---
+
+## New DoorWorks component (`browser/components/doorworks/`)
+
+Self-contained module, not a Firefox-upstream directory — the easiest part
+to port wholesale to a fresh fork.
+
+- `DoorWorksLobbies.sys.mjs` — door-link entry point: intercepts a
+  `#doorworks-entry`-marked https navigation, verifies it, routes into a
+  Lobby. Historical note: an earlier `doorworks://` custom-scheme approach
+  was abandoned (header comment explains why — an unrelated Gecko
+  protocol-handler bug where tab loading state never cleared after channel
+  substitution) in favor of this fragment-marker-on-https approach.
+- `DoorWorksDoorLink.sys.mjs` — door-link signature verification (WebCrypto
+  port of the original Node-side `door-link.js` from the keeweb repo), plus
+  `pqsigvalue`/`pqkey` hybrid (classical + ML-DSA) signature support.
+- `DoorWorksDeviceLink.sys.mjs` — second-device enrollment (WebCrypto port
+  of `device-link.js`), including the approval-signing fix where the
+  signature algorithm is now derived from the actual key rather than
+  caller-supplied.
+- `DoorWorksExtensionTrust.sys.mjs` — "Check Code Signatures" verification
+  primitive for a bundled extension.
+- `content-scripts/doorworks-page-signature.js` — content-script signature
+  verification for signed AES/Lobby pages (e.g. the Building Permit demo
+  page). Not yet registered into a real `content_scripts` manifest entry —
+  nothing injects it into live pages yet, since no real signed Lobby page
+  exists to test against.
+- `thirdparty/noble-post-quantum/` — vendored ML-DSA (and supporting
+  curve/hash) library, needed by the PQ signature work above. Has its own
+  `moz.build` registering all 9 `.sys.mjs` files for `moz-src://` packaging
+  — required, or ML-DSA fails to load at runtime with a
+  "Failed to load moz-src://..." error (this was a real bug, fixed Dec 14).
+- `update-cert-contractor.pem` — the Contractor code-signing certificate
+  used by the update-manifest verifier (see keeweb repo for the signer
+  tooling).
+- `CERT_STORE_SIGNING_DESIGN.md` — design doc only, no code, for cert-store
+  based signing.
+- `moz.build` — registers the above; also had to be extended to visit the
+  `thirdparty/` subdirectory (see PQ lib note above).
+
+## Browser chrome — new files
+
+- `browser/base/content/browser-doorworks.js` — the DoorWorks UX toggle
+  (default Waterfox UI vs. DoorWorks shell), chrome removal (urlbar, tabs,
+  back/forward, bookmarks bar) under the toggle, and
+  `applyContrastOverrides()` (scoped style injection fixing low-opacity
+  text against the navy Civic theme).
+- `browser/base/content/browser-doorworks-breadcrumbs.js` — the breadcrumb
+  trail that replaces the address bar under the DoorWorks toggle. Room
+  names come from the page's real `<title>` (`roomNameFromTitle`), with a
+  URL-derived fallback. Dedups via truncation on loop/revisit. Has a scheme
+  guard (http/https only) fixing a bug where an internal page's title
+  (observed as the literal app version string, e.g. "153.6") leaked in as a
+  bogus pre-navigation trail entry.
+- `browser/base/content/browser-doorworks-lobbies.js` — Lobbies sidebar
+  UI/backend glue (pinned Lobbies, "Other Lobbies" bucket,
+  `allowedHttpsHosts` dev-pref allowlist wiring).
+- `browser/base/content/browser-doorworks-devicelink.js` — "Add a
+  device…"/"Scan a device request…" panel UI. Anchored to the stable
+  `#doorworks-badge-button` toolbar button (an earlier version anchored to
+  a button inside the closing badge panel, which destroyed the anchor's
+  frame mid-close — fixed Dec 14).
+- `browser/base/content/doorworks-vendor-qrcode.js` — vendored QR code
+  generation for the device-link "Add a device" flow.
+- `browser/base/content/doorworks-civic-theme/` — the Civic Firefox theme
+  (`manifest.json` + background image). **Two variants exist**: the
+  Firefox-only manifest/image currently in the tree, and a
+  Waterfox-specific manifest (`gold-plain.jpg`, swapped toolbar/frame
+  colors) Kevin sent Dec 14 — not yet swapped in, tracked as its own task.
+- `scripts/sign-extension-manifest.js` — signs the bundled extension's
+  manifest for the Check-Code-Signatures feature.
+- Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
+  `test-door-link-pq.js`, `test-doorworks-lobby-name.js`,
+  `test-extension-trust.js`, `test-page-signature.js`.
+
+## Browser chrome — modified upstream files
+
+These are real Firefox/Waterfox files with DoorWorks-specific edits mixed
+into otherwise-stock code — the files that need careful diffing on a port,
+not a straight copy.
+
+- `browser/base/content/main-popupset.inc.xhtml` — badge panel (shows
+  "IDQA as seen by this room" placeholder — scope-corrected Dec 14 per
+  Kevin's live demo-call feedback; previously showed enrollment-status
+  content that belongs on the Dashboard instead) and the Dashboard panel's
+  Registration Authority tile (holds the enrollment-status content moved
+  out of the badge panel; stays disabled, waiting on a separate Enrollment
+  app).
+- `browser/base/content/browser-menubar.inc.xhtml`,
+  `browser/base/content/navigator-toolbox.inc.xhtml`,
+  `browser/base/content/appmenu-viewcache.inc.xhtml`,
+  `browser/base/content/global-scripts.js`,
+  `browser/base/jar.mn` — wiring to register and surface the
+  DoorWorks scripts/UI above (toggle entry point, script registration,
+  toolbar/menu hooks).
+- `browser/components/sidebar/browser-sidebar.js`,
+  `browser/components/sidebar/jar.mn`,
+  `browser/components/sidebar/sidebar-lobbies.html`,
+  `browser/components/sidebar/sidebar-lobbies.mjs` — registers Lobbies as
+  a real native sidebar tool (not just a toolbar panel).
+- `browser/components/moz.build`, `waterfox/browser/moz.build` — build
+  registration for the above.
+- `waterfox/browser/app/profile/06-doorworks.js` — DoorWorks-specific
+  default preferences (the `allowedHttpsHosts` dev-pref lives here, among
+  others).
+- `waterfox/browser/branding/locales/en-US/brand.ftl`,
+  `.../brand.properties` — DoorWorks branding strings.
+
+## Locale rename sweep (Tab → Lobby)
+
+~40+ files under `browser/locales/en-US/browser/*.ftl` (full list in
+`DOORWORKS-CHANGES.md`'s source commit, `040b4064b9c4` and related) —
+mechanical rename of user-facing "Tab" terminology to "Lobby" across the
+UI. Internal identifiers, code comments, and keyboard-shortcut names
+(e.g. "Ctrl+Tab") were deliberately left untouched since they aren't
+user-facing. This is the single largest file-count change in the whole
+DoorWorks diff, but the least architecturally significant — a straight
+mechanical find-and-replace, verifiable by diffing against stock
+upstream `.ftl` strings.
+
+## Removed / disabled from stock Waterfox under the DoorWorks toggle
+
+Not separate files, but behavior removed via `browser-doorworks.js` and
+the chrome `.inc.xhtml` files above: urlbar, tabs strip, back/forward
+navigation, bookmarks toolbar — all hidden specifically when the
+DoorWorks UX toggle is on; default Waterfox browsing is unaffected when
+the toggle is off.
+
+## What's explicitly NOT done yet (do not assume these exist on a port)
+
+- No real `content_scripts` manifest registration injecting
+  `doorworks-page-signature.js` into live pages — no signed Lobby page
+  exists yet to inject it into.
+- No mTLS "Credentials Issued?" enforcement — an earlier decision
+  primitive was built then deliberately removed (`464ab2a02ea2`) per
+  Kevin's correction that this isn't needed at the app level the way it
+  was originally scoped.
+- "Design the Lobby" is still a placeholder notice (`c13b5114fb6b`) naming
+  the Door entered — real Lobby UI is gated on Kevin's Signature-form
+  redlines and signed Lobby code existing.
+- Password vault is not yet integrated into the browser itself — still
+  reached via the separate keeweb-connect extension channel (in progress,
+  see task #154).
+
+---
+
+*Maintained manually. Update when a DoorWorks-labeled commit lands that
+isn't already reflected above — check with
+`git log --oneline --grep=doorworks -i` against this file's "35 commits"
+baseline (Dec 2026).*
