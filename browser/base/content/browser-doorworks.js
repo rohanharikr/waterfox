@@ -484,6 +484,34 @@ var DoorWorksUI = {
     // every theme (including stock Waterfox's own), and this stylesheet
     // only gets inserted while DoorWorks mode (and therefore the Civic
     // theme) is active. Not yet confirmed by a rebuild screenshot.
+    //
+    // UPDATE 6 (2026-12-17, Rohan's design feedback on the UPDATE 4/5
+    // build, no new screenshot yet): two things he explicitly doesn't
+    // want, not bugs this time:
+    // 1. The text-shadow UPDATE 4 relies on (via lwtheme-brighttext) to
+    //    make title-strip text readable - he finds any shadow on text/
+    //    icons "weird" regardless of which variant. Killed outright with
+    //    `text-shadow: none !important` on `:root[lwtheme-image]` - this
+    //    overrides both of global-shared.css's shadow rules (the
+    //    white-glow default and UPDATE 4's black one) without touching
+    //    the color fixes themselves, which don't depend on the shadow.
+    // 2. The vertical-tabs sidebar list (the "Lobby" rows in the native
+    //    tabs-as-sidebar launcher, light-blue background) is unreadable -
+    //    white text on light blue. Root cause: `tab_background_text`
+    //    (added in UPDATE 3, white, to fix *frame-region* tab-label text)
+    //    isn't scoped to the frame - LightweightThemeManager.sys.mjs
+    //    maps it straight to the general `textcolor`/`--lwt-text-color`
+    //    slot, which is also what unselected `.tab-label` text in the
+    //    vertical-tabs list inherits. There's no separate manifest key for
+    //    "vertical-tab-list text" vs "frame-region tab text" - same color
+    //    key, two different backgrounds (dark navy frame vs. light-blue
+    //    sidebar) that need opposite text colors. Can't fix in the
+    //    manifest without breaking one or the other; fixed with a scoped
+    //    override instead, forcing unselected vertical-tab labels back to
+    //    dark navy - the selected/active pill already renders dark text
+    //    correctly (it uses --tab-selected-textcolor, a separate slot UPDATE
+    //    3 never touched) so it's deliberately left alone here.
+    // Neither of these is yet confirmed by a rebuild screenshot.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -507,6 +535,12 @@ var DoorWorksUI = {
             }
             :root[lwtheme-image] {
                 --toolbox-background-size: cover, auto !important;
+                text-shadow: none !important;
+            }
+            #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-label,
+            #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-icon-image {
+                color: rgb(33, 49, 96) !important;
+                fill: rgb(33, 49, 96) !important;
             }
         `;
         if (!enabled) {

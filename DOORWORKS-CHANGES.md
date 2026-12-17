@@ -148,10 +148,33 @@ to port wholesale to a fresh fork.
   `browser-shared.css` (used by every theme, not just ours). **Confirmed
   fixed by Rohan's Dec 17 rebuild screenshot** — the gold image now spans
   the full toolbox width with no seam, and title-strip text remains
-  legible. This closes out the Civic theme contrast investigation
-  (task #153): Dashboard/Lobbies button contrast, title-strip text
-  contrast, bad text shadows, and the frame/image seam are all fixed and
-  verified.
+  legible.
+  With both of those confirmed, Rohan then gave explicit design feedback
+  (not a bug report) on two remaining aspects:
+  1. He doesn't want any text-shadow on the title-strip text or icons —
+     not the wrong white-glow one, not the "fixed" black one either, just
+     none. Removed by overriding `text-shadow: none !important` on
+     `:root[lwtheme-image]`, which beats both of `global-shared.css`'s
+     shadow rules without touching the (unrelated) color fixes above.
+  2. The vertical-tabs sidebar list (the native tabs-as-sidebar launcher
+     showing Lobby rows, light-blue background) had unreadable white text.
+     Root cause: `tab_background_text` (set white in the fix above
+     specifically for frame-region text) isn't scoped to the frame —
+     `LightweightThemeManager.sys.mjs` maps it straight onto the general
+     `textcolor`/`--lwt-text-color` slot, which unselected `.tab-label`
+     text in the vertical-tabs list also inherits. There's no separate
+     manifest key for "vertical-tab-list text" vs. "frame-region tab
+     text" — one color key, two backgrounds (dark navy frame vs.
+     light-blue sidebar) needing opposite text colors. Fixed with a
+     scoped override forcing unselected vertical-tab labels to dark navy;
+     the selected/active pill was already rendering correctly (a
+     separate `--tab-selected-textcolor` slot, untouched by any of this)
+     so it's deliberately left alone.
+  Neither of these two is yet confirmed by a rebuild screenshot. Once
+  confirmed, this closes out the Civic theme contrast investigation
+  (task #153) in full: Dashboard/Lobbies button contrast, title-strip
+  text contrast, bad text shadows (then no shadow at all), the
+  frame/image seam, and vertical-tabs sidebar text contrast.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
