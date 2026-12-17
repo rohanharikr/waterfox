@@ -216,14 +216,16 @@ to port wholesale to a fresh fork.
      instead of `tab_background_text`. Fixed identically: a scoped
      override, this time matching `:is([selected], [multiselected])`
      instead of `:not(...)`, covering `.tab-label`, `.tab-icon-image`,
-     and `.tab-close-button` together. Not yet confirmed by a rebuild
-     screenshot.
-  Once point 5 is confirmed, this closes out the Civic theme
-  contrast/style investigation (task #153) in full: Dashboard/Lobbies
-  button contrast, title-strip
-  text contrast, bad text shadows (then no shadow at all), the
-  frame/image seam, vertical-tabs sidebar text contrast, the badge icon
-  style, and sidebar text color (black vs. navy).
+     and `.tab-close-button` together. **Confirmed fixed by Rohan's
+     rebuild screenshot** — selected-tab label and close icon both
+     render black and legible now.
+  This closes out the Civic theme contrast/style investigation (task
+  #153) in full, all points verified by real rebuild screenshots:
+  Dashboard/Lobbies button contrast, title-strip text contrast, bad text
+  shadows (then no shadow at all), the frame/image seam, vertical-tabs
+  sidebar text contrast (unselected and selected rows), the flat badge
+  icon, and sidebar text color (black, both the vertical-tab list and the
+  native sidebar-launcher's own `sidebar_text`-driven icon row).
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
