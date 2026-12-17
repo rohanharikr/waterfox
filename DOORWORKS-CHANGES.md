@@ -170,11 +170,39 @@ to port wholesale to a fresh fork.
      the selected/active pill was already rendering correctly (a
      separate `--tab-selected-textcolor` slot, untouched by any of this)
      so it's deliberately left alone.
-  Neither of these two is yet confirmed by a rebuild screenshot. Once
-  confirmed, this closes out the Civic theme contrast investigation
+  **Confirmed fixed by Rohan's next screenshot** — shadow gone, sidebar
+  text legible.
+  That screenshot also surfaced two more rounds of explicit design
+  feedback (not bugs):
+  3. The badge toolbar button (next to Dashboard/Lobbies) used a bare
+     `&#128100;` emoji glyph as its icon, which macOS renders as a
+     filled/gradient-looking circle — Rohan wants it flat, matching the
+     sidebar's own icon style. Swapped for Firefox's existing flat
+     single-path account icon (`chrome://browser/skin/fxa/avatar.svg`,
+     `fill="context-fill"`, no gradient) via the standard `image="..."`
+     toolbarbutton attribute, which automatically inherits the theme's
+     navy `icons`/`toolbar_text` color the same way every other themed
+     toolbar icon does — no extra override code needed, unlike the
+     color-contrast fixes above.
+  4. The vertical-tab-list fix (point 2 above) used dark navy to match
+     the top-bar overrides, but Rohan specifically wants the *sidebar's*
+     text/icons black, not navy (navy is for the top bar only). Changed
+     that rule's color to plain black. Also changed the manifest's
+     `sidebar_text` from navy to black — that key drives the *separate*
+     native sidebar-launcher document's own icon row
+     (gear/history/bookmarks/home at the bottom of the panel), which
+     lives in its own document with its own `contentTheme.js` and can't
+     be reached by `browser-doorworks.js`'s stylesheet injection at all,
+     so this is a genuinely different code path from the vertical-tab-list
+     fix even though both read as "the sidebar" visually. The
+     selected/active tab pill keeps rendering black via its own separate
+     `--tab-selected-textcolor` slot, untouched by any of this.
+  Points 3 and 4 are not yet confirmed by a rebuild screenshot. Once
+  confirmed, this closes out the Civic theme contrast/style investigation
   (task #153) in full: Dashboard/Lobbies button contrast, title-strip
   text contrast, bad text shadows (then no shadow at all), the
-  frame/image seam, and vertical-tabs sidebar text contrast.
+  frame/image seam, vertical-tabs sidebar text contrast, the badge icon
+  style, and sidebar text color (black vs. navy).
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,

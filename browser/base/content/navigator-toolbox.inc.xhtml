@@ -589,15 +589,32 @@
          yet (same as the Dashboard tiles below), so this shows the same
          kind of spec-placeholder data as the "CITY OF OSMIO" badge mockup
          on page 10 - demo/placeholder, not live. Shown/hidden alongside
-         the Dashboard/Lobbies buttons under the same DoorWorks UX toggle. -->
+         the Dashboard/Lobbies buttons under the same DoorWorks UX toggle.
+
+         UPDATE (2026-12-17): originally a bare `&#128100;` (BUST IN
+         SILHOUETTE) emoji glyph in a <label>, per Rohan's design feedback
+         that it looked like a "filled gradient" icon (how macOS renders
+         that emoji) rather than matching the flat, monochrome style of
+         the sidebar's own icons (gear/monitor/clock/star/home). Switched
+         to the `image="..."` attribute instead, using Firefox's existing
+         flat single-color account icon (chrome://browser/skin/fxa/
+         avatar.svg - already `fill="context-fill"`/single-path, no
+         gradient) - this is the same mechanism the sidebar icons use
+         (auto-generated .toolbarbutton-icon anonymous content,
+         `-moz-context-properties: fill; fill: currentColor` per
+         toolbarbuttons.css), so it automatically inherits the theme's
+         navy `icons`/`toolbar_text` color like every other themed icon,
+         with no extra override needed. The old emoji <label> is removed
+         entirely rather than kept hidden, since nothing else referenced
+         it. -->
     <toolbaritem id="doorworks-badge-item"
                  removable="false"
                  hidden="true">
       <toolbarbutton id="doorworks-badge-button"
                      class="toolbarbutton-1"
+                     image="chrome://browser/skin/fxa/avatar.svg"
                      tooltiptext="Your badge, as seen by this room"
                      style="min-width: 32px; min-height: 28px; opacity: 1; padding-inline: 6px; display: flex; align-items: center; justify-content: center;">
-        <label value="&#128100;" style="pointer-events: none; opacity: 1; visibility: visible; font-size: 1.1em;"/>
       </toolbarbutton>
     </toolbaritem>
 

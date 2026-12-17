@@ -512,6 +512,27 @@ var DoorWorksUI = {
     //    correctly (it uses --tab-selected-textcolor, a separate slot UPDATE
     //    3 never touched) so it's deliberately left alone here.
     // Neither of these is yet confirmed by a rebuild screenshot.
+    //
+    // UPDATE 7 (2026-12-17, same feedback message as UPDATE 6, plus two
+    // more asks): (a) the badge toolbar button's icon was a bare emoji
+    // glyph (macOS renders it as a filled/gradient-looking circle) - he
+    // wants it flat like the sidebar's own icons. Switched to a real
+    // image attribute using Firefox's existing flat single-path account
+    // icon (chrome://browser/skin/fxa/avatar.svg) - see
+    // navigator-toolbox.inc.xhtml's own comment on this button for
+    // detail. (b) UPDATE 6's vertical-tab-list fix used dark navy
+    // (rgb(33,49,96), matching the Dashboard/Lobbies/breadcrumb toolbar
+    // overrides), but he specifically wants the *sidebar's* text/icons
+    // black, not navy - navy is for the top bar. Changed this rule's
+    // color to plain black, and changed the manifest's `sidebar_text`
+    // (which drives the separate native sidebar-launcher document's own
+    // icon row - gear/history/bookmarks/home - via that document's own
+    // contentTheme.js, a different code path this stylesheet can't reach
+    // at all since it lives in a different document) from navy to black
+    // too, so both halves of what reads as "the sidebar" match. The
+    // selected/active tab pill was already rendering black correctly
+    // (confirmed by Rohan's screenshot) and uses a separate color slot
+    // this change doesn't touch, so it's unaffected either way.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -519,8 +540,8 @@ var DoorWorksUI = {
             #vertical-tabs-newtab-button,
             #tabs-newtab-button {
                 opacity: 1 !important;
-                color: rgb(33, 49, 96) !important;
-                fill: rgb(33, 49, 96) !important;
+                color: rgb(0, 0, 0) !important;
+                fill: rgb(0, 0, 0) !important;
             }
             #doorworks-breadcrumb-trail,
             #doorworks-breadcrumb-trail * {
@@ -539,8 +560,8 @@ var DoorWorksUI = {
             }
             #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-label,
             #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-icon-image {
-                color: rgb(33, 49, 96) !important;
-                fill: rgb(33, 49, 96) !important;
+                color: rgb(0, 0, 0) !important;
+                fill: rgb(0, 0, 0) !important;
             }
         `;
         if (!enabled) {
