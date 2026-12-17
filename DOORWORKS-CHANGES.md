@@ -145,8 +145,13 @@ to port wholesale to a fresh fork.
   CSS-only, not manifest-settable) to `cover` for the header-image layer,
   scoped to `:root[lwtheme-image]` in `browser-doorworks.js`'s
   contrast-override stylesheet rather than patching the shared
-  `browser-shared.css` (used by every theme, not just ours). Not yet
-  confirmed by a rebuild screenshot.
+  `browser-shared.css` (used by every theme, not just ours). **Confirmed
+  fixed by Rohan's Dec 17 rebuild screenshot** — the gold image now spans
+  the full toolbox width with no seam, and title-strip text remains
+  legible. This closes out the Civic theme contrast investigation
+  (task #153): Dashboard/Lobbies button contrast, title-strip text
+  contrast, bad text shadows, and the frame/image seam are all fixed and
+  verified.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
