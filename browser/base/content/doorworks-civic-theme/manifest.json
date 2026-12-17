@@ -13,6 +13,7 @@
     "colors": {
       "toolbar": "rgb(171, 213, 255)",
       "frame": "rgb(33, 49, 96)",
+      "textcolor": "rgb(255, 255, 255)",
       "tab_background_text": "rgb(255, 255, 255)",
       "tab_text": "rgb(255, 255, 255)",
       "ntp_background": "rgb(255, 199, 0)",

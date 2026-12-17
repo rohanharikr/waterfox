@@ -95,21 +95,44 @@ to port wholesale to a fresh fork.
   would need to be swapped back, not carried over as-is.
   A real build surfaced a second, deeper issue the CSS overrides above
   don't fix on their own: the window-frame/title-strip text (the active
-  Lobby's name) was unreadable against the dark frame region. First
-  attempt: `properties.color_scheme: "dark"` in the manifest (a real
-  WebExtension theme key), reasoning that Firefox's light/dark
-  native-chrome-text heuristic (`LightweightThemeConsumer.sys.mjs`'s
-  `_isToolbarDark`) keys off `theme.toolbar`'s brightness alone, not
-  `frame`'s. That didn't fully fix it (confirmed by a second screenshot) -
-  the actual mechanism is different: the legacy `textcolor` color key,
-  which is what frame-region text historically read, is explicitly
-  deprecated and "ignored in Firefox >= 70" per
-  `toolkit/components/extensions/schemas/theme.json`, replaced by
-  `tab_background_text` (and `tab_text` for an active tab) - neither of
-  which this manifest had ever set. Added both, white, to read against
-  the dark navy frame. `color_scheme`/`content_color_scheme` are kept
-  from the first attempt since they're still correct for other
-  native-chrome text (scrollbars, form controls) not yet screenshotted.
+  Lobby's name) was unreadable against the dark frame region, with visibly
+  wrong (white-glow instead of black) text shadows. Three attempts were
+  needed to actually fix this:
+  1. `properties.color_scheme: "dark"` in the manifest (a real WebExtension
+     theme key), reasoning that Firefox's light/dark native-chrome-text
+     heuristic (`LightweightThemeConsumer.sys.mjs`'s `_isToolbarDark`) keys
+     off `theme.toolbar`'s brightness alone, not `frame`'s. Confirmed
+     insufficient by a screenshot — no visible change.
+  2. `tab_background_text`/`tab_text`, white, reasoning that the legacy
+     `textcolor` color key is explicitly deprecated and "ignored in
+     Firefox >= 70" per `toolkit/components/extensions/schemas/theme.json`,
+     replaced by these two keys (neither of which this manifest had ever
+     set). Also confirmed insufficient by a screenshot — still no contrast,
+     still bad shadows.
+  3. The actual root cause: a *different* mechanism entirely governs the
+     bad text-shadow symptom. `toolkit/themes/shared/global-shared.css` has
+     a text-shadow rule keyed on the `lwtheme-image`/`lwtheme-brighttext`
+     DOM attributes (black shadow when `lwtheme-brighttext` is set, a wrong
+     white-glow shadow otherwise). Those attributes are computed by
+     `LightweightThemeConsumer.sys.mjs`'s `_hasDarkFrame()`, which —
+     specifically when a theme has a header image (ours does,
+     `theme_frame: gold-plain.jpg`) — skips the background-color check
+     entirely and falls back to the legacy `colors.textcolor` key
+     (defaulting to black if unset), *independent* of `textcolor`'s
+     deprecation for direct text-painting purposes (which `tab_background_
+     text`/`tab_text` correctly supersede). Since this manifest never set
+     `textcolor`, `_hasDarkFrame()` always saw black → always computed
+     "not dark frame" → `lwtheme-brighttext` never got set → wrong shadow
+     always applied. Fix: added `"textcolor": "rgb(255, 255, 255)"` to the
+     manifest. All three of `color_scheme`/`content_color_scheme`,
+     `tab_background_text`/`tab_text`, and `textcolor` are kept together —
+     each addresses a genuinely different code path, not alternate
+     attempts at the same one. Validated (JSON + `node --check`) and
+     committed; not yet confirmed by a rebuild screenshot.
+  A separate visual issue — a hard seam/clipping between the frame and
+  toolbar image regions ("weird clipping blue and gold") — was also
+  reported and is not yet root-caused; it may or may not share a cause
+  with the above.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,

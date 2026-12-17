@@ -430,9 +430,36 @@ var DoorWorksUI = {
     // counterpart) at all, so that text was always using Firefox's
     // uncontrolled default, regardless of color_scheme. Fixed by adding
     // both to the manifest's colors, set to white to read against the dark
-    // navy frame. color_scheme/content_color_scheme from UPDATE 2 are kept
-    // - they're still correct for other native-chrome text (scrollbars,
-    // form controls) this project hasn't specifically screenshotted yet.
+    // navy frame.
+    //
+    // UPDATE 4 (2026-12-16, real build, Rohan's third screenshot): STILL
+    // unreadable after UPDATE 3 - also noticed "bad shadows" on the text,
+    // which turned out to be the real clue. Traced it all the way through
+    // this time: toolkit/themes/shared/global-shared.css has a text-shadow
+    // rule keyed on two *attributes* (lwtheme-image, lwtheme-brighttext),
+    // not any color CSS variable directly - a white-glow shadow when only
+    // lwtheme-image is set, a black shadow when lwtheme-brighttext is also
+    // set. Those attributes are computed in
+    // toolkit/modules/LightweightThemeConsumer.sys.mjs's _hasDarkFrame():
+    // when the theme has a header image (ours does - theme_frame), it
+    // deliberately skips the background-color check and falls back to
+    // `colors.textcolor` alone, defaulting to black if unset. So despite
+    // UPDATE 3's comment above - correct that `textcolor` is ignored for
+    // directly *painting* frame text (superseded by tab_background_text,
+    // as the schema says) - it's still read by this specific brightness
+    // heuristic, and this manifest never set it, so it defaulted to black,
+    // which computed as "not a dark frame" even though our frame plainly
+    // is, leaving lwtheme-brighttext unset and the wrong (white-glow)
+    // shadow applied against dark text - exactly the "no contrast and bad
+    // shadows" symptom. Fixed by setting colors.textcolor to white
+    // alongside tab_background_text/tab_text (which still do their own,
+    // separate, correct job) - this is the one case in this theme where a
+    // "deprecated" key is still load-bearing, not dead weight.
+    //
+    // color_scheme/content_color_scheme from UPDATE 2, and
+    // tab_background_text/tab_text from UPDATE 3, are all kept - each
+    // addresses a genuinely different code path, not alternate attempts at
+    // the same one.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
