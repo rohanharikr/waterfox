@@ -533,6 +533,29 @@ var DoorWorksUI = {
     // selected/active tab pill was already rendering black correctly
     // (confirmed by Rohan's screenshot) and uses a separate color slot
     // this change doesn't touch, so it's unaffected either way.
+    //
+    // UPDATE 8 (2026-12-17, Rohan's rebuild screenshot after UPDATE 7):
+    // confirmed quit+relaunch fixed the stale-process problem (both the
+    // flat badge icon and black unselected-row text showed up correctly
+    // this time) - but it surfaced that UPDATE 7's "the selected pill was
+    // already rendering black correctly" note in UPDATE 7 was wrong: the
+    // selected tab's label text AND its close-button ("x") icon are now
+    // white, unreadable against the light-blue selected-pill background.
+    // Root cause, found in browser/themes/shared/tabbrowser/tabs.css: the
+    // selected tab's label color and close-button fill both read
+    // `var(--tab-selected-textcolor)`, which maps directly to the
+    // manifest's `tab_text` key - still white, since that's what the
+    // frame-region title-strip text needs (UPDATE 3). Exactly the same
+    // shape of bug as UPDATE 6/7's unselected-row fix: one color key
+    // (`tab_text` this time, `tab_background_text` last time) serving two
+    // backgrounds that need opposite colors (dark navy frame vs.
+    // light-blue selected pill). Fixed the same way - a scoped override,
+    // this time targeting `:is([selected], [multiselected])` instead of
+    // `:not(...)`, covering both `.tab-label` and `.tab-close-button`
+    // (the close button's own rule in tabs.css sets `fill:
+    // var(--tab-selected-textcolor)` specifically, confirmed by reading
+    // that file directly, not assumed). Not yet confirmed by a rebuild
+    // screenshot.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -560,6 +583,12 @@ var DoorWorksUI = {
             }
             #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-label,
             #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected], [multiselected]) .tab-icon-image {
+                color: rgb(0, 0, 0) !important;
+                fill: rgb(0, 0, 0) !important;
+            }
+            #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], [multiselected]) .tab-label,
+            #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], [multiselected]) .tab-icon-image,
+            #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], [multiselected]) .tab-close-button {
                 color: rgb(0, 0, 0) !important;
                 fill: rgb(0, 0, 0) !important;
             }

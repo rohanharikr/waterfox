@@ -194,12 +194,33 @@ to port wholesale to a fresh fork.
      lives in its own document with its own `contentTheme.js` and can't
      be reached by `browser-doorworks.js`'s stylesheet injection at all,
      so this is a genuinely different code path from the vertical-tab-list
-     fix even though both read as "the sidebar" visually. The
-     selected/active tab pill keeps rendering black via its own separate
-     `--tab-selected-textcolor` slot, untouched by any of this.
-  Points 3 and 4 are not yet confirmed by a rebuild screenshot. Once
-  confirmed, this closes out the Civic theme contrast/style investigation
-  (task #153) in full: Dashboard/Lobbies button contrast, title-strip
+     fix even though both read as "the sidebar" visually. (This write-up
+     originally claimed the selected/active tab pill was already correct
+     and needed no change — see point 5 below for why that was wrong.)
+  **Points 3 and 4 confirmed by Rohan's next rebuild screenshot** (after
+  a full quit-and-relaunch - a stale already-running process was masking
+  earlier rebuilds, not a code problem) - flat badge icon and black
+  sidebar text both showed up correctly. That screenshot surfaced one
+  more issue:
+  5. The selected/active tab's label text *and* its close ("x") button
+     icon were white, unreadable against the light-blue selected pill -
+     contradicting this doc's earlier claim (point 4) that the selected
+     pill was "already rendering black correctly" via a separate color
+     slot. Root cause, found directly in
+     `browser/themes/shared/tabbrowser/tabs.css`: both the selected
+     label's `color` and the close button's `fill` read
+     `var(--tab-selected-textcolor)`, which maps to the manifest's
+     `tab_text` key - still white, needed for the frame-region
+     title-strip text (UPDATE 3 / point 2 above). The exact same
+     one-key-two-backgrounds shape as point 2's bug, just on `tab_text`
+     instead of `tab_background_text`. Fixed identically: a scoped
+     override, this time matching `:is([selected], [multiselected])`
+     instead of `:not(...)`, covering `.tab-label`, `.tab-icon-image`,
+     and `.tab-close-button` together. Not yet confirmed by a rebuild
+     screenshot.
+  Once point 5 is confirmed, this closes out the Civic theme
+  contrast/style investigation (task #153) in full: Dashboard/Lobbies
+  button contrast, title-strip
   text contrast, bad text shadows (then no shadow at all), the
   frame/image seam, vertical-tabs sidebar text contrast, the badge icon
   style, and sidebar text color (black vs. navy).
