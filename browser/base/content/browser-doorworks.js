@@ -460,6 +460,30 @@ var DoorWorksUI = {
     // tab_background_text/tab_text from UPDATE 3, are all kept - each
     // addresses a genuinely different code path, not alternate attempts at
     // the same one.
+    //
+    // UPDATE 5 (2026-12-17, real build, Rohan's fourth screenshot): title
+    // text contrast is now confirmed fixed (UPDATE 4 worked). But the
+    // screenshot also showed a hard vertical seam between dark-navy frame
+    // and the gold image - the "weird clipping blue and gold" Rohan flagged
+    // back when this first came up. Root cause, found in
+    // browser/themes/shared/browser-shared.css: theme_frame (our
+    // gold-plain.jpg) is hardcoded by Firefox itself to
+    // `background-position: right top; background-repeat: no-repeat;`
+    // with `background-size: auto` - not configurable from the manifest at
+    // all (that's only true of the separate `additional_backgrounds` key,
+    // which we don't use). gold-plain.jpg is 640x360px; any window wider
+    // than that shows the image anchored to the top-right at native size,
+    // with the plain `frame` color (navy) filling the rest of the width to
+    // its left - exactly the seam in the screenshot, at almost exactly
+    // (window width - 640px) from the left edge. Fixed by overriding the
+    // `--toolbox-background-size` custom property (also only settable via
+    // CSS, not the manifest) to `cover` for the header-image layer, so the
+    // image scales up to span the full toolbox width instead of sitting at
+    // native size - scoped to `:root[lwtheme-image]` here rather than
+    // patching browser-shared.css directly, since that file is shared by
+    // every theme (including stock Waterfox's own), and this stylesheet
+    // only gets inserted while DoorWorks mode (and therefore the Civic
+    // theme) is active. Not yet confirmed by a rebuild screenshot.
     _contrastStyleEl: null,
     applyContrastOverrides(enabled) {
         const STYLE_ID = 'doorworks-contrast-overrides';
@@ -480,6 +504,9 @@ var DoorWorksUI = {
             #doorworks-lobbies-button * {
                 color: rgb(33, 49, 96) !important;
                 fill: rgb(33, 49, 96) !important;
+            }
+            :root[lwtheme-image] {
+                --toolbox-background-size: cover, auto !important;
             }
         `;
         if (!enabled) {

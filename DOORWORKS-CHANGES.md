@@ -127,12 +127,26 @@ to port wholesale to a fresh fork.
      manifest. All three of `color_scheme`/`content_color_scheme`,
      `tab_background_text`/`tab_text`, and `textcolor` are kept together —
      each addresses a genuinely different code path, not alternate
-     attempts at the same one. Validated (JSON + `node --check`) and
-     committed; not yet confirmed by a rebuild screenshot.
-  A separate visual issue — a hard seam/clipping between the frame and
-  toolbar image regions ("weird clipping blue and gold") — was also
-  reported and is not yet root-caused; it may or may not share a cause
-  with the above.
+     attempts at the same one. **Confirmed fixed by Rohan's Dec 17
+     screenshot** — title-strip text is now legible against the navy
+     frame.
+  The same screenshot surfaced the separately-reported hard vertical seam
+  between the dark-navy frame and the gold image ("weird clipping blue
+  and gold"). Root cause: `theme_frame` images are hardcoded by Firefox
+  (`browser/themes/shared/browser-shared.css`) to `background-position:
+  right top; background-repeat: no-repeat; background-size: auto` — not
+  configurable via the manifest at all (only `additional_backgrounds`
+  supports alignment/tiling/size keys, which this theme doesn't use).
+  `gold-plain.jpg` is 640x360px; in any window wider than that, the image
+  sits anchored top-right at native size and the plain `frame` color
+  (navy) fills the remaining width to its left — exactly the seam seen,
+  at almost exactly `(window width − 640px)` from the left edge. Fixed by
+  overriding the `--toolbox-background-size` custom property (also
+  CSS-only, not manifest-settable) to `cover` for the header-image layer,
+  scoped to `:root[lwtheme-image]` in `browser-doorworks.js`'s
+  contrast-override stylesheet rather than patching the shared
+  `browser-shared.css` (used by every theme, not just ours). Not yet
+  confirmed by a rebuild screenshot.
 - `scripts/sign-extension-manifest.js` — signs the bundled extension's
   manifest for the Check-Code-Signatures feature.
 - Test files at repo root: `test-device-link.js`, `test-door-link-mtls.js`,
